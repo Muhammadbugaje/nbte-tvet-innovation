@@ -1,0 +1,122 @@
+/* ==========================================================================
+   NBTE TVET Innovation — Main Stylesheet
+   Imports the complete NBTE QA design system verbatim
+   ========================================================================== */
+
+/* 1. Design tokens (copied verbatim from NBTE QA ICT System static/css/tokens.css) */
+@import "./styles/tokens.css";
+
+/* 2. Components (copied verbatim from NBTE QA ICT System static/css/components.css) */
+@import "./styles/components.css";
+
+/* 3. Button groups (copied verbatim from NBTE QA static/css/components-buttons.css) */
+@import "./styles/components-buttons.css";
+
+/* 4. Animations (copied verbatim from NBTE QA static/css/animations.css) */
+@import "./styles/animations.css";
+
+/* 5. Portal-specific extensions (minimal - only what NBTE doesn't have) */
+@import "./styles/portal.css";
+
+/* 6. Public landing page */
+@import "./styles/landing.css";
+
+/* 7. Management, settings and data tools */
+@import "./styles/management.css";
+
+/* 8. Guide me — launcher, picker and live walkthrough */
+@import "./styles/guide.css";
+
+/* 9. Workflow surfaces — submission, review, gate, enquiries */
+@import "./styles/workflow.css";
+
+/* ==========================================================================
+   Base reset — minimal, lets NBTE tokens/components do the work
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  letter-spacing: var(--tracking-tight);
+}
+
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-xl); }
+h4 { font-size: var(--fs-lg); }
+
+p {
+  margin-bottom: var(--space-3);
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+::selection {
+  background: var(--primary-subtle);
+  color: var(--primary-subtle-fg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-sunken);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.app-content.is-entering {
+  animation: page-in var(--dur-slow) var(--ease-emphasized) both;
+}

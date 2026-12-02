@@ -1,0 +1,10 @@
+# Cloudflare Pages deployment config for NBTE TVET Innovation Portal
+
+name = "nbte-tvet-innovation"
+build_command = "npm run build"
+build_output = "dist"
+destination_names = ["nbte-tvet-innovation"]
+compatibility_date = "2026-12-02"
+
+[[env.production.vars]]
+NODE_ENV = "production"

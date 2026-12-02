@@ -1,0 +1,32 @@
+/* ==========================================================================
+   NBTE TVET Innovation — Button Group Utilities
+   Copied verbatim from NBTE QA static/css/components-buttons.css
+   ========================================================================== */
+
+.btn-group {
+  display: inline-flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-group > .btn {
+  flex-shrink: 0;
+}
+
+.btn-group.btn-group--vertical {
+  flex-direction: column;
+}
+
+.btn-group.btn-group--vertical > .btn {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .btn-group {
+    flex-direction: column;
+  }
+  .btn-group > .btn {
+    width: 100%;
+  }
+}

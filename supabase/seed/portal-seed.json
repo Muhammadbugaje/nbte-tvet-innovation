@@ -1,0 +1,3772 @@
+{
+  "generated_at": "2026-12-02T19:47:39.450Z",
+  "data_version": 9,
+  "counts": {
+    "institutions": 11,
+    "projects": 23,
+    "users": 14,
+    "reviews": 8,
+    "enquiries": 5,
+    "notifications": 5,
+    "activity": 6,
+    "requestTypes": 8,
+    "categories": 8,
+    "rules": 12
+  },
+  "institutions": [
+    {
+      "id": "inst-fpb",
+      "code": "FPB",
+      "name": "Federal Polytechnic Bauchi",
+      "state": "Bauchi",
+      "zone": "North East",
+      "category": "Federal Polytechnic",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "under consideration",
+      "hub_support": "Pilot funding and industry linkage",
+      "desk_officer_name": "Musa Ibrahim",
+      "desk_officer_designation": "Head, Research & Innovation",
+      "desk_officer_email": "musa.ibrahim@fpb.edu.ng",
+      "desk_officer_phone": "+234 803 111 2200",
+      "created_at": "2026-08-04T19:47:39.449Z"
+    },
+    {
+      "id": "inst-fptk",
+      "code": "FPTK",
+      "name": "Federal Polytechnic Kaura Namoda",
+      "state": "Zamfara",
+      "zone": "North West",
+      "category": "Federal Polytechnic",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "approved",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Hauwa Yusuf",
+      "desk_officer_designation": "Desk Officer, Research",
+      "desk_officer_email": "hauwa.yusuf@fptk.edu.ng",
+      "desk_officer_phone": "+234 806 222 3300",
+      "created_at": "2026-08-08T19:47:39.449Z"
+    },
+    {
+      "id": "inst-ssi",
+      "code": "SSI",
+      "name": "Sample Suspended Institution",
+      "state": "Kaduna",
+      "zone": "North West",
+      "category": "State Polytechnic",
+      "ownership": "State",
+      "status": "suspended",
+      "portal_enabled": false,
+      "status_reason": "Pending compliance review",
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Chinedu Obi",
+      "desk_officer_designation": "Desk Officer",
+      "desk_officer_email": "chinedu.obi@ssi.edu.ng",
+      "desk_officer_phone": "+234 809 333 4400",
+      "created_at": "2026-08-12T19:47:39.449Z"
+    },
+    {
+      "id": "inst-kdp",
+      "code": "KDP",
+      "name": "Kaduna Polytechnic",
+      "state": "Kaduna",
+      "zone": "North West",
+      "category": "State Polytechnic",
+      "ownership": "State",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Aisha Bello",
+      "desk_officer_designation": "Head, Innovation Unit",
+      "desk_officer_email": "aisha.bello@kdp.edu.ng",
+      "desk_officer_phone": "+234 802 444 5500",
+      "created_at": "2026-08-16T19:47:39.449Z"
+    },
+    {
+      "id": "inst-yab",
+      "code": "YAB",
+      "name": "Yaba College of Technology",
+      "state": "Lagos",
+      "zone": "South West",
+      "category": "Federal Polytechnic",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Segun Adeyemi",
+      "desk_officer_designation": "Desk Officer",
+      "desk_officer_email": "segun.adeyemi@yabatech.edu.ng",
+      "desk_officer_phone": "+234 805 555 6600",
+      "created_at": "2026-08-20T19:47:39.449Z"
+    },
+    {
+      "id": "inst-auc",
+      "code": "AUC",
+      "name": "Auchi Polytechnic",
+      "state": "Edo",
+      "zone": "South South",
+      "category": "Federal Polytechnic",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Osaro Ehimwenma",
+      "desk_officer_designation": "Research Officer",
+      "desk_officer_email": "osaro.e@auchi.edu.ng",
+      "desk_officer_phone": "+234 807 666 7700",
+      "created_at": "2026-08-24T19:47:39.449Z"
+    },
+    {
+      "id": "inst-ibd",
+      "code": "IBD",
+      "name": "The Polytechnic Ibadan",
+      "state": "Oyo",
+      "zone": "South West",
+      "category": "State Polytechnic",
+      "ownership": "State",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Bisi Ogunleye",
+      "desk_officer_designation": "Desk Officer",
+      "desk_officer_email": "bisi.ogunleye@polyibadan.edu.ng",
+      "desk_officer_phone": "+234 803 777 8800",
+      "created_at": "2026-08-28T19:47:39.449Z"
+    },
+    {
+      "id": "inst-unn",
+      "code": "UNN",
+      "name": "University of Nigeria Nsukka",
+      "state": "Enugu",
+      "zone": "South East",
+      "category": "Federal University",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Ngozi Eze",
+      "desk_officer_designation": "Research Officer",
+      "desk_officer_email": "ngozi.eze@unn.edu.ng",
+      "desk_officer_phone": "+234 808 888 9900",
+      "created_at": "2026-09-01T19:47:39.449Z"
+    },
+    {
+      "id": "inst-abu",
+      "code": "ABU",
+      "name": "Ahmadu Bello University",
+      "state": "Kaduna",
+      "zone": "North West",
+      "category": "Federal University",
+      "ownership": "Federal",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Sani Bello",
+      "desk_officer_designation": "Desk Officer",
+      "desk_officer_email": "sani.bello@abu.edu.ng",
+      "desk_officer_phone": "+234 809 999 1000",
+      "created_at": "2026-09-05T19:47:39.449Z"
+    },
+    {
+      "id": "inst-las",
+      "code": "LAS",
+      "name": "Lagos State University",
+      "state": "Lagos",
+      "zone": "South West",
+      "category": "State University",
+      "ownership": "State",
+      "status": "approved_for_submission",
+      "portal_enabled": true,
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Tunde Balogun",
+      "desk_officer_designation": "Innovation Officer",
+      "desk_officer_email": "tunde.balogun@lasu.edu.ng",
+      "desk_officer_phone": "+234 802 101 1100",
+      "created_at": "2026-09-09T19:47:39.449Z"
+    },
+    {
+      "id": "inst-fed",
+      "code": "FED",
+      "name": "Federal College of Education",
+      "state": "Abuja",
+      "zone": "North Central",
+      "category": "College of Education",
+      "ownership": "State",
+      "status": "delisted",
+      "portal_enabled": false,
+      "status_reason": "Registration withdrawn",
+      "hub_status": "not participating",
+      "hub_support": "Equipment testing",
+      "desk_officer_name": "Grace Adamu",
+      "desk_officer_designation": "Desk Officer",
+      "desk_officer_email": "grace.adamu@fce.edu.ng",
+      "desk_officer_phone": "+234 806 202 2200",
+      "created_at": "2026-09-13T19:47:39.449Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-001",
+      "project_ref": "NBTE/FPB/2026/0001",
+      "institution_id": "inst-fpb",
+      "institution_name": "Federal Polytechnic Bauchi",
+      "title": "Solar-Powered Water Purification System",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "published",
+      "summary": "A solar-powered purification unit that supplies safe drinking water to rural communities without grid electricity. The unit combines sand filtration, activated carbon and UV treatment in a locally fabricated frame.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/solar-water.jpg",
+      "photo_caption": "Solar-Powered Water Purification System — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPB/CLR/2026/49",
+      "authorising_officer": "Musa Ibrahim",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Bauchi",
+        "q2": "Bauchi",
+        "q3": "North East",
+        "q4": "Musa Ibrahim",
+        "q5": "Head, Research & Innovation",
+        "q6": "musa.ibrahim@fpb.edu.ng",
+        "q7": "+234 803 111 2200",
+        "q8": "Solar-Powered Water Purification System",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Musa and a four-person project team",
+        "q12": "musa.ibrahim@fpb.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured solar-powered water purification system that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A solar-powered purification unit that supplies safe drinking water to rural communities without grid electricity. The unit combines sand filtration, activated carbon and UV treatment in a locally fabricated frame.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Solar-Powered Water Purification System — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "FPB/CLR/2026/49",
+        "q36": "Musa Ibrahim",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-10-24T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-tmbk24asp6",
+      "published_at": "2026-10-31T19:47:39.449Z",
+      "submitted_at": "2026-10-21T19:47:39.449Z",
+      "created_at": "2026-10-21T19:47:39.449Z",
+      "updated_at": "2026-10-21T19:47:39.449Z"
+    },
+    {
+      "id": "proj-002",
+      "project_ref": "NBTE/FPB/2026/0002",
+      "institution_id": "inst-fpb",
+      "institution_name": "Federal Polytechnic Bauchi",
+      "title": "Low-Cost Smartphone Microscope Adapter",
+      "category": "Research product",
+      "project_type": "Research product",
+      "status": "approved",
+      "summary": "A 3D-printed adapter that turns an ordinary smartphone into a working microscope for schools and primary health centres. It costs under ₦8,000 and needs no external power.",
+      "summary_clearance": "yes",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/microscope-adapter.jpg",
+      "photo_caption": "Low-Cost Smartphone Microscope Adapter — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPB/CLR/2026/48",
+      "authorising_officer": "Musa Ibrahim",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Bauchi",
+        "q2": "Bauchi",
+        "q3": "North East",
+        "q4": "Musa Ibrahim",
+        "q5": "Head, Research & Innovation",
+        "q6": "musa.ibrahim@fpb.edu.ng",
+        "q7": "+234 803 111 2200",
+        "q8": "Low-Cost Smartphone Microscope Adapter",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Musa and a four-person project team",
+        "q12": "musa.ibrahim@fpb.edu.ng",
+        "q13": "Research product",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research product services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured low-cost smartphone microscope adapter that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A 3D-printed adapter that turns an ordinary smartphone into a working microscope for schools and primary health centres. It costs under ₦8,000 and needs no external power.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Low-Cost Smartphone Microscope Adapter — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "FPB/CLR/2026/48",
+        "q36": "Musa Ibrahim",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-11-05T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "submitted_at": "2026-11-02T19:47:39.449Z",
+      "created_at": "2026-11-02T19:47:39.449Z",
+      "updated_at": "2026-11-02T19:47:39.449Z"
+    },
+    {
+      "id": "proj-003",
+      "project_ref": "NBTE/FPB/2026/0003",
+      "institution_id": "inst-fpb",
+      "institution_name": "Federal Polytechnic Bauchi",
+      "title": "Automated Livestock Feeding System",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "hold",
+      "summary": "A timer-controlled feeding system for small poultry and livestock farms, with a low-power controller and a locally available motor.",
+      "summary_clearance": "pending",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/livestock-feeder.jpg",
+      "photo_caption": "Automated Livestock Feeding System — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPB/CLR/2026/44",
+      "authorising_officer": "Musa Ibrahim",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Bauchi",
+        "q2": "Bauchi",
+        "q3": "North East",
+        "q4": "Musa Ibrahim",
+        "q5": "Head, Research & Innovation",
+        "q6": "musa.ibrahim@fpb.edu.ng",
+        "q7": "+234 803 111 2200",
+        "q8": "Automated Livestock Feeding System",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Musa and a four-person project team",
+        "q12": "musa.ibrahim@fpb.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Workshop or laboratory tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured automated livestock feeding system that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A timer-controlled feeding system for small poultry and livestock farms, with a low-power controller and a locally available motor.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Automated Livestock Feeding System — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Pending",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "FPB/CLR/2026/44",
+        "q36": "Musa Ibrahim",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-11-10T19:47:39.449Z",
+      "review_due_at": "2026-11-30",
+      "hold_note": "Please supply the independent test report and clarify the feed-spillage figures in Q19. The current claim is stronger than the evidence supplied.",
+      "action_owner": "Musa Ibrahim",
+      "hold_due_at": "2026-12-07",
+      "submitted_at": "2026-11-07T19:47:39.449Z",
+      "created_at": "2026-11-07T19:47:39.449Z",
+      "updated_at": "2026-11-07T19:47:39.449Z"
+    },
+    {
+      "id": "proj-004",
+      "project_ref": "NBTE/FPTK/2026/0001",
+      "institution_id": "inst-fptk",
+      "institution_name": "Federal Polytechnic Kaura Namoda",
+      "title": "Mobile App for Agricultural Market Prices",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "under_review",
+      "summary": "An offline-first mobile application that publishes daily agricultural market prices and connects farmers with verified buyers in three local government areas.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/mobile-market-app.jpg",
+      "photo_caption": "Mobile App for Agricultural Market Prices — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPTK/CLR/2026/51",
+      "authorising_officer": "Hauwa Yusuf",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Kaura Namoda",
+        "q2": "Zamfara",
+        "q3": "North West",
+        "q4": "Hauwa Yusuf",
+        "q5": "Desk Officer, Research",
+        "q6": "hauwa.yusuf@fptk.edu.ng",
+        "q7": "+234 806 222 3300",
+        "q8": "Mobile App for Agricultural Market Prices",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Hauwa and a four-person project team",
+        "q12": "hauwa.yusuf@fptk.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured mobile app for agricultural market prices that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "An offline-first mobile application that publishes daily agricultural market prices and connects farmers with verified buyers in three local government areas.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Mobile App for Agricultural Market Prices — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "FPTK/CLR/2026/51",
+        "q36": "Hauwa Yusuf",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-11-17T19:47:39.449Z",
+      "review_due_at": "2026-12-08",
+      "submitted_at": "2026-11-14T19:47:39.449Z",
+      "created_at": "2026-11-14T19:47:39.449Z",
+      "updated_at": "2026-11-14T19:47:39.449Z"
+    },
+    {
+      "id": "proj-005",
+      "project_ref": "NBTE/FPTK/2026/0002",
+      "institution_id": "inst-fptk",
+      "institution_name": "Federal Polytechnic Kaura Namoda",
+      "title": "Poultry House Climate Controller",
+      "category": "Research product",
+      "project_type": "Research product",
+      "status": "published",
+      "summary": "A low-cost controller that keeps poultry houses within the right temperature and humidity range, using a microcontroller, fans and a GSM alert module.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/poultry-house.jpg",
+      "photo_caption": "Poultry House Climate Controller — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPTK/CLR/2026/42",
+      "authorising_officer": "Hauwa Yusuf",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Kaura Namoda",
+        "q2": "Zamfara",
+        "q3": "North West",
+        "q4": "Hauwa Yusuf",
+        "q5": "Desk Officer, Research",
+        "q6": "hauwa.yusuf@fptk.edu.ng",
+        "q7": "+234 806 222 3300",
+        "q8": "Poultry House Climate Controller",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Hauwa and a four-person project team",
+        "q12": "hauwa.yusuf@fptk.edu.ng",
+        "q13": "Research product",
+        "q14": "Completed",
+        "q15": "In use",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research product services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured poultry house climate controller that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A low-cost controller that keeps poultry houses within the right temperature and humidity range, using a microcontroller, fans and a GSM alert module.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Poultry House Climate Controller — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "FPTK/CLR/2026/42",
+        "q36": "Hauwa Yusuf",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-10-11T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-cicqmmrszz",
+      "published_at": "2026-10-18T19:47:39.449Z",
+      "submitted_at": "2026-10-08T19:47:39.449Z",
+      "created_at": "2026-10-08T19:47:39.449Z",
+      "updated_at": "2026-10-08T19:47:39.449Z"
+    },
+    {
+      "id": "proj-006",
+      "project_ref": "NBTE/FPTK/2026/0003",
+      "institution_id": "inst-fptk",
+      "institution_name": "Federal Polytechnic Kaura Namoda",
+      "title": "Biogas Digester for Hostel Kitchens",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "submitted",
+      "summary": "A modular biogas digester that turns hostel food waste into cooking gas, reducing firewood use and kitchen costs on campus.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/biogas-digester.jpg",
+      "photo_caption": "Biogas Digester for Hostel Kitchens — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPTK/CLR/2026/45",
+      "authorising_officer": "Hauwa Yusuf",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Kaura Namoda",
+        "q2": "Zamfara",
+        "q3": "North West",
+        "q4": "Hauwa Yusuf",
+        "q5": "Desk Officer, Research",
+        "q6": "hauwa.yusuf@fptk.edu.ng",
+        "q7": "+234 806 222 3300",
+        "q8": "Biogas Digester for Hostel Kitchens",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Hauwa and a four-person project team",
+        "q12": "hauwa.yusuf@fptk.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured biogas digester for hostel kitchens that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A modular biogas digester that turns hostel food waste into cooking gas, reducing firewood use and kitchen costs on campus.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Biogas Digester for Hostel Kitchens — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "FPTK/CLR/2026/45",
+        "q36": "Hauwa Yusuf",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "submitted_at": "2026-11-23T19:47:39.449Z",
+      "created_at": "2026-11-23T19:47:39.449Z",
+      "updated_at": "2026-11-23T19:47:39.449Z"
+    },
+    {
+      "id": "proj-007",
+      "project_ref": "",
+      "institution_id": "inst-kdp",
+      "institution_name": "Kaduna Polytechnic",
+      "title": "Solar-Powered Irrigation Pump",
+      "category": "Research output",
+      "project_type": "Research output",
+      "status": "draft",
+      "summary": "A solar-powered irrigation pump sized for smallholder plots, with a low-head impeller designed for local manufacturing.",
+      "summary_clearance": "pending",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/solar-irrigation.jpg",
+      "photo_caption": "Solar-Powered Irrigation Pump — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "KDP/CLR/2026/39",
+      "authorising_officer": "Aisha Bello",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Kaduna Polytechnic",
+        "q2": "Kaduna",
+        "q3": "North West",
+        "q4": "Aisha Bello",
+        "q5": "Head, Innovation Unit",
+        "q6": "aisha.bello@kdp.edu.ng",
+        "q7": "+234 802 444 5500",
+        "q8": "Solar-Powered Irrigation Pump",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Aisha and a four-person project team",
+        "q12": "aisha.bello@kdp.edu.ng",
+        "q13": "Research output",
+        "q14": "Completed",
+        "q15": "Design",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research output services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured solar-powered irrigation pump that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "More research, None identified",
+        "q22": "Existing partner",
+        "q23": "Kaduna Farmers Cooperative",
+        "q24": "Technical support, Testing",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A solar-powered irrigation pump sized for smallholder plots, with a low-head impeller designed for local manufacturing.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Solar-Powered Irrigation Pump — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Pending",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "KDP/CLR/2026/39",
+        "q36": "Aisha Bello",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "created_at": "2026-11-28T19:47:39.449Z",
+      "updated_at": "2026-11-28T19:47:39.449Z"
+    },
+    {
+      "id": "proj-008",
+      "project_ref": "NBTE/YAB/2026/0001",
+      "institution_id": "inst-yab",
+      "institution_name": "Yaba College of Technology",
+      "title": "Water Purification Using Local Materials",
+      "category": "Research output",
+      "project_type": "Research output",
+      "status": "published",
+      "summary": "A household water purifier built from coconut-shell activated carbon and graded sand filters, tested with 40 households in rural Lagos communities.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/sand-filter.jpg",
+      "photo_caption": "Water Purification Using Local Materials — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "YAB/CLR/2026/50",
+      "authorising_officer": "Segun Adeyemi",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Yaba College of Technology",
+        "q2": "Lagos",
+        "q3": "South West",
+        "q4": "Segun Adeyemi",
+        "q5": "Desk Officer",
+        "q6": "segun.adeyemi@yabatech.edu.ng",
+        "q7": "+234 805 555 6600",
+        "q8": "Water Purification Using Local Materials",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Segun and a four-person project team",
+        "q12": "segun.adeyemi@yabatech.edu.ng",
+        "q13": "Research output",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research output services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured water purification using local materials that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A household water purifier built from coconut-shell activated carbon and graded sand filters, tested with 40 households in rural Lagos communities.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Water Purification Using Local Materials — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "YAB/CLR/2026/50",
+        "q36": "Segun Adeyemi",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-10-02T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-xzy3p6ibig",
+      "published_at": "2026-10-09T19:47:39.449Z",
+      "submitted_at": "2026-09-29T19:47:39.449Z",
+      "created_at": "2026-09-29T19:47:39.449Z",
+      "updated_at": "2026-09-29T19:47:39.449Z"
+    },
+    {
+      "id": "proj-009",
+      "project_ref": "NBTE/AUC/2026/0001",
+      "institution_id": "inst-auc",
+      "institution_name": "Auchi Polytechnic",
+      "title": "Cassava Waste Biogas System",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "approved",
+      "summary": "A modular biodigester converting cassava processing waste into cooking gas and organic fertiliser for processing cooperatives.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/cassava-waste.jpg",
+      "photo_caption": "Cassava Waste Biogas System — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "AUC/CLR/2026/37",
+      "authorising_officer": "Osaro Ehimwenma",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Auchi Polytechnic",
+        "q2": "Edo",
+        "q3": "South South",
+        "q4": "Osaro Ehimwenma",
+        "q5": "Research Officer",
+        "q6": "osaro.e@auchi.edu.ng",
+        "q7": "+234 807 666 7700",
+        "q8": "Cassava Waste Biogas System",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Osaro and a four-person project team",
+        "q12": "osaro.e@auchi.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured cassava waste biogas system that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A modular biodigester converting cassava processing waste into cooking gas and organic fertiliser for processing cooperatives.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Cassava Waste Biogas System — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "AUC/CLR/2026/37",
+        "q36": "Osaro Ehimwenma",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-11-01T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "submitted_at": "2026-10-29T19:47:39.449Z",
+      "created_at": "2026-10-29T19:47:39.449Z",
+      "updated_at": "2026-10-29T19:47:39.449Z"
+    },
+    {
+      "id": "proj-010",
+      "project_ref": "NBTE/IBD/2026/0001",
+      "institution_id": "inst-ibd",
+      "institution_name": "The Polytechnic Ibadan",
+      "title": "Smart Grid for Rural Electrification",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "under_review",
+      "summary": "An intelligent microgrid integrating solar and wind power for reliable electricity in off-grid communities.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/smart-grid.jpg",
+      "photo_caption": "Smart Grid for Rural Electrification — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "IBD/CLR/2026/46",
+      "authorising_officer": "Bisi Ogunleye",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "The Polytechnic Ibadan",
+        "q2": "Oyo",
+        "q3": "South West",
+        "q4": "Bisi Ogunleye",
+        "q5": "Desk Officer",
+        "q6": "bisi.ogunleye@polyibadan.edu.ng",
+        "q7": "+234 803 777 8800",
+        "q8": "Smart Grid for Rural Electrification",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Bisi and a four-person project team",
+        "q12": "bisi.ogunleye@polyibadan.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured smart grid for rural electrification that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "An intelligent microgrid integrating solar and wind power for reliable electricity in off-grid communities.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Smart Grid for Rural Electrification — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "IBD/CLR/2026/46",
+        "q36": "Bisi Ogunleye",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-11-14T19:47:39.449Z",
+      "review_due_at": "2026-12-05",
+      "submitted_at": "2026-11-11T19:47:39.449Z",
+      "created_at": "2026-11-11T19:47:39.449Z",
+      "updated_at": "2026-11-11T19:47:39.449Z"
+    },
+    {
+      "id": "proj-011",
+      "project_ref": "NBTE/UNN/2026/0001",
+      "institution_id": "inst-unn",
+      "institution_name": "University of Nigeria Nsukka",
+      "title": "Biodegradable Packaging from Agricultural Waste",
+      "category": "Research product",
+      "project_type": "Research product",
+      "status": "submitted",
+      "summary": "Compostable packaging film produced from cassava peel and maize husk cellulose, with strength comparable to low-density polyethylene.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/biodegradable-packaging.jpg",
+      "photo_caption": "Biodegradable Packaging from Agricultural Waste — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "UNN/CLR/2026/57",
+      "authorising_officer": "Ngozi Eze",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "University of Nigeria Nsukka",
+        "q2": "Enugu",
+        "q3": "South East",
+        "q4": "Ngozi Eze",
+        "q5": "Research Officer",
+        "q6": "ngozi.eze@unn.edu.ng",
+        "q7": "+234 808 888 9900",
+        "q8": "Biodegradable Packaging from Agricultural Waste",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Ngozi and a four-person project team",
+        "q12": "ngozi.eze@unn.edu.ng",
+        "q13": "Research product",
+        "q14": "Completed",
+        "q15": "Workshop or laboratory tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research product services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured biodegradable packaging from agricultural waste that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "Compostable packaging film produced from cassava peel and maize husk cellulose, with strength comparable to low-density polyethylene.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Biodegradable Packaging from Agricultural Waste — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "UNN/CLR/2026/57",
+        "q36": "Ngozi Eze",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "submitted_at": "2026-11-20T19:47:39.449Z",
+      "created_at": "2026-11-20T19:47:39.449Z",
+      "updated_at": "2026-11-20T19:47:39.449Z"
+    },
+    {
+      "id": "proj-012",
+      "project_ref": "NBTE/LAS/2026/0001",
+      "institution_id": "inst-las",
+      "institution_name": "Lagos State University",
+      "title": "Cyber Hygiene Training Suite",
+      "category": "Research output",
+      "project_type": "Research output",
+      "status": "rejected",
+      "summary": "An interactive cyber-safety curriculum and phishing simulation for TVET staff and students.",
+      "summary_clearance": "no",
+      "photo_clearance": "no",
+      "has_photo": true,
+      "photo_url": "/img/projects/cyber-hygiene.jpg",
+      "photo_caption": "Cyber Hygiene Training Suite — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "LAS/CLR/2026/38",
+      "authorising_officer": "Tunde Balogun",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Lagos State University",
+        "q2": "Lagos",
+        "q3": "South West",
+        "q4": "Tunde Balogun",
+        "q5": "Innovation Officer",
+        "q6": "tunde.balogun@lasu.edu.ng",
+        "q7": "+234 802 101 1100",
+        "q8": "Cyber Hygiene Training Suite",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Tunde and a four-person project team",
+        "q12": "tunde.balogun@lasu.edu.ng",
+        "q13": "Research output",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research output services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured cyber hygiene training suite that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "An interactive cyber-safety curriculum and phishing simulation for TVET staff and students.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Cyber Hygiene Training Suite — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "No",
+        "q33": "No",
+        "q34": "None",
+        "q35": "LAS/CLR/2026/38",
+        "q36": "Tunde Balogun",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-10-26T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "submitted_at": "2026-10-23T19:47:39.449Z",
+      "created_at": "2026-10-23T19:47:39.449Z",
+      "updated_at": "2026-10-23T19:47:39.449Z"
+    },
+    {
+      "id": "proj-013",
+      "project_ref": "NBTE/ABU/2026/0001",
+      "institution_id": "inst-abu",
+      "institution_name": "Ahmadu Bello University",
+      "title": "Briquette Production from Sawdust",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "published",
+      "summary": "A manual briquetting press that turns sawdust into clean cooking fuel for peri-urban households, with a local maintenance kit.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/briquette.jpg",
+      "photo_caption": "Briquette Production from Sawdust — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "ABU/CLR/2026/43",
+      "authorising_officer": "Sani Bello",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Ahmadu Bello University",
+        "q2": "Kaduna",
+        "q3": "North West",
+        "q4": "Sani Bello",
+        "q5": "Desk Officer",
+        "q6": "sani.bello@abu.edu.ng",
+        "q7": "+234 809 999 1000",
+        "q8": "Briquette Production from Sawdust",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Sani and a four-person project team",
+        "q12": "sani.bello@abu.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "In use",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured briquette production from sawdust that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A manual briquetting press that turns sawdust into clean cooking fuel for peri-urban households, with a local maintenance kit.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Briquette Production from Sawdust — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "ABU/CLR/2026/43",
+        "q36": "Sani Bello",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-09-26T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-75lfx8vns4",
+      "published_at": "2026-10-03T19:47:39.449Z",
+      "submitted_at": "2026-09-23T19:47:39.449Z",
+      "created_at": "2026-09-23T19:47:39.449Z",
+      "updated_at": "2026-09-23T19:47:39.449Z"
+    },
+    {
+      "id": "proj-014",
+      "project_ref": "NBTE/FED/2026/0001",
+      "institution_id": "inst-fed",
+      "institution_name": "Federal College of Education",
+      "title": "Portable Grain Dryer",
+      "category": "Research output",
+      "project_type": "Research output",
+      "status": "withdrawn",
+      "summary": "A solar-assisted batch dryer that reduces post-harvest losses for smallholder grain farmers.",
+      "summary_clearance": "pending",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/grain-dryer.jpg",
+      "photo_caption": "Portable Grain Dryer — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FED/CLR/2026/30",
+      "authorising_officer": "Grace Adamu",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal College of Education",
+        "q2": "Abuja",
+        "q3": "North Central",
+        "q4": "Grace Adamu",
+        "q5": "Desk Officer",
+        "q6": "grace.adamu@fce.edu.ng",
+        "q7": "+234 806 202 2200",
+        "q8": "Portable Grain Dryer",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Grace and a four-person project team",
+        "q12": "grace.adamu@fce.edu.ng",
+        "q13": "Research output",
+        "q14": "Completed",
+        "q15": "Design",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research output services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured portable grain dryer that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A solar-assisted batch dryer that reduces post-harvest losses for smallholder grain farmers.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Portable Grain Dryer — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Pending",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "FED/CLR/2026/30",
+        "q36": "Grace Adamu",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "submitted_at": "2026-11-04T19:47:39.449Z",
+      "created_at": "2026-11-04T19:47:39.449Z",
+      "updated_at": "2026-11-04T19:47:39.449Z"
+    },
+    {
+      "id": "proj-015",
+      "project_ref": "NBTE/UNN/2026/0002",
+      "institution_id": "inst-unn",
+      "institution_name": "University of Nigeria Nsukka",
+      "title": "Low-Cost Neonatal Warmer",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "published",
+      "summary": "A passive, electricity-free neonatal warmer using phase-change material to maintain stable temperature for newborns in rural clinics.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/neonatal-warmer.jpg",
+      "photo_caption": "Low-Cost Neonatal Warmer — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "UNN/CLR/2026/34",
+      "authorising_officer": "Ngozi Eze",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "University of Nigeria Nsukka",
+        "q2": "Enugu",
+        "q3": "South East",
+        "q4": "Ngozi Eze",
+        "q5": "Research Officer",
+        "q6": "ngozi.eze@unn.edu.ng",
+        "q7": "+234 808 888 9900",
+        "q8": "Low-Cost Neonatal Warmer",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Ngozi and a four-person project team",
+        "q12": "ngozi.eze@unn.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured low-cost neonatal warmer that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A passive, electricity-free neonatal warmer using phase-change material to maintain stable temperature for newborns in rural clinics.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Low-Cost Neonatal Warmer — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "UNN/CLR/2026/34",
+        "q36": "Ngozi Eze",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-10-14T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-vprvxxdmy3",
+      "published_at": "2026-10-21T19:47:39.449Z",
+      "submitted_at": "2026-10-11T19:47:39.449Z",
+      "created_at": "2026-10-11T19:47:39.449Z",
+      "updated_at": "2026-10-11T19:47:39.449Z"
+    },
+    {
+      "id": "proj-016",
+      "project_ref": "NBTE/IBD/2026/0002",
+      "institution_id": "inst-ibd",
+      "institution_name": "The Polytechnic Ibadan",
+      "title": "Plastic Waste Recycler",
+      "category": "Research product",
+      "project_type": "Research product",
+      "status": "submitted",
+      "summary": "A small-scale shredder-extruder that turns PET plastic waste into 3D-printing filament for school workshops.",
+      "summary_clearance": "yes",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/plastic-recycler.jpg",
+      "photo_caption": "Plastic Waste Recycler — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "IBD/CLR/2026/32",
+      "authorising_officer": "Bisi Ogunleye",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "The Polytechnic Ibadan",
+        "q2": "Oyo",
+        "q3": "South West",
+        "q4": "Bisi Ogunleye",
+        "q5": "Desk Officer",
+        "q6": "bisi.ogunleye@polyibadan.edu.ng",
+        "q7": "+234 803 777 8800",
+        "q8": "Plastic Waste Recycler",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Bisi and a four-person project team",
+        "q12": "bisi.ogunleye@polyibadan.edu.ng",
+        "q13": "Research product",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research product services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured plastic waste recycler that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A small-scale shredder-extruder that turns PET plastic waste into 3D-printing filament for school workshops.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Plastic Waste Recycler — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "IBD/CLR/2026/32",
+        "q36": "Bisi Ogunleye",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "submitted_at": "2026-11-17T19:47:39.449Z",
+      "created_at": "2026-11-17T19:47:39.449Z",
+      "updated_at": "2026-11-17T19:47:39.449Z"
+    },
+    {
+      "id": "proj-017",
+      "project_ref": "NBTE/LAS/2026/0002",
+      "institution_id": "inst-las",
+      "institution_name": "Lagos State University",
+      "title": "Community Air Quality Monitor",
+      "category": "Research output",
+      "project_type": "Research output",
+      "status": "published",
+      "summary": "A low-cost sensor network that reports PM2.5 and NO2 levels across Lagos neighbourhoods via SMS and a public dashboard.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/air-sensor.jpg",
+      "photo_caption": "Community Air Quality Monitor — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "LAS/CLR/2026/39",
+      "authorising_officer": "Tunde Balogun",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Lagos State University",
+        "q2": "Lagos",
+        "q3": "South West",
+        "q4": "Tunde Balogun",
+        "q5": "Innovation Officer",
+        "q6": "tunde.balogun@lasu.edu.ng",
+        "q7": "+234 802 101 1100",
+        "q8": "Community Air Quality Monitor",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Tunde and a four-person project team",
+        "q12": "tunde.balogun@lasu.edu.ng",
+        "q13": "Research output",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive research output services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured community air quality monitor that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A low-cost sensor network that reports PM2.5 and NO2 levels across Lagos neighbourhoods via SMS and a public dashboard.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Community Air Quality Monitor — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "LAS/CLR/2026/39",
+        "q36": "Tunde Balogun",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-11-24T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-ds9hz1hmth",
+      "published_at": "2026-12-01T19:47:39.449Z",
+      "submitted_at": "2026-11-21T19:47:39.449Z",
+      "created_at": "2026-11-21T19:47:39.449Z",
+      "updated_at": "2026-11-21T19:47:39.449Z"
+    },
+    {
+      "id": "proj-018",
+      "project_ref": "",
+      "institution_id": "inst-auc",
+      "institution_name": "Auchi Polytechnic",
+      "title": "Cold Storage for Perishables",
+      "category": "Innovation or prototype",
+      "project_type": "Innovation or prototype",
+      "status": "draft",
+      "summary": "An evaporative-cooling cold room built from local clay and charcoal, keeping tomatoes and leafy greens fresh for up to two weeks.",
+      "summary_clearance": "pending",
+      "photo_clearance": "pending",
+      "has_photo": true,
+      "photo_url": "/img/projects/cold-storage.jpg",
+      "photo_caption": "Cold Storage for Perishables — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "AUC/CLR/2026/38",
+      "authorising_officer": "Osaro Ehimwenma",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Auchi Polytechnic",
+        "q2": "Edo",
+        "q3": "South South",
+        "q4": "Osaro Ehimwenma",
+        "q5": "Research Officer",
+        "q6": "osaro.e@auchi.edu.ng",
+        "q7": "+234 807 666 7700",
+        "q8": "Cold Storage for Perishables",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Osaro and a four-person project team",
+        "q12": "osaro.e@auchi.edu.ng",
+        "q13": "Innovation or prototype",
+        "q14": "Completed",
+        "q15": "Design",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive innovation or prototype services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured cold storage for perishables that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "An evaporative-cooling cold room built from local clay and charcoal, keeping tomatoes and leafy greens fresh for up to two weeks.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Cold Storage for Perishables — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Pending",
+        "q33": "Pending",
+        "q34": "None",
+        "q35": "AUC/CLR/2026/38",
+        "q36": "Osaro Ehimwenma",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 1,
+      "photo_version": 1,
+      "caption_version": 1,
+      "restrictions_version": 1,
+      "approved_snapshot": null,
+      "created_at": "2026-11-26T19:47:39.449Z",
+      "updated_at": "2026-11-26T19:47:39.449Z"
+    },
+    {
+      "id": "proj-019",
+      "project_ref": "NBTE/UNN/2026/0003",
+      "institution_id": "inst-unn",
+      "institution_name": "University of Nigeria Nsukka",
+      "title": "Constructed Wetland for Campus Wastewater",
+      "category": "Environmental Science",
+      "project_type": "Environmental Science",
+      "status": "published",
+      "summary": "A low-energy constructed wetland that treats campus wastewater using gravel beds and wetland plants, reclaimed water used for campus landscaping.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/constructed-wetland.jpg",
+      "photo_caption": "Constructed Wetland for Campus Wastewater — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "UNN/CLR/2026/51",
+      "authorising_officer": "Ngozi Eze",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "University of Nigeria Nsukka",
+        "q2": "Enugu",
+        "q3": "South East",
+        "q4": "Ngozi Eze",
+        "q5": "Research Officer",
+        "q6": "ngozi.eze@unn.edu.ng",
+        "q7": "+234 808 888 9900",
+        "q8": "Constructed Wetland for Campus Wastewater",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Ngozi and a four-person project team",
+        "q12": "ngozi.eze@unn.edu.ng",
+        "q13": "Environmental Science",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive environmental science services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured constructed wetland for campus wastewater that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A low-energy constructed wetland that treats campus wastewater using gravel beds and wetland plants, reclaimed water used for campus landscaping.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Constructed Wetland for Campus Wastewater — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "UNN/CLR/2026/51",
+        "q36": "Ngozi Eze",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-10-28T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-fixw4jnvh0",
+      "published_at": "2026-11-04T19:47:39.449Z",
+      "submitted_at": "2026-10-25T19:47:39.449Z",
+      "created_at": "2026-10-25T19:47:39.449Z",
+      "updated_at": "2026-10-25T19:47:39.449Z"
+    },
+    {
+      "id": "proj-020",
+      "project_ref": "NBTE/YAB/2026/0002",
+      "institution_id": "inst-yab",
+      "institution_name": "Yaba College of Technology",
+      "title": "Neonatal Jaundice Detector",
+      "category": "Health Sciences",
+      "project_type": "Health Sciences",
+      "status": "published",
+      "summary": "A low-cost, non-invasive bilirubin screening device that uses transcutaneous light measurement to flag newborn jaundice risk in primary health centres.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/jaundice-detector.jpg",
+      "photo_caption": "Neonatal Jaundice Detector — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "YAB/CLR/2026/36",
+      "authorising_officer": "Segun Adeyemi",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Yaba College of Technology",
+        "q2": "Lagos",
+        "q3": "South West",
+        "q4": "Segun Adeyemi",
+        "q5": "Desk Officer",
+        "q6": "segun.adeyemi@yabatech.edu.ng",
+        "q7": "+234 805 555 6600",
+        "q8": "Neonatal Jaundice Detector",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Segun and a four-person project team",
+        "q12": "segun.adeyemi@yabatech.edu.ng",
+        "q13": "Health Sciences",
+        "q14": "Completed",
+        "q15": "Field tested",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive health sciences services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured neonatal jaundice detector that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A low-cost, non-invasive bilirubin screening device that uses transcutaneous light measurement to flag newborn jaundice risk in primary health centres.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Neonatal Jaundice Detector — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "YAB/CLR/2026/36",
+        "q36": "Segun Adeyemi",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-10-21T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-um0vlmxd4l",
+      "published_at": "2026-10-28T19:47:39.449Z",
+      "submitted_at": "2026-10-18T19:47:39.449Z",
+      "created_at": "2026-10-18T19:47:39.449Z",
+      "updated_at": "2026-10-18T19:47:39.449Z"
+    },
+    {
+      "id": "proj-021",
+      "project_ref": "NBTE/FPB/2026/0004",
+      "institution_id": "inst-fpb",
+      "institution_name": "Federal Polytechnic Bauchi",
+      "title": "Solar Cold Room for Farm Produce",
+      "category": "Renewable Energy",
+      "project_type": "Renewable Energy",
+      "status": "published",
+      "summary": "A solar-powered cold room that extends the shelf life of tomatoes, peppers and leafy vegetables for smallholder farmers off the grid.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/solar-cold-room.jpg",
+      "photo_caption": "Solar Cold Room for Farm Produce — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "FPB/CLR/2026/42",
+      "authorising_officer": "Musa Ibrahim",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Federal Polytechnic Bauchi",
+        "q2": "Bauchi",
+        "q3": "North East",
+        "q4": "Musa Ibrahim",
+        "q5": "Head, Research & Innovation",
+        "q6": "musa.ibrahim@fpb.edu.ng",
+        "q7": "+234 803 111 2200",
+        "q8": "Solar Cold Room for Farm Produce",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Musa and a four-person project team",
+        "q12": "musa.ibrahim@fpb.edu.ng",
+        "q13": "Renewable Energy",
+        "q14": "Completed",
+        "q15": "In use",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive renewable energy services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured solar cold room for farm produce that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A solar-powered cold room that extends the shelf life of tomatoes, peppers and leafy vegetables for smallholder farmers off the grid.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Solar Cold Room for Farm Produce — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "FPB/CLR/2026/42",
+        "q36": "Musa Ibrahim",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-11-06T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-477p99m5f8",
+      "published_at": "2026-11-13T19:47:39.449Z",
+      "submitted_at": "2026-11-03T19:47:39.449Z",
+      "created_at": "2026-11-03T19:47:39.449Z",
+      "updated_at": "2026-11-03T19:47:39.449Z"
+    },
+    {
+      "id": "proj-022",
+      "project_ref": "NBTE/KDP/2026/0001",
+      "institution_id": "inst-kdp",
+      "institution_name": "Kaduna Polytechnic",
+      "title": "Smart Poultry Weighing Scale",
+      "category": "Agriculture",
+      "project_type": "Agriculture",
+      "status": "published",
+      "summary": "A connected weighing scale that tracks daily flock weight gain and alerts farmers to underperforming birds via SMS.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/poultry-scale.jpg",
+      "photo_caption": "Smart Poultry Weighing Scale — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "KDP/CLR/2026/38",
+      "authorising_officer": "Aisha Bello",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Kaduna Polytechnic",
+        "q2": "Kaduna",
+        "q3": "North West",
+        "q4": "Aisha Bello",
+        "q5": "Head, Innovation Unit",
+        "q6": "aisha.bello@kdp.edu.ng",
+        "q7": "+234 802 444 5500",
+        "q8": "Smart Poultry Weighing Scale",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Aisha and a four-person project team",
+        "q12": "aisha.bello@kdp.edu.ng",
+        "q13": "Agriculture",
+        "q14": "Completed",
+        "q15": "Prototype built",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive agriculture services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured smart poultry weighing scale that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A connected weighing scale that tracks daily flock weight gain and alerts farmers to underperforming birds via SMS.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Smart Poultry Weighing Scale — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "KDP/CLR/2026/38",
+        "q36": "Aisha Bello",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-005",
+      "assigned_reviewer_name": "Dr Ahmed Aliyu",
+      "assigned_at": "2026-10-14T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-wpxvhuqf5h",
+      "published_at": "2026-10-21T19:47:39.449Z",
+      "submitted_at": "2026-10-11T19:47:39.449Z",
+      "created_at": "2026-10-11T19:47:39.449Z",
+      "updated_at": "2026-10-11T19:47:39.449Z"
+    },
+    {
+      "id": "proj-023",
+      "project_ref": "NBTE/LAS/2026/0003",
+      "institution_id": "inst-las",
+      "institution_name": "Lagos State University",
+      "title": "Offline Classroom Learning Box",
+      "category": "Information Technology",
+      "project_type": "Information Technology",
+      "status": "published",
+      "summary": "A Raspberry-Pi based offline learning server that delivers curriculum video and quizzes to classrooms without internet access.",
+      "summary_clearance": "yes",
+      "photo_clearance": "yes",
+      "has_photo": true,
+      "photo_url": "/img/projects/offline-classroom.jpg",
+      "photo_caption": "Offline Classroom Learning Box — field demonstration",
+      "restrictions": "None",
+      "declarations": [
+        true,
+        true,
+        true
+      ],
+      "clearance_reference": "LAS/CLR/2026/40",
+      "authorising_officer": "Tunde Balogun",
+      "authorising_designation": "Registrar",
+      "documents": [
+        {
+          "name": "Pilot test report.pdf",
+          "size": 842000,
+          "type": "application/pdf"
+        }
+      ],
+      "answers": {
+        "q1": "Lagos State University",
+        "q2": "Lagos",
+        "q3": "South West",
+        "q4": "Tunde Balogun",
+        "q5": "Innovation Officer",
+        "q6": "tunde.balogun@lasu.edu.ng",
+        "q7": "+234 802 101 1100",
+        "q8": "Offline Classroom Learning Box",
+        "q9": "School of Engineering and Technology",
+        "q10": "2025–2026",
+        "q11": "Dr. Tunde and a four-person project team",
+        "q12": "tunde.balogun@lasu.edu.ng",
+        "q13": "Information Technology",
+        "q14": "Completed",
+        "q15": "In use",
+        "q16": "Test results, Demonstration record, Photo",
+        "q17": "Smallholder farmers and rural households face unreliable and expensive information technology services. The solution is designed for community cooperatives and local technicians.",
+        "q18": "A locally manufactured offline classroom learning box that uses available materials and a simplified production process, lowering cost by about 35 percent.",
+        "q19": "A prototype was built and tested over eight weeks with 24 users. Throughput improved by 28 percent and the failure rate stayed below 5 percent.",
+        "q20": "The pilot covered one state and one season; performance over a full annual cycle is not yet verified.",
+        "q21": "Testing, Certification",
+        "q22": "None",
+        "q23": "",
+        "q24": "",
+        "q25": "The solution can be produced by local fabrication workshops and sold through agricultural cooperatives, with a service and spare-parts model.",
+        "q26": "Funding, Testing",
+        "q27": "Run a 90-day pilot with two cooperatives and publish the independent test report.",
+        "q28": "A Raspberry-Pi based offline learning server that delivers curriculum video and quizzes to classrooms without internet access.",
+        "q29": "/img/brand/nbte-logo-dark.svg",
+        "q30": "Offline Classroom Learning Box — field demonstration",
+        "q31": "Pilot test report.pdf",
+        "q32": "Yes",
+        "q33": "Yes",
+        "q34": "None",
+        "q35": "LAS/CLR/2026/40",
+        "q36": "Tunde Balogun",
+        "q37": "Registrar",
+        "q38": "All three declarations ticked",
+        "q39": ""
+      },
+      "summary_version": 2,
+      "photo_version": 2,
+      "caption_version": 2,
+      "restrictions_version": 2,
+      "approved_snapshot": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "score": 82,
+      "grade": "A",
+      "assigned_reviewer_id": "user-004",
+      "assigned_reviewer_name": "Dr Fatima Bello",
+      "assigned_at": "2026-11-02T19:47:39.449Z",
+      "review_due_at": "2026-12-09",
+      "public_slug": "p-ujde1hbs30",
+      "published_at": "2026-11-09T19:47:39.449Z",
+      "submitted_at": "2026-10-30T19:47:39.449Z",
+      "created_at": "2026-10-30T19:47:39.449Z",
+      "updated_at": "2026-10-30T19:47:39.449Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-001",
+      "email": "admin@nbte.gov.ng",
+      "full_name": "System Administrator",
+      "role": "superadmin",
+      "status": "active",
+      "password": "admin123",
+      "created_at": "2026-06-05T19:47:39.449Z"
+    },
+    {
+      "id": "user-002",
+      "email": "desk@nbte.gov.ng",
+      "full_name": "Hassan Adamu",
+      "role": "nbte_desk_officer",
+      "status": "active",
+      "password": "desk123",
+      "created_at": "2026-06-10T19:47:39.449Z"
+    },
+    {
+      "id": "user-003",
+      "email": "ir@nbte.gov.ng",
+      "full_name": "Amina Mohammed",
+      "role": "ir_officer",
+      "status": "active",
+      "password": "ir123",
+      "created_at": "2026-06-15T19:47:39.449Z"
+    },
+    {
+      "id": "user-004",
+      "email": "review@nbte.gov.ng",
+      "full_name": "Dr Fatima Bello",
+      "role": "review_committee",
+      "status": "active",
+      "password": "review123",
+      "created_at": "2026-06-20T19:47:39.449Z"
+    },
+    {
+      "id": "user-005",
+      "email": "ahmed@nbte.gov.ng",
+      "full_name": "Dr Ahmed Aliyu",
+      "role": "review_committee",
+      "status": "active",
+      "password": "review123",
+      "created_at": "2026-06-25T19:47:39.449Z"
+    },
+    {
+      "id": "user-006",
+      "email": "ict@nbte.gov.ng",
+      "full_name": "Yakubu Sani",
+      "role": "ict_publisher",
+      "status": "active",
+      "password": "ict123",
+      "created_at": "2026-06-30T19:47:39.449Z"
+    },
+    {
+      "id": "user-007",
+      "email": "inst@nbte.gov.ng",
+      "full_name": "Musa Ibrahim",
+      "role": "institution_desk_officer",
+      "institution_id": "inst-fpb",
+      "status": "active",
+      "password": "inst123",
+      "created_at": "2026-07-05T19:47:39.449Z"
+    },
+    {
+      "id": "user-008",
+      "email": "hauwa@nbte.gov.ng",
+      "full_name": "Hauwa Yusuf",
+      "role": "institution_desk_officer",
+      "institution_id": "inst-fptk",
+      "status": "active",
+      "password": "inst123",
+      "created_at": "2026-07-10T19:47:39.449Z"
+    },
+    {
+      "id": "user-009",
+      "email": "chinedu@nbte.gov.ng",
+      "full_name": "Chinedu Obi",
+      "role": "institution_desk_officer",
+      "institution_id": "inst-ssi",
+      "status": "active",
+      "password": "inst123",
+      "created_at": "2026-07-15T19:47:39.449Z"
+    },
+    {
+      "id": "user-010",
+      "email": "aisha@nbte.gov.ng",
+      "full_name": "Aisha Bello",
+      "role": "institution_desk_officer",
+      "institution_id": "inst-kdp",
+      "status": "active",
+      "password": "inst123",
+      "created_at": "2026-07-20T19:47:39.449Z"
+    },
+    {
+      "id": "user-011",
+      "email": "gifted@nbte.gov.ng",
+      "full_name": "Gifted Adeyemi",
+      "role": "review_committee",
+      "status": "inactive",
+      "password": "review123",
+      "created_at": "2026-07-25T19:47:39.449Z"
+    },
+    {
+      "id": "user-012",
+      "email": "powergrid@powergrid.ng",
+      "full_name": "PowerGrid Solutions",
+      "role": "industry_partner",
+      "status": "active",
+      "password": "power123",
+      "created_at": "2026-07-30T19:47:39.449Z"
+    },
+    {
+      "id": "user-013",
+      "email": "agrovet@agrovet.ng",
+      "full_name": "AgroVet Nigeria",
+      "role": "industry_partner",
+      "status": "active",
+      "password": "agro123",
+      "created_at": "2026-08-04T19:47:39.449Z"
+    },
+    {
+      "id": "user-014",
+      "email": "solarnaija@solar.ng",
+      "full_name": "SolarNaija Ltd",
+      "role": "industry_partner",
+      "status": "inactive",
+      "password": "solar123",
+      "created_at": "2026-08-09T19:47:39.449Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-001",
+      "project_id": "proj-001",
+      "project_ref": "NBTE/FPB/2026/0001",
+      "reviewer_id": "user-004",
+      "reviewer": "Dr Fatima Bello",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Checks satisfactory"
+      ],
+      "note": "All checks satisfactory. The clearance letter matches the exact summary and photograph supplied.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-11-04T19:47:39.449Z"
+    },
+    {
+      "id": "review-002",
+      "project_id": "proj-002",
+      "project_ref": "NBTE/FPB/2026/0002",
+      "reviewer_id": "user-005",
+      "reviewer": "Dr Ahmed Aliyu",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "no",
+          "reason": "The photograph is not yet cleared by the institution."
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Clearance pending"
+      ],
+      "note": "Technically approved. Photo clearance is still pending at the institution; the gate must hold publication until it is cleared.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-11-14T19:47:39.450Z"
+    },
+    {
+      "id": "review-003",
+      "project_id": "proj-003",
+      "project_ref": "NBTE/FPB/2026/0003",
+      "reviewer_id": "user-004",
+      "reviewer": "Dr Fatima Bello",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "no",
+          "reason": "No independent test report was supplied."
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 4,
+        "s2": 5,
+        "s3": 6,
+        "s4": 4,
+        "s5": 5,
+        "s6": 6,
+        "s7": 4,
+        "s8": 5,
+        "s9": 6,
+        "s10": 4
+      },
+      "total": 49,
+      "grade": "C",
+      "decision": "hold",
+      "reason_codes": [
+        "Evidence insufficient",
+        "Claims need correction"
+      ],
+      "note": "Supply the independent test report and clarify the feed-spillage figures in Q19. The claim is stronger than the evidence supplied.",
+      "action_owner": "Federal Polytechnic Bauchi",
+      "due_at": "2026-12-07",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 1,
+        "photo_version": 1,
+        "caption_version": 1,
+        "restrictions_version": 1,
+        "photo_present": true
+      },
+      "created_at": "2026-11-20T19:47:39.450Z"
+    },
+    {
+      "id": "review-004",
+      "project_id": "proj-005",
+      "project_ref": "NBTE/FPTK/2026/0002",
+      "reviewer_id": "user-005",
+      "reviewer": "Dr Ahmed Aliyu",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Checks satisfactory"
+      ],
+      "note": "Clear and well evidenced. Recommended for the showcase.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-10-31T19:47:39.450Z"
+    },
+    {
+      "id": "review-005",
+      "project_id": "proj-008",
+      "project_ref": "NBTE/YAB/2026/0001",
+      "reviewer_id": "user-004",
+      "reviewer": "Dr Fatima Bello",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Checks satisfactory"
+      ],
+      "note": "Household testing is convincing and the summary is accurate.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-10-23T19:47:39.450Z"
+    },
+    {
+      "id": "review-006",
+      "project_id": "proj-009",
+      "project_ref": "NBTE/AUC/2026/0001",
+      "reviewer_id": "user-005",
+      "reviewer": "Dr Ahmed Aliyu",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "na",
+          "reason": "No photograph is used for this project."
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Checks satisfactory"
+      ],
+      "note": "No photograph was supplied, so clearance is recorded as “No photo”. The project may publish without an image.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-11-12T19:47:39.450Z"
+    },
+    {
+      "id": "review-007",
+      "project_id": "proj-013",
+      "project_ref": "NBTE/ABU/2026/0001",
+      "reviewer_id": "user-004",
+      "reviewer": "Dr Fatima Bello",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "yes"
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 7,
+        "s2": 8,
+        "s3": 9,
+        "s4": 7,
+        "s5": 8,
+        "s6": 9,
+        "s7": 7,
+        "s8": 8,
+        "s9": 9,
+        "s10": 7
+      },
+      "total": 79,
+      "grade": "B",
+      "decision": "approved",
+      "reason_codes": [
+        "Checks satisfactory"
+      ],
+      "note": "Approved after a satisfactory field demonstration.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 2,
+        "photo_version": 2,
+        "caption_version": 2,
+        "restrictions_version": 2,
+        "photo_present": true
+      },
+      "created_at": "2026-10-11T19:47:39.450Z"
+    },
+    {
+      "id": "review-008",
+      "project_id": "proj-012",
+      "project_ref": "NBTE/LAS/2026/0001",
+      "reviewer_id": "user-005",
+      "reviewer": "Dr Ahmed Aliyu",
+      "round": 1,
+      "checks": {
+        "c1": {
+          "answer": "yes"
+        },
+        "c2": {
+          "answer": "yes"
+        },
+        "c3": {
+          "answer": "no",
+          "reason": "No research contribution or innovative product is described."
+        },
+        "c4": {
+          "answer": "yes"
+        },
+        "c5": {
+          "answer": "yes"
+        },
+        "c6": {
+          "answer": "yes"
+        },
+        "c7": {
+          "answer": "yes"
+        },
+        "c8": {
+          "answer": "yes"
+        },
+        "c9": {
+          "answer": "yes"
+        },
+        "c10": {
+          "answer": "yes"
+        }
+      },
+      "scores": {
+        "s1": 4,
+        "s2": 5,
+        "s3": 6,
+        "s4": 4,
+        "s5": 5,
+        "s6": 6,
+        "s7": 4,
+        "s8": 5,
+        "s9": 6,
+        "s10": 4
+      },
+      "total": 49,
+      "grade": "C",
+      "decision": "reject",
+      "reason_codes": [
+        "Outside scope"
+      ],
+      "note": "The submission is a training curriculum rather than a research or innovation output within the portal scope.",
+      "conflict": true,
+      "versions_seen": {
+        "summary_version": 1,
+        "photo_version": 1,
+        "caption_version": 1,
+        "restrictions_version": 1,
+        "photo_present": true
+      },
+      "created_at": "2026-11-10T19:47:39.450Z"
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq-001",
+      "reference": "ENQ-2026-0001",
+      "project_id": "proj-001",
+      "project_ref": "NBTE/FPB/2026/0001",
+      "project_title": "Solar-Powered Water Purification System",
+      "partner_name": "Adeolu Okafor",
+      "organisation": "GreenTech Solutions",
+      "email": "adeolu@greentech.ng",
+      "phone": "+234 803 123 4567",
+      "message": "We manufacture solar components in Kaduna and would like to discuss a pilot deployment of the water purification unit in three rural communities. Please share the current test results and any production requirements.",
+      "consent": true,
+      "status": "new",
+      "priority": "high",
+      "created_at": "2026-11-30T19:47:39.450Z",
+      "ir_notes": "Potential manufacturing partner. Verify company registration before routing.",
+      "messages": []
+    },
+    {
+      "id": "enq-002",
+      "reference": "ENQ-2026-0002",
+      "project_id": "proj-001",
+      "project_ref": "NBTE/FPB/2026/0001",
+      "project_title": "Solar-Powered Water Purification System",
+      "partner_name": "Ngozi Eze",
+      "organisation": "AquaPure Nigeria",
+      "email": "ngozi@aquapure.ng",
+      "phone": "+234 805 888 2200",
+      "message": "AquaPure would like to explore a pilot deployment of the purification system in three rural local government areas, with co-funding for the first six months.",
+      "consent": true,
+      "status": "routed",
+      "priority": "normal",
+      "created_at": "2026-11-25T19:47:39.450Z",
+      "routed_to": "Federal Polytechnic Bauchi",
+      "routed_to_id": "inst-fpb",
+      "routed_by": "Amina Mohammed",
+      "routed_at": "2026-11-28T19:47:39.450Z",
+      "response_due_at": "2026-12-05",
+      "ir_notes": "Routed after a scoping call. Institution response is outstanding.",
+      "messages": []
+    },
+    {
+      "id": "enq-003",
+      "reference": "ENQ-2026-0003",
+      "project_id": "proj-005",
+      "project_ref": "NBTE/FPTK/2026/0002",
+      "project_title": "Poultry House Climate Controller",
+      "partner_name": "Tunde Balogun",
+      "organisation": "DevHub Africa",
+      "email": "tunde@devhub.africa",
+      "phone": "+234 809 112 3344",
+      "message": "DevHub Africa is offering pro-bono engineering support to take the poultry climate controller to production. We can provide firmware review and a small manufacturing run.",
+      "consent": true,
+      "status": "responded",
+      "priority": "normal",
+      "created_at": "2026-11-20T19:47:39.450Z",
+      "routed_to": "Federal Polytechnic Kaura Namoda",
+      "routed_to_id": "inst-fptk",
+      "routed_by": "Amina Mohammed",
+      "routed_at": "2026-11-23T19:47:39.450Z",
+      "response_due_at": "2026-11-30",
+      "institution_response": "The institution accepted the offer and scheduled a technical call for next week.",
+      "ir_notes": "Institution responded within the target window.",
+      "messages": [
+        {
+          "author": "Federal Polytechnic Kaura Namoda",
+          "body": "We accept the offer and will share the firmware repository before the call.",
+          "created_at": "2026-11-26T19:47:39.450Z"
+        }
+      ]
+    },
+    {
+      "id": "enq-004",
+      "reference": "ENQ-2026-0004",
+      "partner_name": "Unknown sender",
+      "organisation": "QuickCash Promotions",
+      "email": "promo@quickcash.example",
+      "phone": "",
+      "message": "Congratulations! You have won a business grant. Send your bank details to claim the award immediately.",
+      "consent": true,
+      "status": "closed",
+      "priority": "low",
+      "created_at": "2026-11-21T19:47:39.450Z",
+      "close_outcome": "Spam or invalid",
+      "ir_notes": "Automated spam. Closed without routing.",
+      "messages": []
+    },
+    {
+      "id": "enq-005",
+      "reference": "ENQ-2026-0005",
+      "project_id": "proj-001",
+      "project_ref": "NBTE/FPB/2026/0001",
+      "project_title": "Solar-Powered Water Purification System",
+      "partner_name": "Halima Bello",
+      "organisation": "MedTech Nigeria",
+      "email": "halima@medtech.ng",
+      "phone": "+234 802 445 6677",
+      "message": "MedTech Nigeria seeks a research partner for clinical validation of low-cost diagnostic devices and would like to visit the Bauchi team.",
+      "consent": true,
+      "status": "held",
+      "priority": "high",
+      "created_at": "2026-11-29T19:47:39.450Z",
+      "ir_notes": "Waiting for the partner to confirm the proposed visit dates.",
+      "messages": []
+    }
+  ],
+  "notifications": [
+    {
+      "id": "4956b13f-f4c1-49fc-a61d-b1180c9f7245",
+      "audience": "nbte_desk_officer",
+      "title": "New submission waiting",
+      "body": "NBTE/FPTK/2026/0003 — Biogas Digester for Hostel Kitchens needs a reviewer assignment.",
+      "link": "/assignments",
+      "tone": "primary",
+      "created_at": "2026-12-02T16:47:39.450Z",
+      "read_by": []
+    },
+    {
+      "id": "61a2342f-0ea4-4bb5-b9cd-714ecfe6b784",
+      "audience": "review_committee",
+      "title": "Review due in 6 days",
+      "body": "NBTE/FPTK/2026/0001 — Mobile App for Agricultural Market Prices is assigned to you.",
+      "link": "/reviews",
+      "tone": "warning",
+      "created_at": "2026-12-02T14:47:39.450Z",
+      "read_by": []
+    },
+    {
+      "id": "4a65bf49-ed26-4d04-9ab3-7737aad64073",
+      "audience": "ict_publisher",
+      "title": "Approved, waiting on clearance",
+      "body": "NBTE/FPB/2026/0002 is approved but photo clearance is still pending.",
+      "link": "/projects",
+      "tone": "warning",
+      "created_at": "2026-12-02T12:47:39.450Z",
+      "read_by": []
+    },
+    {
+      "id": "0af6ee64-752c-4306-97f1-cc57e4bd5804",
+      "audience": "institution_desk_officer",
+      "title": "Action needed on a submission",
+      "body": "NBTE/FPB/2026/0003 was placed on hold. Read the reviewer note and resubmit.",
+      "link": "/projects",
+      "tone": "warning",
+      "created_at": "2026-12-01T19:47:39.450Z",
+      "read_by": []
+    },
+    {
+      "id": "d460e6a5-37b1-487a-980d-6bb58ed6dfd2",
+      "audience": "all",
+      "title": "Project published",
+      "body": "Solar-Powered Water Purification System is now live on the public showcase.",
+      "link": "/publications",
+      "tone": "success",
+      "created_at": "2026-11-30T19:47:39.450Z",
+      "read_by": []
+    }
+  ],
+  "activity": [
+    {
+      "id": "a1f03959-e152-4a68-815a-3d687034d65b",
+      "actor": "Dr Fatima Bello",
+      "role": "Reviewer",
+      "action": "placed on hold",
+      "old_value": "Under review",
+      "new_value": "Hold",
+      "time": "1d ago",
+      "created_at": "2026-12-01T19:47:39.450Z",
+      "tone": "warning"
+    },
+    {
+      "id": "09b30954-41b0-4871-9bc5-1d0ca0da842a",
+      "actor": "Yakubu Sani",
+      "role": "ICT Publisher",
+      "action": "published to the showcase",
+      "old_value": "Approved",
+      "new_value": "Published",
+      "time": "2d ago",
+      "created_at": "2026-11-30T19:47:39.450Z",
+      "tone": "success"
+    },
+    {
+      "id": "53dded29-ceb9-43b6-94a5-95f5051de70c",
+      "actor": "Hassan Adamu",
+      "role": "NBTE Desk Officer",
+      "action": "assigned a reviewer",
+      "old_value": "Submitted",
+      "new_value": "Under review",
+      "time": "3d ago",
+      "created_at": "2026-11-29T19:47:39.450Z",
+      "tone": "info"
+    },
+    {
+      "id": "caf103b8-7145-412b-acf3-347dff6d2409",
+      "actor": "Federal Polytechnic Bauchi",
+      "role": "Institution",
+      "action": "submitted a project",
+      "time": "3d ago",
+      "created_at": "2026-11-29T19:47:39.450Z",
+      "tone": "primary"
+    },
+    {
+      "id": "b2676feb-852f-4c94-b885-9b9644c74640",
+      "actor": "Amina Mohammed",
+      "role": "IR Officer",
+      "action": "routed an enquiry",
+      "time": "4d ago",
+      "created_at": "2026-11-28T19:47:39.450Z",
+      "tone": "primary"
+    },
+    {
+      "id": "7641d95f-2699-4e66-9969-a984a7154e2f",
+      "actor": "Federal Polytechnic Bauchi",
+      "role": "Institution",
+      "action": "updated photo clearance",
+      "old_value": "Pending",
+      "new_value": "Yes",
+      "time": "5d ago",
+      "created_at": "2026-11-27T19:47:39.450Z",
+      "tone": "info"
+    }
+  ],
+  "requestTypes": [
+    {
+      "id": "reqtype-01",
+      "code": "REQ-PROJ",
+      "name": "Project submission",
+      "description": "Submit a TVET innovation through the 39-question instrument.",
+      "group": "Submission",
+      "sla_days": 14,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-06-25T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-02",
+      "code": "REQ-INST",
+      "name": "Institution registration",
+      "description": "Register a polytechnic, college or university for portal access.",
+      "group": "Registry",
+      "sla_days": 10,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-07-01T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-03",
+      "code": "REQ-STATUS",
+      "name": "Institution status change",
+      "description": "Request a change of portal status, ownership or contact details.",
+      "group": "Registry",
+      "sla_days": 7,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-07-07T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-04",
+      "code": "REQ-ENQ",
+      "name": "Industry enquiry",
+      "description": "Route a partnership or commercialisation enquiry to an institution.",
+      "group": "Industry",
+      "sla_days": 5,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-07-13T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-05",
+      "code": "REQ-PUB",
+      "name": "Publication request",
+      "description": "Request public release of a cleared project.",
+      "group": "Submission",
+      "sla_days": 3,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-07-19T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-06",
+      "code": "REQ-ACCESS",
+      "name": "Access & permission request",
+      "description": "Ask for a new role or additional module access.",
+      "group": "Access",
+      "sla_days": 2,
+      "requires_approval": true,
+      "active": true,
+      "created_at": "2026-07-25T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-07",
+      "code": "REQ-CORRECT",
+      "name": "Data correction",
+      "description": "Correct an institution, project or user record.",
+      "group": "Support",
+      "sla_days": 4,
+      "requires_approval": false,
+      "active": true,
+      "created_at": "2026-07-31T19:47:39.450Z"
+    },
+    {
+      "id": "reqtype-08",
+      "code": "REQ-SUPPORT",
+      "name": "Technical support",
+      "description": "Report a portal defect or request help using the system.",
+      "group": "Support",
+      "sla_days": 2,
+      "requires_approval": false,
+      "active": true,
+      "created_at": "2026-08-06T19:47:39.450Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-res",
+      "code": "RES",
+      "name": "Research output",
+      "description": "Studies, reports and evidence generated through structured research.",
+      "tone": "blue",
+      "active": true,
+      "created_at": "2026-06-15T19:47:39.450Z"
+    },
+    {
+      "id": "cat-inn",
+      "code": "INN",
+      "name": "Innovation or prototype",
+      "description": "Working prototypes, devices and processes at any development stage.",
+      "tone": "violet",
+      "active": true,
+      "created_at": "2026-06-20T19:47:39.450Z"
+    },
+    {
+      "id": "cat-prd",
+      "code": "PRD",
+      "name": "Research product",
+      "description": "Packaged products, kits and services ready for adoption.",
+      "tone": "teal",
+      "active": true,
+      "created_at": "2026-06-25T19:47:39.450Z"
+    },
+    {
+      "id": "cat-env",
+      "code": "ENV",
+      "name": "Environmental Science",
+      "description": "Water, waste, climate and natural resource management.",
+      "tone": "green",
+      "active": true,
+      "created_at": "2026-06-30T19:47:39.450Z"
+    },
+    {
+      "id": "cat-hlt",
+      "code": "HLT",
+      "name": "Health Sciences",
+      "description": "Medical devices, diagnostics and public health tools.",
+      "tone": "rose",
+      "active": true,
+      "created_at": "2026-07-05T19:47:39.450Z"
+    },
+    {
+      "id": "cat-ren",
+      "code": "REN",
+      "name": "Renewable Energy",
+      "description": "Solar, wind, biomass and clean cooking technologies.",
+      "tone": "amber",
+      "active": true,
+      "created_at": "2026-07-10T19:47:39.450Z"
+    },
+    {
+      "id": "cat-agr",
+      "code": "AGR",
+      "name": "Agriculture",
+      "description": "Agri-tech, post-harvest handling and extension services.",
+      "tone": "mint",
+      "active": true,
+      "created_at": "2026-07-15T19:47:39.450Z"
+    },
+    {
+      "id": "cat-ict",
+      "code": "ICT",
+      "name": "Information Technology",
+      "description": "Software, data, AI and digital inclusion solutions.",
+      "tone": "indigo",
+      "active": true,
+      "created_at": "2026-07-20T19:47:39.450Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-01",
+      "code": "RULE-39Q",
+      "name": "All 39 questions required",
+      "description": "A project cannot be submitted until every required question in the instrument is answered.",
+      "module": "projects",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-05T19:47:39.450Z"
+    },
+    {
+      "id": "rule-02",
+      "code": "RULE-NONE",
+      "name": "“None” choices stand alone",
+      "description": "Q16, Q21 and Q26 cannot combine their “None” choice with any other option.",
+      "module": "projects",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-09T19:47:39.450Z"
+    },
+    {
+      "id": "rule-03",
+      "code": "RULE-10CHK",
+      "name": "Ten review checks",
+      "description": "Reviewers must answer all ten checks; “Not applicable” needs a reason.",
+      "module": "reviews",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-13T19:47:39.450Z"
+    },
+    {
+      "id": "rule-04",
+      "code": "RULE-CHK17",
+      "name": "Checks 1–7 block approval",
+      "description": "Approved is refused when any of checks 1 to 7 is “No”.",
+      "module": "reviews",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-17T19:47:39.450Z"
+    },
+    {
+      "id": "rule-05",
+      "code": "RULE-GATE",
+      "name": "Six-point publication gate",
+      "description": "Publishing requires Approved status, summary Yes, matching photo clearance, restrictions, declarations and a current approved version.",
+      "module": "publications",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-21T19:47:39.450Z"
+    },
+    {
+      "id": "rule-06",
+      "code": "RULE-PUB4",
+      "name": "Four public fields only",
+      "description": "Only institution, title, summary and a cleared photo with caption are ever public.",
+      "module": "publications",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-07-25T19:47:39.450Z"
+    },
+    {
+      "id": "rule-07",
+      "code": "RULE-REF",
+      "name": "Reference serials never repeat",
+      "description": "The next serial is the highest existing number for that institution and year plus one, including withdrawn projects.",
+      "module": "projects",
+      "severity": "warning",
+      "enabled": true,
+      "created_at": "2026-07-29T19:47:39.450Z"
+    },
+    {
+      "id": "rule-08",
+      "code": "RULE-D8",
+      "name": "Approved content changes re-review",
+      "description": "Editing the summary, photo, caption or restrictions after approval returns the project to Submitted.",
+      "module": "publications",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-08-02T19:47:39.450Z"
+    },
+    {
+      "id": "rule-09",
+      "code": "RULE-INST",
+      "name": "Institution must be approved",
+      "description": "Suspended or inactive institutions cannot submit new projects.",
+      "module": "institutions",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-08-06T19:47:39.450Z"
+    },
+    {
+      "id": "rule-10",
+      "code": "RULE-ENQ",
+      "name": "Enquiry consent required",
+      "description": "An enquiry can only be routed while the project is Published and the partner consented.",
+      "module": "enquiries",
+      "severity": "critical",
+      "enabled": true,
+      "created_at": "2026-08-10T19:47:39.450Z"
+    },
+    {
+      "id": "rule-11",
+      "code": "RULE-SLA",
+      "name": "Response targets",
+      "description": "Reviews default to 14 days and routed enquiries to 7 days.",
+      "module": "enquiries",
+      "severity": "warning",
+      "enabled": true,
+      "created_at": "2026-08-14T19:47:39.450Z"
+    },
+    {
+      "id": "rule-12",
+      "code": "RULE-AUDIT",
+      "name": "Audit trail",
+      "description": "Who, role, time and old to new values are recorded for every workflow change.",
+      "module": "settings",
+      "severity": "info",
+      "enabled": true,
+      "created_at": "2026-08-18T19:47:39.450Z"
+    }
+  ],
+  "permissions": {
+    "superadmin": {
+      "dashboard": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "projects": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "reviews": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "assignments": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "publications": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "enquiries": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "institutions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "users": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "permissions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "request_types": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "categories": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "rules": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ],
+      "settings": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "publish"
+      ]
+    },
+    "nbte_desk_officer": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [
+        "view",
+        "create",
+        "edit",
+        "approve"
+      ],
+      "reviews": [
+        "view"
+      ],
+      "assignments": [
+        "view",
+        "edit"
+      ],
+      "publications": [],
+      "enquiries": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "institutions": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "users": [],
+      "permissions": [],
+      "request_types": [
+        "view"
+      ],
+      "categories": [
+        "view"
+      ],
+      "rules": [
+        "view"
+      ],
+      "settings": []
+    },
+    "ir_officer": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [
+        "view"
+      ],
+      "reviews": [],
+      "assignments": [],
+      "publications": [],
+      "enquiries": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "institutions": [
+        "view"
+      ],
+      "users": [],
+      "permissions": [],
+      "request_types": [],
+      "categories": [
+        "view"
+      ],
+      "rules": [],
+      "settings": []
+    },
+    "review_committee": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [
+        "view"
+      ],
+      "reviews": [
+        "view",
+        "create",
+        "edit",
+        "approve"
+      ],
+      "assignments": [],
+      "publications": [],
+      "enquiries": [],
+      "institutions": [],
+      "users": [],
+      "permissions": [],
+      "request_types": [],
+      "categories": [
+        "view"
+      ],
+      "rules": [
+        "view"
+      ],
+      "settings": []
+    },
+    "ict_publisher": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [
+        "view"
+      ],
+      "reviews": [],
+      "assignments": [],
+      "publications": [
+        "view",
+        "create",
+        "edit",
+        "publish"
+      ],
+      "enquiries": [],
+      "institutions": [],
+      "users": [],
+      "permissions": [],
+      "request_types": [],
+      "categories": [
+        "view"
+      ],
+      "rules": [],
+      "settings": []
+    },
+    "institution_desk_officer": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "reviews": [],
+      "assignments": [],
+      "publications": [],
+      "enquiries": [],
+      "institutions": [],
+      "users": [],
+      "permissions": [],
+      "request_types": [
+        "view"
+      ],
+      "categories": [
+        "view"
+      ],
+      "rules": [],
+      "settings": []
+    },
+    "industry_partner": {
+      "dashboard": [
+        "view"
+      ],
+      "projects": [],
+      "reviews": [],
+      "assignments": [],
+      "publications": [
+        "view"
+      ],
+      "enquiries": [
+        "view",
+        "create"
+      ],
+      "institutions": [],
+      "users": [],
+      "permissions": [],
+      "request_types": [],
+      "categories": [],
+      "rules": [],
+      "settings": []
+    }
+  },
+  "settings": {
+    "portalName": "NBTE TVET Research & Innovation Portal",
+    "supportEmail": "innovation@nbte.gov.ng",
+    "organisation": "National Board for Technical Education",
+    "brandTagline": "Research & Innovation",
+    "contactPhone": "+234 9 291 0000",
+    "contactAddress": "Plot B, Bida Road, Garki, Abuja, FCT, Nigeria",
+    "academicYear": "2026",
+    "simulatedEmail": true,
+    "publicationGate": true,
+    "showDemoCredentials": true,
+    "allowSelfRegistration": false,
+    "requireEmailVerification": true,
+    "defaultRole": "institution_desk_officer",
+    "reviewPassScore": 60,
+    "submissionOpen": true,
+    "maintenanceMode": false,
+    "itemsPerPage": 9,
+    "demoRibbon": true,
+    "defaultReviewDays": 14,
+    "defaultEnquiryDays": 7,
+    "showScoresToInstitutions": false
+  }
+}

@@ -7,8 +7,16 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "seed": "tsx db/seed.ts",
-    "test:rules": "tsx scripts/test-rules.ts"
+    "typecheck": "tsc --noEmit",
+    "test:rules": "tsx scripts/test-rules.ts",
+    "db:export": "tsx scripts/db/export-seed.ts",
+    "db:sql": "node scripts/db/generate-seed-sql.mjs",
+    "db:seed": "node scripts/db/seed-supabase.mjs",
+    "db:verify": "node scripts/db/verify-supabase.mjs",
+    "qa:smoke": "node scripts/qa/nbte-qa3.mjs",
+    "qa:flows": "node scripts/qa/nbte-flows.mjs",
+    "qa:ux": "node scripts/qa/nbte-qa4.mjs",
+    "qa:supabase": "node scripts/qa/supabase-connect.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

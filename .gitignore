@@ -22,3 +22,9 @@ npm-debug.log*
 
 # Coverage
 coverage/
+
+# QA screenshot artifacts (captured by scripts/qa/*.mjs)
+qa-*.png
+
+# Local MCP config contains no secrets but is session-specific
+.mcp.json

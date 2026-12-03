@@ -70,10 +70,9 @@ function toRow(table: string, record: object): Row {
   return row;
 }
 
-/** DB row -> store record (copy; nulls become absent, server fields dropped). */
+/** DB row -> store record (nulls become absent; server-managed columns kept). */
 function fromRow(table: string, row: Row): Row {
   const record: Row = { ...row };
-  delete record.updated_at;
   for (const key of OPTIONAL[table] ?? []) {
     if (record[key] === null) delete record[key];
   }

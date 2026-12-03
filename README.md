@@ -8,7 +8,7 @@ A production-ready Research & Innovation Management Portal for TVET Institutions
 - **Styling:** NBTE QA Design System (copied verbatim) + Tailwind CSS
 - **State:** Zustand + TanStack Query
 - **Forms:** React Hook Form + Zod
-- **Database:** SQLite3 (local) → Supabase (planned)
+- **Database:** browser `localStorage` (default) **or** hosted Supabase/Postgres — switchable at build time
 - **Deployment:** Cloudflare Pages
 
 ## Design System
@@ -28,15 +28,53 @@ Brand assets (logo suite) copied from NBTE QA `static/img/brand/`.
 # Install dependencies
 npm install
 
-# Seed the database
-npm run seed
-
-# Start development server
+# Start development server (data lives in localStorage)
 npm run dev
 
 # Build for production
 npm run build
 ```
+
+## Data backends (local ↔ Supabase)
+
+The portal runs against **either** backend, selected by `VITE_DATA_BACKEND` in
+`.env` (copy from `.env.example`):
+
+| Value | Data lives in | Used for |
+|-------|---------------|----------|
+| `local` (default) | browser `localStorage` | offline development, QA suites |
+| `supabase` | hosted Postgres (PostgREST) | shared staging / production |
+
+```bash
+VITE_DATA_BACKEND=local     npm run dev   # offline, instant, no network
+VITE_DATA_BACKEND=supabase  npm run dev   # hydrates from Postgres at boot
+```
+
+The app logs `[NBTE] Supabase backend connected — 23 projects, 11 institutions, 14 accounts.`
+on boot when Supabase mode is active. See [`supabase/README.md`](supabase/README.md)
+for the full schema, seed and verification workflow:
+
+```bash
+npm run db:export     # store -> supabase/seed/portal-seed.json
+npm run db:sql        # seed JSON -> supabase/migrations/0002_seed_data.sql
+npm run db:seed       # upsert into the live project (safe to re-run)
+npm run db:verify     # 22 read-only checks (exit 1 on mismatch)
+```
+
+## QA suites
+
+Browser regression tests (need Playwright; on macOS 12 use `npm i --no-save playwright@1.49.1`):
+
+```bash
+npm run test:rules    # 33 rules unit checks
+npm run qa:smoke      # 23 checks (landing, guide dock, notifications, mobile overflow)
+npm run qa:flows      # 18 end-to-end flow checks
+npm run qa:ux         # 39-question wizard, theme, click-outside, mobile
+npm run qa:supabase   # smoke test against a Supabase-mode build
+```
+
+Run the browser suites against a server started with `VITE_DATA_BACKEND=local`
+so they never read or write shared rows.
 
 ## Demo Credentials
 
@@ -56,16 +94,27 @@ src/
   styles/           # NBTE QA design system (copied verbatim)
   components/       # React components
   pages/            # Page components
-  store/            # Zustand state stores
+  store/            # Zustand portal store (DATA_VERSION 9)
+  data/             # backend switch: local | supabase (config, client, sync)
+  rules/            # publication gate, review rules, domain types
+  guide/            # "Guide me" contextual help
   services/         # API service layer
   types/            # TypeScript type definitions
   utils/            # Utility functions
+supabase/
+  migrations/       # 0001 schema, 0002 seed, 0003/0004 fixes
+  seed/             # portal-seed.json (machine-readable export)
+  README.md         # full DB workflow
+scripts/
+  db/               # export / generate SQL / seed / verify Supabase
+  qa/               # Playwright regression suites
 sqlite/
-  schema.sql        # Database schema
-  seed.sql          # Seed data
+  schema.sql        # legacy local schema
+  seed.sql          # legacy local seed
 public/
   js/dialog.js      # NBTE Confirmation dialog (copied verbatim)
   img/brand/        # NBTE logo suite (copied verbatim)
+  _redirects        # Cloudflare Pages SPA fallback
 ```
 
 ## Features

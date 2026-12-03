@@ -57,16 +57,25 @@ const sqlValue = (v, columnName = '') => {
 };
 
 const col = (name, value) => (value === undefined ? null : { name, value });
+const quote = (c) => (c === 'group' ? '"group"' : c);
 
 const insert = (table, columns, rows, comment) => {
   const lines = [];
   lines.push(`-- ${comment}`);
-  lines.push(`insert into public.${table} (${columns.map((c) => (c === 'group' ? '"group"' : c)).join(', ')}) values`);
+  lines.push(`insert into public.${table} (${columns.map((c) => quote(c)).join(', ')}) values`);
   const tuples = rows.map((row) => {
     const vals = columns.map((c) => sqlValue(row[c], c));
     return `  (${vals.join(', ')})`;
   });
-  lines.push(tuples.join(',\n') + ';');
+  // Idempotent on the primary key: re-running the seed refreshes rows instead
+  // of failing with duplicate-key errors (migrations are not transactional).
+  const conflict = columns.includes('id')
+    ? `\n  on conflict (id) do update set ${columns
+        .filter((c) => c !== 'id')
+        .map((c) => `${quote(c)} = excluded.${quote(c)}`)
+        .join(', ')}`
+    : '';
+  lines.push(tuples.join(',\n') + conflict + ';');
   lines.push('');
   return lines.join('\n');
 };

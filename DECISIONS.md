@@ -97,4 +97,50 @@ opened the app before. Any seed/content change requires a `DATA_VERSION` bump �
 - One-off probe/screenshot scripts and every `shot-*.png` / `qa-*.png` removed
   from the repo root. Regression suites kept under `scripts/qa/`.
 - Supabase/SQL exploration from the other agent lives in `supabase/` and
-  `sqlite/` — untouched; the frontend still runs on localStorage.
+  `sqlite/` — untouched; ~~the frontend still runs on localStorage~~ **superseded
+  by §9: the portal now ships on the hosted Supabase backend.**
+
+## 9. Hosted Supabase + GitHub + Cloudflare (3 December 2026)
+
+- Project ref `gsjvyxkkglhuiofdupmi`; migrations `0001`–`0004` applied via the
+  Supabase MCP; seed regenerated from `src/store/portalStore.ts` through
+  `db:export → db:sql → db:seed → db:verify` (22/22 checks).
+- Backend switch `VITE_DATA_BACKEND=local|supabase` in `.env`; `.env.production`
+  commits only the public publishable key. Full Supabase Auth + RLS is Phase 2 —
+  demo mode runs on permissive anon policies.
+- GitHub: `Muhammadbugaje/nbte-tvet-innovation` (public), gh CLI credential
+  helper configured (`gh auth setup-git`).
+- Cloudflare Pages project `nbte-tvet-innovation` → **https://nbte-tvet-innovation.pages.dev**;
+  `wrangler.toml` uses `pages_build_output_dir = "dist"`, deploy with
+  `npx wrangler pages deploy dist`. The first `pages project create` needed
+  `--force` (newer wrangler delegates Pages → Workers and demands an
+  entry-point); later commands run directly against Pages.
+
+## 10. Two featured projects at the top (3 December 2026)
+
+- The showcase top looked "local" (briquette, sand-filter). Added two
+  published projects with striking CC0 photos — **AI Crop Disease Detection
+  for Smallholder Farms** (`crop-disease-ai.jpg`) and **Solar Mini-Grid
+  Powering Off-Grid Communities** (`solar-mini-grid.jpg`) — appended at the
+  *end* of `PROJECT_SEEDS` so existing `proj-NNN` ids (referenced by reviews,
+  enquiries, QA) never renumber; `DATA_VERSION 9 → 10`.
+- Ordering comes from `published_at`, not array position: new optional
+  `publishedDaysAgo` / `publishedHoursAgo` seed fields beat the previous
+  newest (air-sensor, 1 day). Both public surfaces now sort newest-first —
+  the landing previously used raw store order and still led with the old pair.
+- Image generation was unavailable (OpenCode credits), so both photos are
+  CC0 via Openverse (WordPress Photo Directory / StockSnap), cropped 3:2,
+  credited in `public/img/projects/credits.json`. Wikimedia blocks scripted
+  downloads (robot policy) — use the Openverse API for image sourcing.
+
+## 11. Reseed idempotency (3 December 2026)
+
+- `seedNotifications` / `seedActivity` used `uid()` (random UUID), so every
+  `db:seed` appended duplicates — verify caught it (notifications 10, activity
+  12). They now use deterministic ids (`notify-seed-N`, `activity-seed-N`).
+- `db:seed` also wipes `notifications` + `activity` first (PostgREST refuses an
+  unfiltered DELETE — use `?id=not.is.null`). Two consecutive seeds now verify
+  22/22.
+- `src/data/config.ts` guards `import.meta.env` so `db:export` runs under
+  plain `tsx` (no Vite), and `export-seed.ts` emits a `published` count that
+  `verify-supabase.mjs` reads instead of hardcoding 11.

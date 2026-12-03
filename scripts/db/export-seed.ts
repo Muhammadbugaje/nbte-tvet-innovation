@@ -19,6 +19,7 @@ const payload = {
   counts: {
     institutions: state.institutions.length,
     projects: state.projects.length,
+    published: state.projects.filter((p) => p.status === 'published').length,
     users: state.users.length,
     reviews: state.reviews.length,
     enquiries: state.enquiries.length,

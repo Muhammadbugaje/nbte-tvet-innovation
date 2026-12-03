@@ -117,6 +117,19 @@ async function upsert(table, rows) {
   return rows.length;
 }
 
+// Notifications and activity carry generated ids at runtime, so an upsert alone
+// would append duplicates. Clear them before reseeding (demo state only).
+async function wipe(table) {
+  // PostgREST refuses an unfiltered DELETE; `id=not.is.null` matches every row.
+  const res = await fetch(`${URL.replace(/\/+$/, '')}/rest/v1/${table}?id=not.is.null`, {
+    method: 'DELETE',
+    headers,
+  });
+  if (!res.ok) {
+    throw new Error(`${table} wipe: HTTP ${res.status} — ${(await res.text()).slice(0, 400)}`);
+  }
+}
+
 // --- seed ------------------------------------------------------------------
 const run = async () => {
   const results = {};
@@ -131,6 +144,8 @@ const run = async () => {
   results.projects = await upsert('projects', toRows('projects', seed.projects));
   results.reviews = await upsert('reviews', toRows('reviews', seed.reviews));
   results.enquiries = await upsert('enquiries', toRows('enquiries', seed.enquiries));
+  await wipe('notifications');
+  await wipe('activity');
   results.notifications = await upsert('notifications', toRows('notifications', seed.notifications));
   results.activity = await upsert('activity', toRows('activity', seed.activity));
   results.request_types = await upsert('request_types', seed.requestTypes);

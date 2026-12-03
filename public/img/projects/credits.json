@@ -168,5 +168,26 @@
     "artist": "Jwrodgers",
     "query": "raspberry pi computer",
     "bytes": 202199
+  },
+  {
+    "slug": "crop-disease-ai",
+    "title": "Nature's beauty: an endless scene of lush green maize",
+    "url": "https://pd.w.org/2023/04/231642e4f44b69a30.06220757-2048x1059.jpg",
+    "page": "https://wordpress.org/photos/2023/04/natures-beauty-an-endless-scene-of-lush-green-maize/",
+    "license": "CC0 1.0",
+    "artist": "Public domain (Openverse / WordPress Photo Directory)",
+    "query": "lush green maize field",
+    "bytes": 618456,
+    "note": "Cropped to 3:2 and resized to 1200x800 for card display"
+  },
+  {
+    "slug": "solar-mini-grid",
+    "title": "Solar Panels",
+    "url": "https://cdn.stocksnap.io/img-thumbs/960w/EFYB8VJXNT.jpg",
+    "page": "https://stocksnap.io/photo/EFYB8VJXNT",
+    "license": "CC0 1.0",
+    "artist": "StockSnap contributor",
+    "query": "solar panels sunset",
+    "bytes": 247357
   }
 ]

@@ -47,7 +47,11 @@ export default function LandingPage() {
 
   const published = useMemo(
     () =>
-      data.projects
+      [...data.projects]
+        // Newest first, matching the showcase — the freshest work leads.
+        .sort((a, b) =>
+          (b.published_at ?? b.updated_at).localeCompare(a.published_at ?? a.updated_at),
+        )
         .map((project) => getPublicProject(project))
         .filter((item): item is PublicProject => Boolean(item)),
     [data.projects],

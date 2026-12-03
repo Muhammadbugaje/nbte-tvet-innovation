@@ -87,7 +87,7 @@ const run = async () => {
 
   // Published projects and unique imagery
   const published = await select('projects?select=id,photo_url,published_at,public_slug,summary_clearance,photo_clearance&status=eq.published');
-  check('published projects = 11', published.length === 11, `got ${published.length}`);
+  check(`published projects = ${seed.counts.published ?? 11}`, published.length === (seed.counts.published ?? 11), `got ${published.length}`);
   const photos = new Set(published.map((p) => p.photo_url).filter(Boolean));
   check('published photo_urls are all distinct', photos.size === published.length, `${photos.size} distinct of ${published.length}`);
   check(

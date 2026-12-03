@@ -330,7 +330,7 @@ export interface PortalState {
 const STORAGE_KEY = 'nbte-portal-data-v1';
 // v8: six published projects now carry distinct bundled demo photographs
 // (previous seed URLs were dead links, so browsers re-seed on next load).
-const DATA_VERSION = 9;
+const DATA_VERSION = 10;
 
 const uid = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -545,6 +545,10 @@ interface ProjectSeed extends Omit<AnswerSeed, 'institution'> {
   serial: number;
   status: ProjectStatus;
   daysAgo: number;
+  /** When it went public, if different from daysAgo - 10. Keeps the showcase
+   *  ordering deterministic (newest first) for featured projects. */
+  publishedDaysAgo?: number;
+  publishedHoursAgo?: number;
   reviewer?: string;
   holdNote?: string;
   reviewDue?: number;
@@ -706,6 +710,20 @@ const PROJECT_SEEDS: ProjectSeed[] = [
     reviewer: 'Dr Fatima Bello',
     photo_url: '/img/projects/offline-classroom.jpg',
   },
+  {
+    code: 'YAB', serial: 3, title: 'AI Crop Disease Detection for Smallholder Farms', category: 'Agriculture',
+    status: 'published', summary: 'An offline-first mobile app that photographs maize and cassava leaves and flags disease in seconds, giving farmers treatment advice before a field is lost. Built and field-tested by HND Agricultural Technology students.',
+    stage: 'Field tested', daysAgo: 18, publishedDaysAgo: 0, publishedHoursAgo: 6,
+    summaryClearance: 'yes', photoClearance: 'yes', reviewer: 'Dr Ahmed Aliyu',
+    photo_url: '/img/projects/crop-disease-ai.jpg',
+  },
+  {
+    code: 'KDP', serial: 2, title: 'Solar Mini-Grid Powering Off-Grid Communities', category: 'Renewable Energy',
+    status: 'published', summary: 'A containerised solar mini-grid with battery storage and pay-as-you-go metering that powers workshops, clinics and hostels in off-grid communities, fabricated and commissioned by electrical engineering students.',
+    stage: 'In use', daysAgo: 24, publishedDaysAgo: 0, publishedHoursAgo: 18,
+    summaryClearance: 'yes', photoClearance: 'yes', reviewer: 'Dr Fatima Bello',
+    photo_url: '/img/projects/solar-mini-grid.jpg',
+  },
 ];
 
 function seedProjects(institutions: InstitutionRecord[], users: UserRecord[]): ProjectRecord[] {
@@ -767,7 +785,10 @@ function seedProjects(institutions: InstitutionRecord[], users: UserRecord[]): P
       action_owner: seed.holdNote ? inst.desk_officer_name : undefined,
       hold_due_at: seed.holdNote ? dateOnly(5) : undefined,
       public_slug: seed.status === 'published' ? randomSlug() : undefined,
-      published_at: seed.status === 'published' ? ago(seed.daysAgo - 10) : undefined,
+      published_at:
+        seed.status === 'published'
+          ? ago(seed.publishedDaysAgo ?? seed.daysAgo - 10, seed.publishedHoursAgo ?? 0)
+          : undefined,
       submitted_at: submitted ? iso(createdAt) : undefined,
       created_at: iso(createdAt),
       updated_at: iso(createdAt),
@@ -1017,29 +1038,31 @@ function seedEnquiries(projects: ProjectRecord[]): EnquiryRecord[] {
 
 function seedNotifications(projects: ProjectRecord[]): NotificationRecord[] {
   const pub = projects.find((p) => p.project_ref === 'NBTE/FPB/2026/0001');
+  // Deterministic ids: a reseed must overwrite the same rows in Supabase
+  // instead of appending duplicates (upsert matches on primary key).
   return [
     {
-      id: uid(), audience: 'nbte_desk_officer', title: 'New submission waiting',
+      id: 'notify-seed-1', audience: 'nbte_desk_officer', title: 'New submission waiting',
       body: 'NBTE/FPTK/2026/0003 — Biogas Digester for Hostel Kitchens needs a reviewer assignment.',
       link: '/assignments', tone: 'primary', created_at: ago(0, 3), read_by: [],
     },
     {
-      id: uid(), audience: 'review_committee', title: 'Review due in 6 days',
+      id: 'notify-seed-2', audience: 'review_committee', title: 'Review due in 6 days',
       body: 'NBTE/FPTK/2026/0001 — Mobile App for Agricultural Market Prices is assigned to you.',
       link: '/reviews', tone: 'warning', created_at: ago(0, 5), read_by: [],
     },
     {
-      id: uid(), audience: 'ict_publisher', title: 'Approved, waiting on clearance',
+      id: 'notify-seed-3', audience: 'ict_publisher', title: 'Approved, waiting on clearance',
       body: 'NBTE/FPB/2026/0002 is approved but photo clearance is still pending.',
       link: '/projects', tone: 'warning', created_at: ago(0, 7), read_by: [],
     },
     {
-      id: uid(), audience: 'institution_desk_officer', title: 'Action needed on a submission',
+      id: 'notify-seed-4', audience: 'institution_desk_officer', title: 'Action needed on a submission',
       body: 'NBTE/FPB/2026/0003 was placed on hold. Read the reviewer note and resubmit.',
       link: '/projects', tone: 'warning', created_at: ago(1), read_by: [],
     },
     {
-      id: uid(), audience: 'all', title: 'Project published',
+      id: 'notify-seed-5', audience: 'all', title: 'Project published',
       body: `${pub?.title ?? 'A project'} is now live on the public showcase.`,
       link: '/publications', tone: 'success', created_at: ago(2), read_by: [],
     },
@@ -1047,11 +1070,13 @@ function seedNotifications(projects: ProjectRecord[]): NotificationRecord[] {
 }
 
 function seedActivity(projects: ProjectRecord[]): ActivityRecord[] {
+  // Deterministic ids (see seedNotifications) so reseeds stay idempotent.
+  let seq = 0;
   const item = (
     actor: string, role: string, action: string, daysAgo: number, tone: ActivityRecord['tone'],
     oldValue?: string, newValue?: string,
   ): ActivityRecord => ({
-    id: uid(), actor, role, action, old_value: oldValue, new_value: newValue,
+    id: `activity-seed-${++seq}`, actor, role, action, old_value: oldValue, new_value: newValue,
     time: daysAgo === 0 ? 'Today' : `${daysAgo}d ago`, created_at: ago(daysAgo), tone,
   });
   const fpb1 = projects.find((p) => p.project_ref === 'NBTE/FPB/2026/0001');

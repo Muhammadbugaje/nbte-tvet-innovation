@@ -8,7 +8,7 @@
  * The front matter (before the first `---`) becomes a designed cover page, and
  * standalone images merge with the italic "Figure N." paragraph that follows them.
  */
-import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';
 import { marked } from 'marked';
 import {
@@ -385,8 +385,24 @@ const coverTokens = [
 const bodyBlocks = buildBlocks(mergeFigures(tokens));
 
 /* Cover page */
+const LOGO = resolve(import.meta.dirname, '../../public/img/brand/nbte-logo-512.png');
+const logoPara = existsSync(LOGO)
+  ? new Paragraph({
+      alignment: AlignmentType.LEFT,
+      spacing: { before: 0, after: 460 },
+      children: [
+        new ImageRun({
+          data: readFileSync(LOGO),
+          transformation: { width: 90, height: 97 },
+          type: 'png',
+          altText: { title: 'NBTE logo', description: 'NBTE logo', name: 'NBTE logo' },
+        }),
+      ],
+    })
+  : new Paragraph({ spacing: { before: 1200 }, children: [] });
+
 const cover = [
-  new Paragraph({ spacing: { before: 1200 }, children: [] }),
+  logoPara,
   new Paragraph({
     spacing: { after: 400 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 30, color: '1F6B3E', space: 1 } },

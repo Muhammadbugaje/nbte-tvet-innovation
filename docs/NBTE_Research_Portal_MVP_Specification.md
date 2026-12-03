@@ -1,3 +1,5 @@
+<img src="../public/img/brand/nbte-logo-512.png" alt="NBTE — National Board for Technical Education" width="150">
+
 # NBTE TVET Research and Innovation Portal
 
 ## MVP Specification and Build Guide

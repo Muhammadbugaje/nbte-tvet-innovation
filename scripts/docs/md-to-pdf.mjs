@@ -23,6 +23,12 @@ if (!input) {
 
 const mdPath = resolve(input);
 const baseDir = dirname(mdPath);
+
+/* The NBTE seal used on the cover page. */
+const LOGO = resolve(import.meta.dirname, '../../public/img/brand/nbte-logo-512.png');
+const logoHtml = existsSync(LOGO)
+  ? `<img class="cover__logo" src="file://${LOGO}" alt="NBTE — National Board for Technical Education">`
+  : '';
 const outPath = resolve(process.argv[3] ?? mdPath.replace(extname(mdPath), '.pdf'));
 mkdirSync(dirname(outPath), { recursive: true });
 
@@ -130,6 +136,7 @@ const html = `<!doctype html>
     justify-content: space-between;
     padding-top: 22mm;
   }
+  .cover__logo { display: block; width: 30mm; height: auto; margin: 0 0 20px; }
   .cover__rule { width: 68px; height: 5px; background: var(--brand); margin-bottom: 22px; }
   .cover__org {
     font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
@@ -255,6 +262,7 @@ const html = `<!doctype html>
 
 <section class="cover">
   <div>
+    ${logoHtml}
     <div class="cover__rule"></div>
     <div class="cover__org">National Board for Technical Education &middot; Innovation and Research</div>
     <h1>NBTE TVET Research<br>and Innovation Portal</h1>

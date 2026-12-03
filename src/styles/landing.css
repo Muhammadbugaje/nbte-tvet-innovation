@@ -92,15 +92,30 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  /* Modern research-lab photograph under a soft veil so the copy stays crisp. */
   background:
-    radial-gradient(60% 55% at 82% 8%, rgba(31, 107, 62, 0.14), transparent 70%),
-    radial-gradient(45% 45% at 8% 12%, rgba(90, 160, 114, 0.12), transparent 70%);
+    linear-gradient(
+      100deg,
+      rgba(250, 252, 251, 0.985) 0%,
+      rgba(250, 252, 251, 0.96) 40%,
+      rgba(250, 252, 251, 0.78) 56%,
+      rgba(250, 252, 251, 0.38) 74%,
+      rgba(250, 252, 251, 0.12) 100%
+    ),
+    url('/img/projects/cat-research-product.jpg') center 26% / cover no-repeat;
 }
 
 [data-theme="dark"] .landing-hero__bg {
   background:
-    radial-gradient(60% 55% at 82% 8%, rgba(79, 191, 128, 0.14), transparent 70%),
-    radial-gradient(45% 45% at 8% 12%, rgba(79, 191, 128, 0.08), transparent 70%);
+    linear-gradient(
+      100deg,
+      rgba(11, 17, 14, 0.985) 0%,
+      rgba(11, 17, 14, 0.96) 40%,
+      rgba(11, 17, 14, 0.8) 56%,
+      rgba(11, 17, 14, 0.45) 74%,
+      rgba(11, 17, 14, 0.2) 100%
+    ),
+    url('/img/projects/cat-research-product.jpg') center 26% / cover no-repeat;
 }
 
 .landing-hero__inner {
@@ -1246,6 +1261,7 @@
   align-items: center;
   column-gap: var(--space-3);
   row-gap: 2px;
+  min-height: 122px;
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1253,10 +1269,37 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
   box-shadow: var(--shadow-xs);
   transition: transform var(--dur-fast) var(--ease-standard),
               border-color var(--dur-fast) var(--ease-standard),
               box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+/* Category photography — the eight CC0 plates in public/img/projects. */
+.cat-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+  transition: transform 600ms var(--ease-standard);
+}
+
+.cat-card:hover .cat-card__media { transform: scale(1.1); }
+
+.cat-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 24, 16, 0.42) 0%,
+    rgba(8, 24, 16, 0.6) 52%,
+    rgba(8, 24, 16, 0.84) 100%
+  );
 }
 
 .cat-card:hover {
@@ -1276,10 +1319,10 @@
   box-shadow: 0 0 0 3px rgba(79, 191, 128, 0.18);
 }
 
-.cat-card strong { grid-area: name; font-size: var(--fs-sm); color: var(--text); letter-spacing: -0.01em; }
-.cat-card small { grid-area: count; font-size: var(--fs-2xs); color: var(--text-muted); }
-.cat-card__arrow { grid-area: arrow; color: var(--text-subtle); transition: transform var(--dur-fast) var(--ease-standard); }
-.cat-card:hover .cat-card__arrow { transform: translateX(3px); color: var(--brand-600); }
+.cat-card strong { grid-area: name; font-size: var(--fs-sm); color: #fff; letter-spacing: -0.01em; }
+.cat-card small { grid-area: count; font-size: var(--fs-2xs); color: rgba(255, 255, 255, 0.82); }
+.cat-card__arrow { grid-area: arrow; color: rgba(255, 255, 255, 0.85); transition: transform var(--dur-fast) var(--ease-standard); }
+.cat-card:hover .cat-card__arrow { transform: translateX(3px); color: #fff; }
 
 .cat-card__dot {
   grid-area: dot;
@@ -1287,6 +1330,7 @@
   height: 11px;
   border-radius: 50%;
   background: var(--brand-500);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 .cat-card__dot--blue { background: var(--blue-500); }
 .cat-card__dot--violet { background: var(--violet-500); }

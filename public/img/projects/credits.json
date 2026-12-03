@@ -189,5 +189,16 @@
     "artist": "StockSnap contributor",
     "query": "solar panels sunset",
     "bytes": 247357
+  },
+  {
+    "slug": "cat-* (eight category plates)",
+    "title": "cat-agriculture, cat-environment, cat-health, cat-it, cat-prototype, cat-renewable, cat-research-output, cat-research-product",
+    "url": "",
+    "page": "",
+    "license": "Stock-photography licence to be confirmed",
+    "artist": "Unknown — these eight files pre-date credits.json",
+    "query": "",
+    "bytes": 0,
+    "note": "Used by the landing 'Explore by field' tiles and as photo fallbacks. Provenance was not recorded when they were added; confirm or replace before production launch."
   }
 ]

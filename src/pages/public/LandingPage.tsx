@@ -36,6 +36,19 @@ function PublicThumb({ item, className }: { item: PublicProject; className?: str
   );
 }
 
+// Professional category photography (public/img/projects/cat-*.jpg, CC0 — see
+// credits.json). Keyed by category code so renamed categories keep their art.
+const CATEGORY_PHOTOS: Record<string, string> = {
+  AGR: '/img/projects/cat-agriculture.jpg',
+  ENV: '/img/projects/cat-environment.jpg',
+  HLT: '/img/projects/cat-health.jpg',
+  ICT: '/img/projects/cat-it.jpg',
+  INN: '/img/projects/cat-prototype.jpg',
+  REN: '/img/projects/cat-renewable.jpg',
+  RES: '/img/projects/cat-research-output.jpg',
+  PRD: '/img/projects/cat-research-product.jpg',
+};
+
 export default function LandingPage() {
   const data = usePortalData();
   const user = useAuthUser();
@@ -334,6 +347,14 @@ export default function LandingPage() {
                   document.getElementById('innovations')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
+                {CATEGORY_PHOTOS[cat.code] && (
+                  <span
+                    className="cat-card__media"
+                    style={{ backgroundImage: `url(${CATEGORY_PHOTOS[cat.code]})` }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="cat-card__scrim" aria-hidden="true" />
                 <span className={`cat-card__dot cat-card__dot--${cat.tone || 'green'}`} aria-hidden="true" />
                 <strong>{cat.name}</strong>
                 <small>{cat.count} published {cat.count === 1 ? 'innovation' : 'innovations'}</small>

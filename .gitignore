@@ -10,6 +10,8 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+# Public build config (publishable key only, no secrets) — safe to commit
+!.env.production
 
 # Logs
 *.log

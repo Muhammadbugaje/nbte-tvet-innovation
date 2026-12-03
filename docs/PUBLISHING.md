@@ -31,20 +31,40 @@ VITE_SUPABASE_ANON_KEY=sb_publishable_...
 
 ## 2. GitHub
 
+Not yet authenticated — the token stored in your keychain is expired (API
+returns 401). `gh` CLI v2.106.0 is installed at `~/bin/gh`. When you're ready,
+pick one:
+
 ```bash
-git init                      # already done — one commit on main
-git add -A
-git commit -m "feat: ..."
-git remote add origin git@github.com:<owner>/<repo>.git
-git push -u origin main
+# A) device flow (recommended — no token pasted anywhere)
+~/bin/gh auth login --web          # then visit github.com/login/device
+
+# B) paste a classic PAT with `repo` scope
+~/bin/gh auth login --with-token   # paste the token, press Ctrl-D
 ```
 
-`.env` is git-ignored and never committed. The publishable key in
-`.env.example`/Cloudflare is public by design.
+Then create the repo and push (target name agreed: **`nbte-tvet-innovation`, public**):
+
+```bash
+~/bin/gh repo create nbte-tvet-innovation --public --source=. --remote=origin --push
+# equivalent to: git remote add origin ... && git push -u origin main
+```
+
+`.env` is git-ignored and never committed. `.env.production` is committed on
+purpose — it holds only the public publishable key (see the comment inside).
 
 ## 3. Cloudflare Pages
 
-Build settings:
+Not yet authenticated either. Project name agreed: **`nbte-tvet-innovation`**
+→ `nbte-tvet-innovation.pages.dev`. When ready:
+
+```bash
+npx wrangler login                 # browser OAuth, click Allow
+npx wrangler pages deploy          # uses wrangler.toml (pages_build_output_dir = "dist")
+```
+
+Build settings (already encoded in `wrangler.toml`, needed if you connect the
+repo from the dashboard instead):
 
 | Setting | Value |
 |---------|-------|
@@ -54,8 +74,10 @@ Build settings:
 | Root directory | (leave empty) |
 | Node version | 18+ |
 
-Required environment variables (build-time, so `VITE_*` values are inlined
-into the bundle):
+Because `.env.production` is committed, the build needs **no** dashboard
+environment variables — `VITE_DATA_BACKEND=supabase` and the Supabase URL/key
+are inlined automatically. If you'd rather keep them out of the repo, delete
+`.env.production` and set these three in the Pages project instead:
 
 ```
 VITE_DATA_BACKEND=supabase

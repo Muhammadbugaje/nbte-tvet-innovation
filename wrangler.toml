@@ -1,10 +1,14 @@
 # Cloudflare Pages deployment config for NBTE TVET Innovation Portal
+#
+# Deploy with:   npx wrangler pages deploy
+# Or connect the repo in the Cloudflare dashboard using the settings below.
+# Full checklist: docs/PUBLISHING.md
 
 name = "nbte-tvet-innovation"
-build_command = "npm run build"
-build_output = "dist"
-destination_names = ["nbte-tvet-innovation"]
+pages_build_output_dir = "dist"
 compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
 
-[[env.production.vars]]
-NODE_ENV = "production"
+# Framework preset: Vite. Build runs `npm run build` (tsc && vite build) and
+# the output lands in dist/. SPA deep links are handled by public/_redirects
+# (/*  /index.html  200), which is copied into dist/ automatically.

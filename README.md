@@ -61,6 +61,22 @@ npm run db:seed       # upsert into the live project (safe to re-run)
 npm run db:verify     # 22 read-only checks (exit 1 on mismatch)
 ```
 
+## Live
+
+| | URL |
+|---|---|
+| Portal (Cloudflare Pages, API mode) | https://nbte-tvet-innovation.pages.dev |
+| API (Render, project "My project" → Production) | https://nbte-tvet-api-bh74.onrender.com — health: `/healthz` |
+| Render service | https://dashboard.render.com/web/srv-dcrb558n74is739hmj60 |
+
+The API runs on Render's **free** plan for now: it sleeps after 15 idle minutes
+(the first request then takes about a minute) and has no disk, so uploads do not
+survive a restart. Its tables live in the `django` schema of the NBTE Supabase
+database. `render.yaml` explains the switch to the paid plan.
+
+`.env.production` now builds the API-mode portal; deploy it with
+`npm run build && npx wrangler pages deploy dist --project-name nbte-tvet-innovation --branch main`.
+
 ## Django backend (the real system)
 
 `backend/` is the production API: server-side sign-in, the business rules,
@@ -106,8 +122,8 @@ npm run qa:api        # 24 end-to-end checks: api-mode build (:3001) + Django (:
 npm run qa:account    # 17 account-centre checks (preferences, devices, privacy, smart settings)
 ```
 
-> **Careful:** `.env` and `.env.production` select `supabase`, so a plain
-> `npm run build` or `npm run dev` writes to the live Supabase project. For
+> **Careful:** `.env` selects `supabase` and `.env.production` selects the live
+> Render API, so a plain `npm run dev` or `npm run build` talks to live data. For
 > the flow suites, build with `VITE_DATA_BACKEND=local`.
 
 Run the browser suites against a server started with `VITE_DATA_BACKEND=local`

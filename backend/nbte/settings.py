@@ -7,9 +7,11 @@ local ``media/`` + ``protected_media/`` folders.
 from datetime import timedelta
 from pathlib import Path
 import os
+import re
 
 import dj_database_url
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = BASE_DIR.parent
@@ -85,6 +87,14 @@ DATABASES = {
         ssl_require=env_bool("DB_SSL_REQUIRE", False),
     )
 }
+# Keep Django's tables in their own schema (e.g. "django") so Supabase's REST
+# API, which exposes `public` to the anon key, never sees them.
+DB_SCHEMA = os.environ.get("DB_SCHEMA", "").strip()
+if DB_SCHEMA:
+    if not re.fullmatch(r"[a-z_][a-z0-9_]{0,62}", DB_SCHEMA):
+        raise ImproperlyConfigured("DB_SCHEMA must be a plain lower-case schema name.")
+    if DATABASES["default"]["ENGINE"].endswith("postgresql"):
+        DATABASES["default"].setdefault("OPTIONS", {})["options"] = f"-c search_path={DB_SCHEMA}"
 
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [

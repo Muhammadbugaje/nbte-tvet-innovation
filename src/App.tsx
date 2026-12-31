@@ -291,9 +291,11 @@ export default function App() {
       <Toaster />
       <GuideMeLauncher />
       <GuideMe />
-      <div className="demo-ribbon" role="note" aria-label="Demo notice">
-        <span aria-hidden="true">●</span> DEMO · fictional data
-      </div>
+      {!API_ENABLED && (
+        <div className="demo-ribbon" role="note" aria-label="Demo notice">
+          <span aria-hidden="true">●</span> DEMO · fictional data
+        </div>
+      )}
     </BrowserRouter>
   );
 }

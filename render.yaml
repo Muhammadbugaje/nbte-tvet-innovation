@@ -1,0 +1,69 @@
+# Render blueprint — NBTE TVET Research & Innovation API (Django).
+#
+# Not deployed yet: connect the Render account, then create a Blueprint from
+# this repo. Fill every `sync: false` value ONCE in the dashboard.
+#
+#   * Database: Supabase Postgres. Use the SESSION pooler (port 5432) URL from
+#     Supabase → Project Settings → Database. With the transaction pooler
+#     (port 6543) also set DB_CONN_MAX_AGE=0.
+#   * Media: local disk on a Render persistent disk (see docs/MEDIA_STORAGE.md).
+#     A disk needs a paid instance and pins the service to ONE instance. To
+#     move media to Cloudinary or Supabase Storage later, only STORAGES changes.
+#   * /healthz is the health check (no database hit, never redirected).
+#   * The frontend stays on Cloudflare Pages: build it with
+#     VITE_DATA_BACKEND=api and VITE_API_URL=https://<this service>.onrender.com
+services:
+  - type: web
+    name: nbte-tvet-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn nbte.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60 --access-logfile -
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    disk:
+      name: nbte-media
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL_REQUIRE
+        value: "true"
+      - key: ALLOWED_HOSTS
+        sync: false            # e.g. api.innovation.nbte.gov.ng (Render's own hostname is added automatically)
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false            # e.g. https://nbte-tvet-innovation.pages.dev,https://innovation.nbte.gov.ng
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false            # same origins, for the Django admin
+      - key: FRONTEND_URL
+        sync: false            # used in reset links and on QR codes: https://innovation.nbte.gov.ng
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: PROTECTED_MEDIA_ROOT
+        value: /var/data/protected
+      - key: SERVE_MEDIA
+        value: "true"
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: smtp-relay.brevo.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "true"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false

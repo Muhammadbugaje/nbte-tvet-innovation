@@ -737,3 +737,41 @@ def update_enquiry_notes(actor, enquiry, notes):
     enquiry.ir_notes = notes or ""
     enquiry.save(update_fields=["ir_notes", "updated_at"])
     return enquiry
+
+
+# ---------------------------------------------------------------------------
+# Supporting documents (q31) — private files under protected_media/projects/documents/
+# ---------------------------------------------------------------------------
+MAX_DOCUMENTS = 3
+
+
+@transaction.atomic
+def add_project_document(actor, project, upload):
+    from core.uploads import validate_upload
+
+    from .models import ProjectDocument
+    project = _lock(project)
+    _require_own_institution(actor, project.institution_id)
+    if project.status == "published":
+        raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
+    if project.document_files.exclude(file="").count() >= MAX_DOCUMENTS:
+        raise RuleError(f"Up to {MAX_DOCUMENTS} supporting documents can be attached.")
+    validate_upload(upload, "document")
+    doc = ProjectDocument(project=project, name=upload.name[:255], size=upload.size,
+                          content_type=getattr(upload, "content_type", "") or "", uploaded_by=actor)
+    doc.file.save(upload.name, upload, save=False)
+    doc.save()
+    record_activity(_actor_name(actor), "Institution", f"attached “{doc.name}”", "info", project=project)
+    return doc
+
+
+@transaction.atomic
+def delete_project_document(actor, project, doc):
+    _require_own_institution(actor, project.institution_id)
+    if project.status == "published":
+        raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
+    if doc.file:
+        doc.file.delete(save=False)
+    name = doc.name
+    doc.delete()
+    record_activity(_actor_name(actor), "Institution", f"removed “{name}”", "info", project=project)

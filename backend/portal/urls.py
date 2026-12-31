@@ -1,7 +1,7 @@
 from django.urls import path
 from rest_framework.routers import SimpleRouter
 
-from . import views
+from . import views, views_files
 
 router = SimpleRouter(trailing_slash=True)
 router.register("projects", views.ProjectViewSet, basename="project")
@@ -14,6 +14,12 @@ router.register("users", views.UserViewSet, basename="user")
 
 urlpatterns = [
     path("bootstrap/", views.bootstrap),
+    path("projects/<str:pk>/photo/", views_files.project_photo),
+    path("projects/<str:pk>/documents/", views_files.project_documents),
+    path("projects/<str:pk>/documents/<str:doc_id>/", views_files.project_document),
+    path("projects/<str:pk>/documents/<str:doc_id>/link/", views_files.project_document_link),
+    path("enquiries/<str:pk>/attachments/", views_files.enquiry_attachments),
+    path("enquiries/<str:pk>/attachments/<str:att_id>/link/", views_files.enquiry_attachment_link),
     path("public/projects/", views.public_projects),
     path("public/projects/<str:slug>/", views.public_project),
     path("public/enquiries/", views.public_enquiry),

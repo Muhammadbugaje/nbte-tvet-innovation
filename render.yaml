@@ -5,12 +5,18 @@
 #     (port 5432, Frankfurt). DATABASE_URL is entered once at approval and never
 #     committed. Django's tables live in their own `django` schema (DB_SCHEMA),
 #     which Supabase's REST API does not expose to the anon key.
-#   * Media: a persistent disk at /var/data (see docs/MEDIA_STORAGE.md). A disk
-#     needs a paid instance and pins the service to ONE instance.
+#   * Plan: FREE for now (the workspace has no payment method). Free services
+#     sleep after 15 idle minutes (~1 min to wake), have no disk (uploads are
+#     lost on restart) and cannot use SMTP ports. Once a card is added, switch
+#     to the paid set-up: plan: starter, move the migrate step to
+#     preDeployCommand, and add
+#       disk: { name: nbte-media, mountPath: /var/data, sizeGB: 5 }
+#     with MEDIA_ROOT=/var/data/media and PROTECTED_MEDIA_ROOT=/var/data/protected
+#     (see docs/MEDIA_STORAGE.md).
 #   * /healthz is the health check (no database hit, never redirected).
 #   * The frontend stays on Cloudflare Pages, built with VITE_DATA_BACKEND=api
 #     and VITE_API_URL=https://<this service>.onrender.com
-#   * E-mail: logged only until Brevo SMTP is configured. To turn it on, set
+#   * E-mail: logged only. Free plans block SMTP ports; on a paid plan set
 #     EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend plus
 #     EMAIL_HOST_USER / EMAIL_HOST_PASSWORD / DEFAULT_FROM_EMAIL in the dashboard.
 projects:
@@ -22,20 +28,15 @@ projects:
             name: nbte-tvet-api
             runtime: python
             rootDir: backend
-            plan: starter
+            plan: free
             region: frankfurt
             buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-            preDeployCommand: python manage.py migrate --noinput
-            startCommand: gunicorn nbte.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60 --access-logfile -
+            startCommand: python manage.py migrate --noinput && gunicorn nbte.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 60 --access-logfile -
             healthCheckPath: /healthz
             autoDeployTrigger: commit
             buildFilter:
               paths:
                 - backend/**
-            disk:
-              name: nbte-media
-              mountPath: /var/data
-              sizeGB: 5
             envVars:
               - key: PYTHON_VERSION
                 value: "3.12.7"
@@ -57,10 +58,6 @@ projects:
                 value: https://nbte-tvet-innovation.pages.dev
               - key: FRONTEND_URL
                 value: https://nbte-tvet-innovation.pages.dev
-              - key: MEDIA_ROOT
-                value: /var/data/media
-              - key: PROTECTED_MEDIA_ROOT
-                value: /var/data/protected
               - key: SERVE_MEDIA
                 value: "true"
               - key: EMAIL_BACKEND

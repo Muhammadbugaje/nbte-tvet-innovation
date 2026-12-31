@@ -79,6 +79,7 @@ class User(AbstractBaseUser, PermissionsMixin):
                                     choices=[("organisation", "Organisation"), ("personal", "Personal")])
     avatar = models.ImageField(upload_to=uuid_upload_to, blank=True)
     is_staff = models.BooleanField(default=False)  # Django admin access
+    preferences = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -104,3 +105,48 @@ class User(AbstractBaseUser, PermissionsMixin):
     @property
     def is_nbte_staff(self):
         return self.role in NBTE_STAFF
+
+
+class UserSession(models.Model):
+    """One signed-in device (port of NBTE ICT accounts.UserSession, JWT flavour).
+
+    The refresh token carries ``sid`` = this row's id; ``jti`` is the current
+    refresh token's id so revoking can blacklist it. Access tokens carry the
+    same ``sid`` and are refused once ``revoked_at`` is set.
+    """
+    id = models.CharField(primary_key=True, max_length=40)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sessions")
+    jti = models.CharField(max_length=64, db_index=True)
+    device = models.CharField(max_length=80, blank=True)
+    user_agent = models.CharField(max_length=300, blank=True)
+    ip = models.CharField(max_length=45, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    last_seen_at = models.DateTimeField(default=timezone.now)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-last_seen_at"]
+
+    def __str__(self):
+        return f"{self.user.email} · {self.device}"
+
+
+class AccountDeletionRequest(models.Model):
+    """A person asks NBTE to close their account (port of NBTE ICT accounts.deletion)."""
+    PENDING, APPROVED, DECLINED, WITHDRAWN = "pending", "approved", "declined", "withdrawn"
+    STATUS_CHOICES = [(PENDING, "Pending"), (APPROVED, "Approved"), (DECLINED, "Declined"), (WITHDRAWN, "Withdrawn")]
+    AUDITED = True
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="deletion_requests")
+    reason = models.TextField(blank=True)
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default=PENDING, db_index=True)
+    decided_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    decision_note = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"Deletion request · {self.user.email} · {self.status}"

@@ -16,6 +16,16 @@ PUBLIC_ENQUIRIES = (5, 60 * 60)
 VERIFICATIONS = (60, 60 * 60)
 
 
+def login_limit():
+    from . import config
+    return (int(config.get("security.login_attempts", LOGIN_FAILURES[0])), LOGIN_FAILURES[1])
+
+
+def verify_limit():
+    from . import config
+    return (int(config.get("documents.verify_rate_per_hour", VERIFICATIONS[0])), VERIFICATIONS[1])
+
+
 def client_ip(request):
     """Client address from the ONE header the platform proxy sets (else the socket)."""
     header = getattr(settings, "CLIENT_IP_HEADER", "")

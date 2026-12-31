@@ -17,3 +17,12 @@ class AuditAdmin(admin.ModelAdmin):
 
 
 admin.site.register(ImpersonationSession)
+
+
+from .models import ConfigEntry  # noqa: E402
+
+
+@admin.register(ConfigEntry)
+class ConfigEntryAdmin(admin.ModelAdmin):
+    list_display = ("key", "value", "updated_by", "updated_at")
+    search_fields = ("key",)

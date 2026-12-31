@@ -35,7 +35,12 @@ from . import registry
 FORMAT_VERSION = 1
 FORMULA_PREFIXES = ("=", "+", "-", "@")
 META_SHEET, README_SHEET = "__meta", "README"
-MAX_ROWS = 50_000
+MAX_ROWS = 50_000  # fallback; the live limit is the imports.max_rows smart setting
+
+
+def max_rows():
+    from core import config
+    return int(config.get("imports.max_rows", MAX_ROWS))
 _ILLEGAL = re.compile(r"[\000-\010]|[\013-\014]|[\016-\037]")
 
 
@@ -209,8 +214,9 @@ def _read(fileobj):
         if not key or key not in registry.TABLES:
             continue
         rows = list(wb[name].iter_rows(values_only=True))
-        if len(rows) > MAX_ROWS:
-            raise HubError(f"“{name}” has more than {MAX_ROWS} rows.")
+        limit = max_rows()
+        if len(rows) > limit:
+            raise HubError(f"“{name}” has more than {limit} rows.")
         sheets.append((registry.TABLES[key], rows))
     if not sheets:
         raise HubError("No Data Hub sheets were found in this workbook.")

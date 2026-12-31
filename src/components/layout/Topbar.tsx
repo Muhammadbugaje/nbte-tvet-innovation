@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { auth, useAuthUser } from '../../store/authStore';
 import { ThemeToggle } from './ThemeToggle';
+import { usePreferences } from '../../store/preferencesStore';
+import { playChime } from '../../utils/chime';
 import { RoleSwitcher } from './RoleSwitcher';
 import {
   markAllNotificationsRead,
@@ -34,6 +36,9 @@ function pageTitle(pathname: string): string {
   if (pathname.startsWith('/settings/import-export')) return 'Import & Export';
   if (pathname.startsWith('/settings')) return 'Settings';
   if (pathname.startsWith('/guides')) return 'Guides & help';
+  if (pathname.startsWith('/account')) return 'My account';
+  if (pathname.startsWith('/audit')) return 'Audit log';
+  if (pathname.startsWith('/industry-partners')) return 'Industry partners';
   return 'Portal';
 }
 
@@ -60,6 +65,12 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
         .slice(0, 8)
     : [];
   const unread = notifications.filter((n) => !n.read).length;
+  const prefs = usePreferences();
+  const lastUnread = useRef<number | null>(null);
+  useEffect(() => {
+    if (lastUnread.current !== null && unread > lastUnread.current && prefs.notifications.sound) playChime();
+    lastUnread.current = unread;
+  }, [unread, prefs.notifications.sound]);
 
   const openNotification = (id: string, link?: string) => {
     if (user) markNotificationRead(id, user.id);
@@ -239,19 +250,30 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
                 <div className="dropdown-sep" />
 
                 <NavLink
-                  to="/settings"
+                  to="/account"
                   className="dropdown-item"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Account &amp; Settings
+                  My account
                 </NavLink>
-                <NavLink
-                  to="/projects/submit"
-                  className="dropdown-item"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Submit Project
-                </NavLink>
+                {user.role === 'superadmin' && (
+                  <NavLink
+                    to="/settings"
+                    className="dropdown-item"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    System settings
+                  </NavLink>
+                )}
+                {user.role === 'institution_desk_officer' && (
+                  <NavLink
+                    to="/projects/submit"
+                    className="dropdown-item"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Submit Project
+                  </NavLink>
+                )}
 
                 <div className="dropdown-sep" />
 

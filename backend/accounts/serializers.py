@@ -11,7 +11,7 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "email", "full_name", "role", "institution_id", "status", "organisation", "phone",
-                  "account_type", "avatar_url", "created_at"]
+                  "account_type", "avatar_url", "created_at", "last_login", "must_change_password"]
 
     def get_avatar_url(self, obj):
         return obj.avatar.url if obj.avatar else ""

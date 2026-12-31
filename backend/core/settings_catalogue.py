@@ -29,6 +29,11 @@ class Setting:
 SETTINGS = (
     Setting("security.impersonation_minutes", 30, "int", G_SECURITY, "Act-as session length",
             "Minutes a superadmin can act as another user before the session ends on its own.", 5, 120),
+    Setting("security.impersonation_allow_write", True, "bool", G_SECURITY, "Act-as may make changes",
+            "Allow 'can make changes' act-as sessions. Off: every act-as session is read-only. "
+            "Passwords, devices, exports, Data Hub and user admin stay blocked either way."),
+    Setting("security.idle_minutes", 30, "int", G_SECURITY, "Sign out after inactivity (minutes)",
+            "A signed-in screen left untouched this long warns, then signs out. 0 turns it off.", 0, 480),
     Setting("security.login_attempts", 5, "int", G_SECURITY, "Sign-in attempts before a pause",
             "Failed sign-ins from one address before it must wait 15 minutes.", 3, 20),
     Setting("security.max_devices", 10, "int", G_SECURITY, "Signed-in devices per person",

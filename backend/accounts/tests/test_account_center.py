@@ -147,7 +147,8 @@ def test_download_my_data_holds_only_my_records(make_user, auth_as, world):
     assert "attachment" in r["Content-Disposition"]
     data = json.loads(b"".join(r.streaming_content) if r.streaming else r.content)
     assert data["profile"]["email"] == partner.email
-    assert "password" not in json.dumps(data)
+    dumped = json.dumps(data)
+    assert '"password":' not in dumped and "md5$" not in dumped and "pbkdf2" not in dumped
     assert set(data) >= {"profile", "preferences", "devices", "notifications", "enquiries", "audit"}
     assert all(e["email"] == partner.email or e.get("partner_id") == partner.pk for e in data["enquiries"])
 

@@ -102,3 +102,73 @@ def test_api_preview_then_commit(world, auth_as):
     done = c.post("/api/v1/datahub/import/commit/", {"token": token}, format="json")
     assert done.status_code == 200 and done.json()["applied"] is True
     assert c.post("/api/v1/datahub/import/commit/", {"token": token}, format="json").status_code == 400
+
+
+# ---------------------------------------------------------------- v2: jobs, backups, previews
+from datahub.models import DataHubJob  # noqa: E402
+
+
+def test_catalogue_has_groups_and_freshness(world, auth_as):
+    rows = auth_as(world.u["admin"]).get("/api/v1/datahub/tables/").json()
+    users = next(r for r in rows if r["key"] == "users")
+    assert users["group"] and users["description"] and "count" in users
+    assert "depends_on" in users and "fields" in users
+
+
+def test_table_preview_masks_sensitive_columns(world, auth_as):
+    r = auth_as(world.u["admin"]).get("/api/v1/datahub/tables/users/preview/")
+    assert r.status_code == 200
+    body = r.json()
+    assert "password" not in body["columns"]
+    assert len(body["rows"]) <= 5
+    assert body["count"] >= 5
+    phone_masked = {"phone"} & set(body["masked"])
+    assert phone_masked or "phone" not in body["columns"]
+    for row in body["rows"]:
+        if "phone" in row and row["phone"]:
+            assert row["phone"] == "•••• hidden"
+    assert auth_as(world.u["admin"]).get("/api/v1/datahub/tables/nope/preview/").status_code == 404
+
+
+def test_export_records_a_job_and_can_be_downloaded_again(world, auth_as):
+    c = auth_as(world.u["admin"])
+    r = c.get("/api/v1/datahub/export/?tables=categories")
+    assert r.status_code == 200
+    job = DataHubJob.objects.get(kind="export")
+    assert job.status == "succeeded" and job.tables == ["categories"]
+    jobs = c.get("/api/v1/datahub/jobs/").json()
+    assert jobs[0]["id"] == job.id and jobs[0]["downloadable"]
+    again = c.get(f"/api/v1/datahub/jobs/{job.id}/download/")
+    assert again.status_code == 200 and again.content[:2] == b"PK"
+
+
+def test_csv_export_of_one_table(world, auth_as):
+    r = auth_as(world.u["admin"]).get("/api/v1/datahub/export/?tables=categories&as=csv")
+    assert r.status_code == 200 and r["Content-Type"].startswith("text/csv")
+    assert r.content.decode("utf-8-sig").splitlines()[0].startswith("id,")
+    bad = auth_as(world.u["admin"]).get("/api/v1/datahub/export/?tables=categories,institutions&as=csv")
+    assert bad.status_code == 400
+
+
+def test_commit_takes_a_safety_backup_first(world, auth_as):
+    c = auth_as(world.u["admin"])
+    Category.objects.get_or_create(id="cat-test", defaults={"code": "TST", "name": "Test"})
+    data = export_workbook(["categories"])
+    wb = _wb(data)
+    ws = wb["Categories"]
+    ws.cell(row=2, column=[x.value for x in ws[1]].index("name") + 1, value="Renamed by import")
+    out = io.BytesIO()
+    wb.save(out)
+    f = SimpleUploadedFile("hub.xlsx", out.getvalue())
+    prev = c.post("/api/v1/datahub/import/preview/", {"file": f}, format="multipart").json()
+    assert DataHubJob.objects.filter(kind="import", status="previewed").exists()
+    done = c.post("/api/v1/datahub/import/commit/", {"token": prev["token"]}, format="json").json()
+    assert done["applied"] and done["backup_job_id"], done["sheets"]["categories"]["error_rows"]
+    backup = DataHubJob.objects.get(pk=done["backup_job_id"])
+    assert backup.kind == "backup" and backup.status == "succeeded"
+    imp = DataHubJob.objects.get(kind="import")
+    assert imp.status == "succeeded" and imp.summary["changed"] >= 1
+
+
+def test_jobs_are_superadmin_only(world, auth_as):
+    assert auth_as(world.u["desk"]).get("/api/v1/datahub/jobs/").status_code == 403

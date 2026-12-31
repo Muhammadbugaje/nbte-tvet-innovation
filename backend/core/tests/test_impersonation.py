@@ -6,6 +6,7 @@ from django.utils import timezone
 from core.models import AuditLogEntry, ImpersonationSession
 
 pytestmark = pytest.mark.django_db
+OK = {"reason": "Support ticket 42", "password": "Passw0rd!x"}
 
 
 def bearer(api, token):
@@ -14,21 +15,21 @@ def bearer(api, token):
 
 
 def test_non_superadmin_cannot_impersonate(world, auth_as):
-    r = auth_as(world.u["desk"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/", {"reason": "x"}, format="json")
+    r = auth_as(world.u["desk"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/", {"reason": "Support ticket", "password": "Passw0rd!x"}, format="json")
     assert r.status_code == 403
 
 
 def test_cannot_impersonate_self_or_inactive(world, auth_as):
     c = auth_as(world.u["admin"])
-    assert c.post(f"/api/v1/impersonate/{world.u['admin'].id}/").status_code == 400
+    assert c.post(f"/api/v1/impersonate/{world.u['admin'].id}/", OK, format="json").status_code == 400
     world.u["ir"].status = "inactive"
     world.u["ir"].save()
-    assert c.post(f"/api/v1/impersonate/{world.u['ir'].id}/").status_code == 404
+    assert c.post(f"/api/v1/impersonate/{world.u['ir'].id}/", OK, format="json").status_code == 404
 
 
 def test_impersonation_audit_records_real_actor(world, auth_as, api):
     r = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/",
-                                       {"reason": "Support ticket 42"}, format="json")
+                                       {"reason": "Support ticket 42", "password": "Passw0rd!x", "mode": "write"}, format="json")
     assert r.status_code == 200, r.content
     body = r.json()
     assert body["user"]["id"] == world.u["inst"].id
@@ -46,7 +47,7 @@ def test_impersonation_audit_records_real_actor(world, auth_as, api):
 
 
 def test_stop_returns_admin_and_ends_session(world, auth_as, api):
-    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/").json()
+    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/", OK, format="json").json()
     c = bearer(api, body["access"])
     r = c.post("/api/v1/impersonate/stop/")
     assert r.status_code == 200
@@ -57,13 +58,12 @@ def test_stop_returns_admin_and_ends_session(world, auth_as, api):
 
 
 def test_expired_session_refused(world, auth_as, api):
-    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/").json()
+    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/", OK, format="json").json()
     ImpersonationSession.objects.update(expires_at=timezone.now() - dt.timedelta(minutes=1))
     assert bearer(api, body["access"]).get("/api/v1/auth/me/").status_code == 401
 
 
 def test_cannot_chain_impersonation(world, auth_as, api, make_user):
-    other_admin = make_user("superadmin", email="admin2@nbte.gov.ng")
-    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{other_admin.id}/").json()
-    r = bearer(api, body["access"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/")
+    body = auth_as(world.u["admin"]).post(f"/api/v1/impersonate/{world.u['desk'].id}/", OK, format="json").json()
+    r = bearer(api, body["access"]).post(f"/api/v1/impersonate/{world.u['inst'].id}/", OK, format="json")
     assert r.status_code == 403

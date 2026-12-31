@@ -65,11 +65,12 @@ class PortalJWTAuthentication(JWTAuthentication):
         impersonator = None
         session_id = token.get("imp_session")
         if session_id:
-            from core.impersonation import active_session
+            from core.impersonation import active_session, guard
             session = active_session(session_id, target=user)
             if session is None:
                 raise ImpersonationEnded()
             impersonator = session.staff
+            guard(request, session)
         request.impersonator = impersonator
         context.set("actor", user)
         context.set("impersonator", impersonator)

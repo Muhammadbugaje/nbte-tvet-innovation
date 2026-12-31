@@ -1,6 +1,8 @@
 from django.urls import path
 from rest_framework.routers import SimpleRouter
 
+from accounts import admin_api
+
 from . import views, views_files, views_insights
 
 router = SimpleRouter(trailing_slash=True)
@@ -13,6 +15,16 @@ router.register("request-types", views.RequestTypeViewSet, basename="request-typ
 router.register("users", views.UserViewSet, basename="user")
 
 urlpatterns = [
+    path("users/stats/", admin_api.stats),
+    path("users/bulk/", admin_api.bulk),
+    path("users/export/", admin_api.export),
+    path("users/import/template/", admin_api.import_template),
+    path("users/import/preview/", admin_api.import_preview),
+    path("users/import/commit/", admin_api.import_commit),
+    path("users/<str:pk>/reset-password/", admin_api.reset_password),
+    path("users/<str:pk>/sessions/", admin_api.user_sessions),
+    path("users/<str:pk>/sign-out/", admin_api.sign_out),
+    path("users/<str:pk>/activity/", admin_api.activity),
     path("bootstrap/", views.bootstrap),
     path("dashboard/", views_insights.dashboard),
     path("search/", views_insights.search),

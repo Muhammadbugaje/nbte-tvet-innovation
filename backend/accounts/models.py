@@ -80,6 +80,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     avatar = models.ImageField(upload_to=uuid_upload_to, blank=True)
     is_staff = models.BooleanField(default=False)  # Django admin access
     preferences = models.JSONField(default=dict, blank=True)
+    must_change_password = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 

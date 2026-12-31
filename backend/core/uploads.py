@@ -18,7 +18,9 @@ from django.core.exceptions import ValidationError
 IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 DOCUMENT_EXTENSIONS = {"pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png", "webp"}
 SPREADSHEET_EXTENSIONS = {"xlsx"}
-ALLOWED = {"image": IMAGE_EXTENSIONS, "document": DOCUMENT_EXTENSIONS, "spreadsheet": SPREADSHEET_EXTENSIONS}
+TABULAR_EXTENSIONS = {"xlsx", "csv"}
+ALLOWED = {"image": IMAGE_EXTENSIONS, "document": DOCUMENT_EXTENSIONS, "spreadsheet": SPREADSHEET_EXTENSIONS,
+           "tabular": TABULAR_EXTENSIONS}
 
 _OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"  # legacy .doc / .xls
 
@@ -56,6 +58,19 @@ def _is_zip(f):
         f.seek(0)
 
 
+def _is_text(f):
+    """CSV must be UTF-8 text: no NUL bytes, no executable/zip headers."""
+    head = _head(f, 64 * 1024)
+    if b"\x00" in head or head[:2] in (b"MZ", b"PK") or head[:4] == b"\x7fELF":
+        return False
+    try:
+        head.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        # a multi-byte char cut at the 64 KB boundary is fine
+        return exc.start >= len(head) - 4
+    return True
+
+
 def validate_upload(f, kind="document"):
     allowed = ALLOWED.get(kind, DOCUMENT_EXTENSIONS)
     ext = extension_of(getattr(f, "name", ""))
@@ -76,6 +91,8 @@ def validate_upload(f, kind="document"):
         ok = _is_zip(f)
     elif ext in ("doc", "xls"):
         ok = _head(f, 8) == _OLE_MAGIC
+    elif ext == "csv":
+        ok = _is_text(f)
     else:
         ok = False
     if not ok:

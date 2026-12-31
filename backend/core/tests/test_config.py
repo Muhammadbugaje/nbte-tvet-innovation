@@ -67,7 +67,7 @@ def test_impersonation_uses_configured_minutes(make_user, auth_as):
     target = make_user("ir_officer")
     config.set_value("security.impersonation_minutes", 5, actor=admin)
     api = auth_as(admin)
-    r = api.post(f"/api/v1/impersonate/{target.pk}/", {"reason": "check"}, format="json")
+    r = api.post(f"/api/v1/impersonate/{target.pk}/", {"reason": "check config", "password": "Passw0rd!x"}, format="json")
     assert r.status_code == 200, r.content
     expires = dt.datetime.fromisoformat(r.json()["expires_at"])
     assert expires - timezone.now() < dt.timedelta(minutes=6)

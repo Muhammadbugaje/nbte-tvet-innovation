@@ -37,10 +37,18 @@ class ImpersonationSession(models.Model):
     """An audited, time-boxed act-as session (ported from NBTE ICT)."""
     staff = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     target = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    READ, WRITE = "read", "write"
     reason = models.CharField(max_length=255, blank=True)
+    mode = models.CharField(max_length=5, choices=[(READ, "Read-only"), (WRITE, "Can make changes")], default=READ)
     started_at = models.DateTimeField(default=timezone.now)
     expires_at = models.DateTimeField()
     ended_at = models.DateTimeField(null=True, blank=True)
+    end_reason = models.CharField(max_length=20, blank=True)  # stopped | expired | ended_by_admin
+    request_count = models.PositiveIntegerField(default=0)
+    page_log = models.JSONField(default=list, blank=True)  # [{m, p, t}] capped at PAGE_LOG_CAP
+    ip = models.CharField(max_length=45, blank=True)
+
+    PAGE_LOG_CAP = 200
 
     class Meta:
         ordering = ["-started_at"]

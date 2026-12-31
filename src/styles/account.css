@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Account centre & smart settings — segmented controls, device list,
+   preference rows, palette dots. Apple Liquid Glass rules: one panel per
+   group, hairlines between rows, colour only for the accent.
+   ========================================================================== */
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+@media (max-width: 720px) {
+  .account-grid { grid-template-columns: 1fr; }
+  .account-grid > span:empty { display: none; }
+}
+
+.pref-list { display: flex; flex-direction: column; padding-top: 0; padding-bottom: 0; }
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-3) 0;
+}
+.pref-list > .pref-row + .pref-row { border-top: 1px solid var(--divider); }
+.pref-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pref-row__text strong { font-size: var(--fs-sm); font-weight: var(--fw-semibold); display: inline-flex; gap: 8px; align-items: center; }
+.pref-row__text small { font-size: var(--fs-xs); color: var(--text-subtle); }
+@media (max-width: 560px) {
+  .pref-row { flex-direction: column; align-items: flex-start; }
+}
+
+/* Segmented control with a sliding thumb (framer-motion layoutId). */
+.segmented {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--divider);
+  flex-shrink: 0;
+}
+.segmented__item {
+  position: relative;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: color 200ms var(--ease-standard);
+}
+.segmented__item:hover { color: var(--text); }
+.segmented__item.is-active { color: var(--text); }
+.segmented__item:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.segmented__thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+.segmented__text { position: relative; z-index: 1; }
+
+/* Palette dots */
+.palette-picker { display: flex; gap: 10px; flex-wrap: wrap; }
+.palette-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-standard);
+}
+.palette-dot:hover { transform: scale(1.08); }
+.palette-dot:active { transform: scale(0.94); }
+.palette-dot.is-active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px currentColor; color: var(--text); }
+.palette-dot:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* Signed-in devices */
+.device-list { list-style: none; margin: 0; padding: 0; }
+.device-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding: var(--space-3) 0;
+}
+.device-row + .device-row { border-top: 1px solid var(--divider); }
+.device-row__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.device-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.device-row__text strong { display: inline-flex; gap: 8px; align-items: center; font-size: var(--fs-sm); }
+.device-row__text small { color: var(--text-subtle); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+
+.skeleton-lines { display: flex; flex-direction: column; gap: 10px; }
+.skeleton-lines .skeleton { display: block; height: 16px; border-radius: 8px; }
+.skeleton-lines .skeleton:last-child { width: 60%; }
+
+/* Smart settings */
+.smart-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+.smart-setting + .smart-setting { border-top: 1px solid var(--divider); }
+.smart-setting__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.smart-setting__text strong { font-size: var(--fs-sm); display: inline-flex; gap: 8px; align-items: center; }
+.smart-setting__text p { margin: 0; font-size: var(--fs-xs); color: var(--text-subtle); line-height: 1.55; }
+.smart-setting__text small { font-size: 11px; color: var(--text-subtle); }
+.smart-setting__control { display: flex; align-items: center; gap: 8px; }
+.smart-setting__control .input { width: 120px; text-align: right; font-variant-numeric: tabular-nums; }
+.smart-setting__unit { font-size: var(--fs-xs); color: var(--text-subtle); }
+@media (max-width: 640px) {
+  .smart-setting { grid-template-columns: 1fr; }
+}
+
+/* Account requests */
+.request-row { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-4) 0; }
+.request-row + .request-row { border-top: 1px solid var(--divider); }
+.request-row__text { flex: 1; min-width: 0; }
+.request-row__text p { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.actas-card { margin-bottom: var(--space-5); }
+
+/* Off switches stay visible on dark grounds. */
+:root[data-theme="dark"] .perm-toggle:not(.is-on) { background: #3a3a3c; border-color: rgba(255, 255, 255, 0.12); }

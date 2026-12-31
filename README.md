@@ -76,6 +76,21 @@ In API mode nothing is cached in the browser. The server decides what each role
 sees, and every action is checked and audited there. Deployment:
 `render.yaml`. Media: `docs/MEDIA_STORAGE.md`.
 
+Platform features (patterns from the NBTE ICT System and eehub):
+
+- **My account** (`/account`, everyone): profile, password, signed-in devices
+  (sign out one or all others), preferences (theme, colour, density, reduced
+  motion, start page, e-mail per category, notification sound) and privacy
+  (download my data as JSON, request account deletion).
+- **Smart settings** (System Settings → Security & limits, superadmin): typed,
+  range-checked server settings — act-as length, sign-in attempts, device cap,
+  import limits, the e-mail master switch, verification rate — every change
+  audited, each resettable to its default.
+- **Account requests** (System Settings → Account requests): approve or decline
+  deletion requests; approval switches the account off, blanks optional personal
+  details and signs it out everywhere.
+- **Act-as history** on the audit log page, with reason and length.
+
 ## QA suites
 
 Browser regression tests (need Playwright; on macOS 12 use `npm i --no-save playwright@1.49.1`):
@@ -88,6 +103,7 @@ npm run qa:ux         # 39-question wizard, theme, click-outside, mobile
 npm run qa:supabase   # smoke test against a Supabase-mode build
 npm run test:sync     # API-mode sync ordering (no browser)
 npm run qa:api        # 24 end-to-end checks: api-mode build (:3001) + Django (:8000)
+npm run qa:account    # 17 account-centre checks (preferences, devices, privacy, smart settings)
 ```
 
 > **Careful:** `.env` and `.env.production` select `supabase`, so a plain

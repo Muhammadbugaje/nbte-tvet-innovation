@@ -1,31 +1,16 @@
 // ============================================================================
 // NBTE TVET Innovation — Theme Toggle
-// Light/dark mode with localStorage persistence (from NBTE QA pattern)
+// Light/dark switch — writes the personal theme preference (synced in API mode)
 // ============================================================================
 
-import React, { useEffect, useState } from 'react';
+import { resolvedTheme, updatePreferences, usePreferences } from '../../store/preferencesStore';
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem('nbte-theme') as 'light' | 'dark' | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored || (prefersDark ? 'dark' : 'light');
-    setTheme(initial);
-    document.documentElement.setAttribute('data-theme', initial);
-  }, []);
-
+  const prefs = usePreferences();
+  const theme = resolvedTheme(prefs);
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('nbte-theme', newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
+    void updatePreferences({ theme: theme === 'light' ? 'dark' : 'light' }).catch(() => undefined);
   };
-
-  if (!mounted) return null;
 
   return (
     <button

@@ -33,7 +33,10 @@
 /* 10. Live backend surfaces (API mode) + motion polish */
 @import "./styles/live.css";
 
-/* 11. Liquid Glass layer — Apple-grade surfaces, loaded last */
+/* 11. Account centre & smart settings */
+@import "./styles/account.css";
+
+/* 12. Liquid Glass layer — Apple-grade surfaces, loaded last */
 @import "./styles/liquid-glass.css";
 
 /* ==========================================================================

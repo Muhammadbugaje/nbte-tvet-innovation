@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { API_ENABLED } from '../../data/config';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth } from '../../store/authStore';
+import { landingPath, syncPreferences } from '../../store/preferencesStore';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Card } from '../../components/ui/Card';
@@ -23,8 +24,9 @@ export default function LoginPage() {
     setError('');
     setIsBusy(true);
     try {
-      await auth.login(email, password);
-      navigate('/dashboard');
+      const signedIn = await auth.login(email, password);
+      const prefs = await syncPreferences();
+      navigate(landingPath(signedIn.role, prefs));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {

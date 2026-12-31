@@ -4,7 +4,9 @@
 // ============================================================================
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { API_ENABLED } from '../../data/config';
+import { AccountRequestsPanel, SmartSettingsPanel } from '../../components/portal/SmartSettingsPanel';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
@@ -22,15 +24,18 @@ import type { UserRole } from '../../types';
 import { toast } from '../../store/toastStore';
 import { downloadAllWorkbook, EXCEL_TABLES } from '../../utils/excel';
 
-type TabKey = 'general' | 'workflow' | 'access' | 'appearance' | 'data';
+type TabKey = 'general' | 'workflow' | 'access' | 'appearance' | 'data' | 'limits' | 'requests';
 
-const TABS: Array<{ key: TabKey; label: string; hint: string }> = [
+const ALL_TABS: Array<{ key: TabKey; label: string; hint: string; api?: boolean }> = [
   { key: 'general', label: 'General', hint: 'Brand & contact' },
   { key: 'workflow', label: 'Workflow', hint: 'Gates & defaults' },
   { key: 'access', label: 'Access', hint: 'Roles & permissions' },
   { key: 'appearance', label: 'Appearance', hint: 'Theme & display' },
+  { key: 'limits', label: 'Security & limits', hint: 'Smart settings', api: true },
+  { key: 'requests', label: 'Account requests', hint: 'Deletion requests', api: true },
   { key: 'data', label: 'Data & backup', hint: 'Export & reset' },
 ];
+const TABS = ALL_TABS.filter((t) => !t.api || API_ENABLED);
 
 interface SettingsForm {
   portalName: string;
@@ -56,7 +61,13 @@ const ROLES = Object.keys(ROLE_LABELS) as UserRole[];
 
 export default function SettingsPage() {
   const data = usePortalData();
-  const [tab, setTab] = useState<TabKey>('general');
+  const [params, setParams] = useSearchParams();
+  const fromUrl = params.get('tab') as TabKey | null;
+  const [tab, setTabState] = useState<TabKey>(TABS.some((t) => t.key === fromUrl) ? fromUrl! : 'general');
+  const setTab = (next: TabKey) => {
+    setTabState(next);
+    setParams(next === 'general' ? {} : { tab: next }, { replace: true });
+  };
   const [form, setForm] = useState<SettingsForm>(() => toForm(data.settings));
   const [resetConfirm, setResetConfirm] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -494,6 +505,9 @@ export default function SettingsPage() {
               </Card>
             </div>
           )}
+
+          {tab === 'limits' && <SmartSettingsPanel />}
+          {tab === 'requests' && <AccountRequestsPanel />}
 
           {tab === 'data' && (
             <div className="settings-stack">

@@ -28,7 +28,62 @@ interface Entry {
 const TONE: Record<string, 'success' | 'warning' | 'danger' | 'info' | 'neutral'> = {
   create: 'success', update: 'info', delete: 'danger', impersonation_start: 'warning', impersonation_stop: 'warning',
   document_issue: 'success', document_revoke: 'danger', datahub_import: 'warning', datahub_export: 'neutral',
+  config_change: 'warning', device_signed_out: 'neutral', data_export: 'neutral', login: 'neutral',
 };
+
+interface ActAs {
+  id: number;
+  staff: string;
+  target: string;
+  target_email: string;
+  reason: string;
+  started_at: string;
+  expires_at: string;
+  ended_at: string | null;
+}
+
+/** Act-as history (port of NBTE ICT impersonation log): who acted as whom, why, and for how long. */
+function ActAsHistory() {
+  const [rows, setRows] = useState<ActAs[] | null>(null);
+  useEffect(() => {
+    if (!API_ENABLED) return;
+    api.get<ActAs[]>('/api/v1/impersonate/sessions/').then(setRows).catch(() => setRows([]));
+  }, []);
+  if (!API_ENABLED || !rows || rows.length === 0) return null;
+  const minutes = (r: ActAs) => {
+    const end = r.ended_at ? new Date(r.ended_at) : new Date(Math.min(Date.now(), new Date(r.expires_at).getTime()));
+    return Math.max(1, Math.round((end.getTime() - new Date(r.started_at).getTime()) / 60000));
+  };
+  const live = (r: ActAs) => !r.ended_at && new Date(r.expires_at).getTime() > Date.now();
+  return (
+    <Card className="actas-card">
+      <div className="card-header">
+        <div>
+          <h3>Act-as sessions</h3>
+          <p className="dash-subtle">Every time a superadmin worked as someone else. Each is time-boxed and fully audited.</p>
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table className="table">
+          <thead>
+            <tr><th>Started</th><th>Superadmin</th><th>Acted as</th><th>Reason</th><th>Length</th></tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, 10).map((r) => (
+              <tr key={r.id}>
+                <td className="mono-code">{new Date(r.started_at).toLocaleString()}</td>
+                <td>{r.staff}</td>
+                <td><span className="cell-strong">{r.target}</span><br /><small className="dash-subtle">{r.target_email}</small></td>
+                <td>{r.reason}</td>
+                <td>{live(r) ? <Badge variant="warning">Live now</Badge> : `${minutes(r)} min`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
 
 const show = (v: unknown) => (v === undefined || v === null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v)).slice(0, 160);
 
@@ -58,6 +113,7 @@ export default function AuditLogPage() {
           <p>{data ? `${data.count.toLocaleString()} recorded events` : 'Loading…'} · kept on the server, read-only</p>
         </div>
       </div>
+      <ActAsHistory />
       {!API_ENABLED && <div className="alert alert-info">The audit log is recorded by the live NBTE server (VITE_DATA_BACKEND=api).</div>}
       <div className="filters-bar">
         <input className="input" placeholder="Search who or what…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />

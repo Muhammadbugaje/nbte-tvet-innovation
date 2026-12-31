@@ -19,7 +19,8 @@
     "qa:supabase": "node scripts/qa/supabase-connect.mjs",
     "instrument:export": "tsx scripts/db/export-instrument.ts",
     "test:sync": "tsx scripts/test-apisync.ts",
-    "qa:api": "node scripts/qa/nbte-api-e2e.mjs"
+    "qa:api": "node scripts/qa/nbte-api-e2e.mjs",
+    "qa:account": "node scripts/qa/nbte-account-e2e.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

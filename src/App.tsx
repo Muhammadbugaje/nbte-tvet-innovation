@@ -42,6 +42,7 @@ const NotificationsPage = lazy(() => import('./pages/notifications/Notifications
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const VerifyPage = lazy(() => import('./pages/public/VerifyPage'));
 const AuditLogPage = lazy(() => import('./pages/settings/AuditLogPage'));
+const AccountPage = lazy(() => import('./pages/account/AccountPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/auth/PasswordResetPages').then((m) => ({ default: m.ForgotPasswordPage })));
 const ResetPasswordPage = lazy(() => import('./pages/auth/PasswordResetPages').then((m) => ({ default: m.ResetPasswordPage })));
 
@@ -278,6 +279,8 @@ export default function App() {
                 </RequireRole>
               }
             />
+            <Route path="account" element={<AccountPage />} />
+            <Route path="settings/account-requests" element={<Navigate to="/settings?tab=requests" replace />} />
             {/* Backwards-compatible redirects from the earlier nested paths */}
             <Route path="settings/permissions" element={<Navigate to="/permissions" replace />} />
             <Route path="settings/request-types" element={<Navigate to="/request-types" replace />} />

@@ -92,7 +92,7 @@ def revoke(request, pk):
 @permission_classes([AllowAny])
 def verify(request, code):
     ip = ratelimit.client_ip(request)
-    if not ratelimit.hit("verify", ip, ratelimit.VERIFICATIONS):
+    if not ratelimit.hit("verify", ip, ratelimit.verify_limit()):
         return Response({"status": "rate_limited", "error": "Too many checks. Try again later."}, status=429)
     raw = (code or "").strip()
     short = codes.normalise_short_code(raw)

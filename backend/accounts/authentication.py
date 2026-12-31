@@ -31,6 +31,11 @@ class ImpersonationEnded(exceptions.AuthenticationFailed):
     default_code = "impersonation_ended"
 
 
+class SessionRevoked(exceptions.AuthenticationFailed):
+    default_detail = "This device was signed out. Please sign in again."
+    default_code = "session_revoked"
+
+
 class PortalJWTAuthentication(JWTAuthentication):
     www_authenticate_realm = "api"
 
@@ -50,6 +55,12 @@ class PortalJWTAuthentication(JWTAuthentication):
         user = self.get_user(token)
         if not user.is_active:
             raise AccountInactive()
+
+        sid = token.get("sid")
+        if sid:
+            from .center import active
+            if active(sid) is None:
+                raise SessionRevoked()
 
         impersonator = None
         session_id = token.get("imp_session")

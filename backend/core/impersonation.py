@@ -45,7 +45,8 @@ def start(request, user_id):
     target = get_object_or_404(User.objects.filter(status="active"), pk=user_id)
     if target.pk == request.user.pk:
         raise RuleError("You are already yourself.")
-    minutes = max(1, settings.IMPERSONATION_MAX_MINUTES)
+    from . import config
+    minutes = max(1, int(config.get("security.impersonation_minutes", settings.IMPERSONATION_MAX_MINUTES)))
     now = timezone.now()
     session = ImpersonationSession.objects.create(
         staff=request.user, target=target, reason=str(request.data.get("reason", ""))[:255] or "Support / testing",

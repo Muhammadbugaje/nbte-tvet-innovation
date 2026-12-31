@@ -44,3 +44,18 @@ class ImpersonationSession(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+
+
+class ConfigEntry(models.Model):
+    """A smart setting that differs from its catalogue default (core/settings_catalogue.py)."""
+    key = models.CharField(primary_key=True, max_length=80)
+    value = models.JSONField()
+    updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["key"]
+
+    def __str__(self):
+        return f"{self.key} = {self.value!r}"

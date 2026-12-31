@@ -70,9 +70,19 @@ def record_activity(actor, role, action, tone="info", old_value="", new_value=""
                                    project=project)
 
 
-def _recipients(audience, institution=None, recipient=None):
+def _category(title):
+    t = (title or "").lower()
+    if "enquiry" in t:
+        return "enquiries"
+    if "showcase" in t or "deletion" in t:
+        return "announcements"
+    return "projects"
+
+
+def _recipients(audience, institution=None, recipient=None, category=None):
+    from accounts.center import wants_email
     if recipient is not None:
-        return [recipient.email]
+        return [recipient.email] if wants_email(recipient, category) else []
     qs = User.objects.filter(status="active")
     if audience != "all":
         qs = qs.filter(role=audience)
@@ -80,16 +90,21 @@ def _recipients(audience, institution=None, recipient=None):
         return []  # broadcast notices are in-app only
     if institution is not None:
         qs = qs.filter(institution=institution)
-    return list(qs.values_list("email", flat=True))
+    return [u.email for u in qs if wants_email(u, category)]
 
 
-def notify(audience, title, body, tone="info", link="", institution=None, recipient=None, email=True):
+def notify(audience, title, body, tone="info", link="", institution=None, recipient=None, email=True,
+           category=None):
+    """In-app notice for everyone in ``audience``; e-mail only to people whose
+    preferences allow this ``category`` and only while e-mail is switched on."""
+    from core import config
+    category = category or _category(title)
     n = Notification.objects.create(audience=audience, title=title, body=body, tone=tone, link=link,
                                     institution=institution, recipient=recipient)
-    if email:
+    if email and config.get("notifications.email_enabled", True):
         from django.conf import settings
         url = f"{settings.FRONTEND_URL}{link}" if link else settings.FRONTEND_URL
-        emails.send(f"[NBTE Innovation Portal] {title}", _recipients(audience, institution, recipient),
+        emails.send(f"[NBTE Innovation Portal] {title}", _recipients(audience, institution, recipient, category),
                     f"{body}\n\nOpen the portal: {url}\n\n— NBTE Innovation & Research")
     return n
 

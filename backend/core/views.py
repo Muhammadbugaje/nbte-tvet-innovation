@@ -1,5 +1,6 @@
 from django.db.models import Q
 from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from accounts.models import SUPERADMIN
@@ -35,3 +36,48 @@ def audit_list(request):
         "impersonator": e.impersonator.full_name if e.impersonator else None, "action": e.action,
         "model_label": e.model_label, "object_pk": e.object_pk, "object_repr": e.object_repr, "changes": e.changes,
         "note": e.note, "ip": e.ip, "created_at": e.created_at.isoformat()} for e in rows]})
+
+
+# ---------------------------------------------------------------- smart settings
+def _superadmin_only(request):
+    from accounts.models import SUPERADMIN
+    if request.user.role != SUPERADMIN:
+        return Response({"ok": False, "error": "Only a superadmin can manage system settings.",
+                         "code": "forbidden"}, status=403)
+    return None
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def config_list(request):
+    from . import config
+    denied = _superadmin_only(request)
+    return denied or Response({"groups": config.grouped()})
+
+
+@api_view(["PATCH", "PUT"])
+@permission_classes([IsAuthenticated])
+def config_update(request, key):
+    from . import config
+    denied = _superadmin_only(request)
+    if denied:
+        return denied
+    try:
+        config.set_value(key, request.data.get("value"), actor=request.user)
+        return Response(config.describe(key))
+    except config.UnknownSetting:
+        return Response({"ok": False, "error": "Unknown setting.", "code": "not_found"}, status=404)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def config_reset(request, key):
+    from . import config
+    denied = _superadmin_only(request)
+    if denied:
+        return denied
+    try:
+        config.reset(key, actor=request.user)
+        return Response(config.describe(key))
+    except config.UnknownSetting:
+        return Response({"ok": False, "error": "Unknown setting.", "code": "not_found"}, status=404)

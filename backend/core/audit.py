@@ -39,7 +39,9 @@ def _real(user):
     return user if getattr(user, "pk", None) else None
 
 
-def log(action, instance, actor=None, changes=None, note=""):
+def log(action, instance, actor=None, changes=None, note="", model_label=None, object_pk=None, object_repr=None):
+    """Record one action. ``instance`` may be None for things that are not rows
+    (smart settings): pass model_label / object_pk / object_repr instead."""
     from .models import AuditLogEntry
 
     actor = _real(actor) or _real(context.get("actor"))
@@ -48,8 +50,10 @@ def log(action, instance, actor=None, changes=None, note=""):
         actor=actor, impersonator=impersonator,
         actor_repr=(str(actor) if actor else "system")[:255]
         + (f" (as by {impersonator.email})" if impersonator else ""),
-        action=str(action)[:64], model_label=instance._meta.label, object_pk=str(instance.pk),
-        object_repr=str(instance)[:255], changes=changes or {}, note=(note or "")[:255],
+        action=str(action)[:64],
+        model_label=model_label or (instance._meta.label if instance is not None else "core.system"),
+        object_pk=str(object_pk if object_pk is not None else getattr(instance, "pk", "")),
+        object_repr=str(object_repr if object_repr is not None else (instance if instance is not None else ""))[:255], changes=changes or {}, note=(note or "")[:255],
         ip=context.get("ip") or "",
     )
 

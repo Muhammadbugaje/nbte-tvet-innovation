@@ -61,6 +61,21 @@ npm run db:seed       # upsert into the live project (safe to re-run)
 npm run db:verify     # 22 read-only checks (exit 1 on mismatch)
 ```
 
+## Django backend (the real system)
+
+`backend/` is the production API: server-side sign-in, the business rules,
+private file storage, act-as, the Data Hub, and PDFs you can verify. Run it
+and point the frontend at it:
+
+```bash
+cd backend && .venv/bin/python manage.py runserver      # see backend/README.md
+VITE_DATA_BACKEND=api VITE_API_URL=http://127.0.0.1:8000 npm run dev
+```
+
+In API mode nothing is cached in the browser. The server decides what each role
+sees, and every action is checked and audited there. Deployment:
+`render.yaml`. Media: `docs/MEDIA_STORAGE.md`.
+
 ## QA suites
 
 Browser regression tests (need Playwright; on macOS 12 use `npm i --no-save playwright@1.49.1`):
@@ -71,7 +86,13 @@ npm run qa:smoke      # 23 checks (landing, guide dock, notifications, mobile ov
 npm run qa:flows      # 18 end-to-end flow checks
 npm run qa:ux         # 39-question wizard, theme, click-outside, mobile
 npm run qa:supabase   # smoke test against a Supabase-mode build
+npm run test:sync     # API-mode sync ordering (no browser)
+npm run qa:api        # 24 end-to-end checks: api-mode build (:3001) + Django (:8000)
 ```
+
+> **Careful:** `.env` and `.env.production` select `supabase`, so a plain
+> `npm run build` or `npm run dev` writes to the live Supabase project. For
+> the flow suites, build with `VITE_DATA_BACKEND=local`.
 
 Run the browser suites against a server started with `VITE_DATA_BACKEND=local`
 so they never read or write shared rows.

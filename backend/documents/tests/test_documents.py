@@ -89,3 +89,17 @@ def test_route_issues_referral_letter(world):
                              "message": "We would like to discuss a pilot deployment."})
     s.route_enquiry(world.u["ir"], e, world.inst.id, "2027-01-20")
     assert IssuedDocument.objects.filter(kind="enquiry_referral_letter", subject_id=e.id).exists()
+
+
+def test_partner_cannot_list_or_download_referral_letters(world, auth_as):
+    p = _published(world)
+    e = s.add_enquiry(world.u["partner"], {"project_id": p.id, "partnerName": "Ada", "organisation": "AgroVet",
+                                          "email": world.u["partner"].email, "reason": "Partnership", "consent": True,
+                                          "message": "We would like to discuss a pilot deployment."})
+    s.route_enquiry(world.u["ir"], e, world.inst.id, "2027-01-20")
+    letter = IssuedDocument.objects.get(kind="enquiry_referral_letter", subject_id=e.id)
+    c = auth_as(world.u["partner"])
+    assert c.get("/api/v1/documents/").json() == []
+    assert c.get(f"/api/v1/documents/{letter.id}/download/").status_code == 404
+    # the institution it was routed to can still open it
+    assert auth_as(world.u["inst"]).get(f"/api/v1/documents/{letter.id}/download/").status_code == 200

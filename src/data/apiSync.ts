@@ -22,6 +22,10 @@ let replaceState: Replace | null = null;
 let hydrated = false;
 let hydrateTimer: ReturnType<typeof setTimeout> | null = null;
 let queue: Promise<unknown> = Promise.resolve();
+/** Actions queued or in flight. Hydrating meanwhile would show a half-applied state. */
+let pending = 0;
+/** Bumped whenever an action is queued: a snapshot taken before it is out of date. */
+let epoch = 0;
 const readyListeners = new Set<() => void>();
 
 export function bindStore(fn: Replace) {
@@ -51,8 +55,14 @@ function normalise(state: PortalState): PortalState {
 }
 
 export async function hydrate(): Promise<boolean> {
+  const startedAt = epoch;
   try {
     const state = await request<PortalState>('/api/v1/bootstrap/');
+    if (startedAt !== epoch || pending > 0) {
+      // An action started after this snapshot was requested; the hydrate that
+      // follows that action will bring the up-to-date state.
+      return true;
+    }
     replaceState?.(normalise(state));
     if (!hydrated) {
       hydrated = true;
@@ -72,11 +82,17 @@ export async function hydrate(): Promise<boolean> {
 
 export function scheduleHydrate(delay = 120) {
   if (hydrateTimer) clearTimeout(hydrateTimer);
-  hydrateTimer = setTimeout(() => void hydrate(), delay);
+  hydrateTimer = setTimeout(() => {
+    hydrateTimer = null;
+    // Still busy: the last action to finish schedules the hydrate.
+    if (pending === 0) void hydrate();
+  }, delay);
 }
 
 /** Run any server task in the same ordered queue as mutations. */
 export function enqueue<T>(task: () => Promise<T>, opts: { quiet?: boolean } = {}): Promise<T> {
+  pending += 1;
+  epoch += 1;
   const run = queue.then(async () => {
     try {
       return await task();
@@ -87,7 +103,8 @@ export function enqueue<T>(task: () => Promise<T>, opts: { quiet?: boolean } = {
       }
       throw err;
     } finally {
-      scheduleHydrate();
+      pending -= 1;
+      if (pending === 0) scheduleHydrate();
     }
   });
   queue = run.catch(() => undefined);

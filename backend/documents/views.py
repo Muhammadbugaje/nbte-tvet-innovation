@@ -27,7 +27,13 @@ def _subject(user, kind, subject_id):
 
 
 def _visible(user):
-    project_ids = scoping.projects_for(user).values_list("id", flat=True) if not scoping.public_only_for(user) else []
+    """Issued documents are internal correspondence: never for partners or the public.
+
+    They check a document's authenticity at /verify, which shows public facts only.
+    """
+    if scoping.public_only_for(user):
+        return IssuedDocument.objects.none()
+    project_ids = scoping.projects_for(user).values_list("id", flat=True)
     enquiry_ids = scoping.enquiries_for(user).values_list("id", flat=True)
     from django.db.models import Q
     return IssuedDocument.objects.filter(Q(subject_type="project", subject_id__in=list(project_ids))

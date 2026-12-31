@@ -25,7 +25,7 @@ def env_list(name, default=""):
 
 
 DEBUG = env_bool("DEBUG", True)
-SECRET_KEY = os.environ.get("SECRET_KEY") or ("dev-insecure-key-change-me" if DEBUG else "")
+SECRET_KEY = os.environ.get("SECRET_KEY") or ("dev-insecure-key-change-me-0123456789abcdef0123456789abcdef" if DEBUG else "")
 if not SECRET_KEY:
     raise RuntimeError("SECRET_KEY must be set when DEBUG is off.")
 
@@ -44,11 +44,11 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
-    "core",
     "accounts",
     "portal",
     "documents",
     "datahub",
+    "core",
 ]
 
 MIDDLEWARE = [

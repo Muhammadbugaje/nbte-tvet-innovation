@@ -1,3 +1,46 @@
+from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
-# Create your models here.
+
+class AuditLogEntry(models.Model):
+    """Append-only trail of who did what (ported from NBTE ICT core.audit).
+
+    ``impersonator`` is the real superadmin when the action ran inside an
+    act-as session, so impersonated changes are never anonymous.
+    """
+    CREATE, UPDATE, DELETE = "create", "update", "delete"
+
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                              related_name="audit_entries")
+    impersonator = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                     related_name="audit_entries_as_impersonator")
+    actor_repr = models.CharField(max_length=255, blank=True)
+    action = models.CharField(max_length=64, db_index=True)
+    model_label = models.CharField(max_length=100, db_index=True)
+    object_pk = models.CharField(max_length=64, db_index=True)
+    object_repr = models.CharField(max_length=255, blank=True)
+    changes = models.JSONField(default=dict, blank=True)
+    note = models.CharField(max_length=255, blank=True)
+    ip = models.CharField(max_length=45, blank=True)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name_plural = "audit log entries"
+
+    def __str__(self):
+        return f"{self.created_at:%Y-%m-%d %H:%M} {self.actor_repr} {self.action} {self.model_label}:{self.object_pk}"
+
+
+class ImpersonationSession(models.Model):
+    """An audited, time-boxed act-as session (ported from NBTE ICT)."""
+    staff = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    target = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    reason = models.CharField(max_length=255, blank=True)
+    started_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-started_at"]

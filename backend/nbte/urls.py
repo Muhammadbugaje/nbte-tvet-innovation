@@ -18,6 +18,7 @@ urlpatterns = [
     path("api/v1/impersonate/sessions/", impersonation.sessions),
     path("api/v1/impersonate/<str:user_id>/", impersonation.start),
     path("api/v1/datahub/", include("datahub.urls")),
+    path("api/v1/", include("documents.urls")),
     path("api/v1/", include("portal.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),

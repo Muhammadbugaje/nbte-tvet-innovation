@@ -2,7 +2,7 @@
 // NBTE TVET Innovation — Main App with Routing
 // ============================================================================
 
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthUser } from './store/authStore';
@@ -10,6 +10,8 @@ import { AppShell } from './components/layout/AppShell';
 import { Toaster } from './components/ui/Toaster';
 import { GuideMeLauncher } from './components/portal/GuideMeLauncher';
 import { GuideMe } from './components/guide/GuideMe';
+import { API_ENABLED } from './data/config';
+import { isHydrated, onHydrated } from './data/apiSync';
 
 // --- Lazy-loaded pages ---
 const LandingPage = lazy(() => import('./pages/public/LandingPage'));
@@ -38,6 +40,10 @@ const UsersListPage = lazy(() => import('./pages/users/UsersListPage'));
 const IndustryPartnersPage = lazy(() => import('./pages/industry/IndustryPartnersPage'));
 const NotificationsPage = lazy(() => import('./pages/notifications/NotificationsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const VerifyPage = lazy(() => import('./pages/public/VerifyPage'));
+const AuditLogPage = lazy(() => import('./pages/settings/AuditLogPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/auth/PasswordResetPages').then((m) => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import('./pages/auth/PasswordResetPages').then((m) => ({ default: m.ResetPasswordPage })));
 
 // --- Route guards ---
 
@@ -61,12 +67,32 @@ function PublicHome() {
 function Loading() {
   return (
     <div className="app-loading" role="status" aria-live="polite">
-      Loading…
+      <img src="/img/brand/nbte-icon-512.png" alt="" className="app-loading__crest" width={56} height={56} />
+      <span className="app-loading__bar" aria-hidden="true"><span /></span>
+      <span className="sr-only">Loading…</span>
     </div>
   );
 }
 
+/** API mode: hold the app until the first bootstrap from the server lands. */
+function useApiReady() {
+  const [ready, setReady] = useState(!API_ENABLED || isHydrated());
+  useEffect(() => {
+    if (ready) return;
+    const off = onHydrated(() => setReady(true));
+    // Never trap the user on the splash: after 8 s show the app (with its toast).
+    const t = setTimeout(() => setReady(true), 8000);
+    return () => {
+      off();
+      clearTimeout(t);
+    };
+  }, [ready]);
+  return ready;
+}
+
 export default function App() {
+  const ready = useApiReady();
+  if (!ready) return <Loading />;
   return (
     <BrowserRouter>
       <Suspense fallback={<Loading />}>
@@ -77,6 +103,10 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/publications" element={<PublicationsShowcasePage />} />
+          <Route path="/verify" element={<VerifyPage />} />
+          <Route path="/verify/:code" element={<VerifyPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
 
           {/* Authenticated application shell */}
           <Route
@@ -229,6 +259,14 @@ export default function App() {
               element={
                 <RequireRole allowedRoles={['superadmin']}>
                   <SettingsPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="audit"
+              element={
+                <RequireRole allowedRoles={['superadmin']}>
+                  <AuditLogPage />
                 </RequireRole>
               }
             />

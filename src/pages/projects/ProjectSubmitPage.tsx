@@ -4,7 +4,9 @@
 // None-exclusive choices, file limits, autosave and a real submission.
 // ============================================================================
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { API_ENABLED } from '../../data/config';
+import { stageProjectDocuments } from '../../store/portalApi';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
@@ -143,6 +145,9 @@ export default function ProjectSubmitPage() {
       return { ...prev, declarations };
     });
 
+  // API mode: the real files, uploaded to private storage after the record is created.
+  const docFiles = useRef(new Map<string, File>());
+
   const addDocument = (files: FileList | null) => {
     if (!files?.length) return;
     const accepted: SupportingDoc[] = [];
@@ -153,6 +158,7 @@ export default function ProjectSubmitPage() {
         continue;
       }
       accepted.push({ name: file.name, size: file.size, type: file.type });
+      docFiles.current.set(file.name, file);
     }
     setDraft((prev) => ({
       ...prev,
@@ -278,6 +284,9 @@ export default function ProjectSubmitPage() {
       return;
     }
     try {
+      if (API_ENABLED) {
+        stageProjectDocuments(draft.documents.map((d) => docFiles.current.get(d.name)).filter((f): f is File => Boolean(f)));
+      }
       const project = addProject({
         institution_id: institution.id,
         title: answersWithMeta.q8,
@@ -297,7 +306,7 @@ export default function ProjectSubmitPage() {
         submit: true,
       });
       localStorage.removeItem(DRAFT_KEY);
-      toast.success('Project submitted', `${project.project_ref} is now in the NBTE clearance queue.`);
+      toast.success('Project submitted', API_ENABLED ? `“${project.title}” is on its way to the NBTE clearance queue.` : `${project.project_ref} is now in the NBTE clearance queue.`);
       navigate(`/projects/${project.id}`);
     } catch (err) {
       toast.error('Submission failed', err instanceof Error ? err.message : 'Please try again.');

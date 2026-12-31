@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
   /** Supabase anon (public) key — safe in the browser bundle */
   readonly VITE_SUPABASE_ANON_KEY?: string;
+  /** Django API origin when VITE_DATA_BACKEND=api */
+  readonly VITE_API_URL?: string;
 }
 
 interface ImportMeta {

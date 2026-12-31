@@ -3,6 +3,7 @@
 // ============================================================================
 
 import React, { useState } from 'react';
+import { API_ENABLED } from '../../data/config';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth } from '../../store/authStore';
 import { Button } from '../../components/ui/Button';
@@ -15,6 +16,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [isBusy, setIsBusy] = useState(false);
   const navigate = useNavigate();
+  const resetDone = new URLSearchParams(window.location.search).get('reset') === '1';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,6 +55,9 @@ export default function LoginPage() {
             <p>Access the NBTE TVET Innovation Portal</p>
           </div>
 
+          {resetDone && !error && (
+            <div className="alert alert-success" role="status">Password changed. Sign in with your new password.</div>
+          )}
           {error && (
             <div className="alert alert-danger" role="alert">
               {error}
@@ -91,6 +96,12 @@ export default function LoginPage() {
             <p className="login-signup">
               New here? <Link to="/register">Create an industry account</Link>
             </p>
+            {API_ENABLED && (
+              <p className="login-signup">
+                <Link to="/forgot-password">Forgot your password?</Link>
+              </p>
+            )}
+            {(!API_ENABLED || import.meta.env.DEV) && (<>
             <p>Demo credentials:</p>
             <ul className="demo-creds">
               <li><strong>Superadmin:</strong> admin@nbte.gov.ng / admin123</li>
@@ -100,6 +111,7 @@ export default function LoginPage() {
               <li><strong>ICT Publisher:</strong> ict@nbte.gov.ng / ict123</li>
               <li><strong>Institution:</strong> inst@nbte.gov.ng / inst123</li>
             </ul>
+            </>)}
           </div>
         </Card>
       </div>

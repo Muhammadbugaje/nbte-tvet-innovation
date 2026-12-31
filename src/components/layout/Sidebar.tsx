@@ -4,6 +4,7 @@
 // ============================================================================
 
 import React from 'react';
+import { API_ENABLED } from '../../data/config';
 import { NavLink } from 'react-router-dom';
 import { useAuthUser } from '../../store/authStore';
 import { openGuide } from '../../guide/events';
@@ -41,6 +42,7 @@ const ICONS = {
     'M22 12h-6l-2 3h-4l-2-3H2 M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z',
   submit: 'M12 5v14 M5 12h14',
   assignments: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 5a3 3 0 0 0 6 0 M9 11h6 M9 15h4',
+  audit: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z M9 12l2 2 4-4',
   industryPartners: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2',
 };
 
@@ -60,6 +62,7 @@ const NAV_ITEMS: Record<string, NavItem[]> = {
     { key: 'categories', label: 'Categories', path: '/categories', group: 'Administration', icon: ICONS.categories },
     { key: 'rules', label: 'Business rules', path: '/rules', group: 'Administration', icon: ICONS.rules },
     { key: 'settings', label: 'Settings', path: '/settings', group: 'System', icon: ICONS.settings },
+    ...(API_ENABLED ? [{ key: 'audit', label: 'Audit log', path: '/audit', group: 'System', icon: ICONS.audit }] : []),
   ],
   nbte_desk_officer: [
     { key: 'dashboard', label: 'Home', path: '/dashboard', group: 'Start here', icon: ICONS.home },

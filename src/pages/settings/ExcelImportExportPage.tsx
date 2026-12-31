@@ -4,6 +4,8 @@
 // ============================================================================
 
 import { useMemo, useRef, useState } from 'react';
+import { API_ENABLED } from '../../data/config';
+import { DataHubPanel } from '../../components/portal/DataHubPanel';
 import { Link } from 'react-router-dom';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -28,6 +30,26 @@ type ImportState =
   | { status: 'error'; message: string };
 
 export default function ExcelImportExportPage() {
+  if (API_ENABLED) {
+    return (
+      <div className="excel-page">
+        <div className="page-header page-header--row">
+          <div>
+            <h1>Data Hub</h1>
+            <p>Export the live registries to Excel, edit offline, preview every change, then apply it in one transaction.</p>
+          </div>
+          <div className="page-header__actions">
+            <Link to="/settings" className="btn btn-ghost">Back to settings</Link>
+          </div>
+        </div>
+        <DataHubPanel />
+      </div>
+    );
+  }
+  return <LocalExcelImportExport />;
+}
+
+function LocalExcelImportExport() {
   const data = usePortalData();
   const [table, setTable] = useState<ExportTable>('institutions');
   const [importTable, setImportTable] = useState<ExportTable>('institutions');

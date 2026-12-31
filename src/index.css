@@ -33,6 +33,9 @@
 /* 10. Live backend surfaces (API mode) + motion polish */
 @import "./styles/live.css";
 
+/* 11. Liquid Glass layer — Apple-grade surfaces, loaded last */
+@import "./styles/liquid-glass.css";
+
 /* ==========================================================================
    Base reset — minimal, lets NBTE tokens/components do the work
    ========================================================================== */

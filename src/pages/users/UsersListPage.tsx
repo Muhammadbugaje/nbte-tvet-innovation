@@ -14,15 +14,6 @@ import { auth, ROLE_LABELS } from '../../store/authStore';
 import { toast } from '../../store/toastStore';
 import type { UserRole } from '../../types';
 
-const ROLE_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'primary'> = {
-  superadmin: 'danger',
-  nbte_desk_officer: 'info',
-  ir_officer: 'warning',
-  review_committee: 'success',
-  ict_publisher: 'primary',
-  institution_desk_officer: 'neutral',
-};
-
 const ROLES = Object.keys(ROLE_LABELS) as UserRole[];
 
 const EMPTY_FORM = {
@@ -177,7 +168,7 @@ export default function UsersListPage() {
                         {self && <span className="cell-sub">You</span>}
                       </td>
                       <td>{u.email}</td>
-                      <td><Badge variant={ROLE_BADGE[u.role]}>{ROLE_LABELS[u.role]}</Badge></td>
+                      <td><Badge variant="neutral">{ROLE_LABELS[u.role]}</Badge></td>
                       <td>
                         <Badge variant={u.status === 'active' ? 'success' : 'neutral'}>{u.status}</Badge>
                       </td>

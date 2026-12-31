@@ -23,16 +23,6 @@ import { toast } from '../../store/toastStore';
 
 const ROLES = Object.keys(ROLE_LABELS) as UserRole[];
 
-const ROLE_BADGE: Record<UserRole, 'danger' | 'info' | 'warning' | 'success' | 'primary' | 'neutral'> = {
-  superadmin: 'danger',
-  nbte_desk_officer: 'info',
-  ir_officer: 'warning',
-  review_committee: 'success',
-  ict_publisher: 'primary',
-  institution_desk_officer: 'neutral',
-  industry_partner: 'info',
-};
-
 const GROUP_ORDER: PermissionModule['group'][] = ['Workspace', 'Registry', 'Quality', 'System'];
 
 export default function PermissionsPage() {
@@ -125,7 +115,7 @@ export default function PermissionsPage() {
           >
             <span className="perm-role-tab__dot" data-role={r} />
             <span>{ROLE_LABELS[r]}</span>
-            <Badge variant={ROLE_BADGE[r]}>
+            <Badge variant="neutral">
               {(data.permissions[r]
                 ? PERMISSION_MODULES.reduce((s, m) => s + (data.permissions[r][m.key]?.length ?? 0), 0)
                 : 0)}

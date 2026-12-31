@@ -5,6 +5,7 @@
 // ============================================================================
 
 import React, { useState } from 'react';
+import { API_ENABLED } from '../../data/config';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth } from '../../store/authStore';
 import { registerIndustryPartner } from '../../store/portalStore';
@@ -42,8 +43,8 @@ export default function RegisterPage() {
       setError('Enter a valid email address.');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (password.length < (API_ENABLED ? 8 : 6)) {
+      setError(`Password must be at least ${API_ENABLED ? 8 : 6} characters.`);
       return;
     }
     if (password !== confirm) {
@@ -53,6 +54,13 @@ export default function RegisterPage() {
 
     setIsBusy(true);
     try {
+      if (API_ENABLED) {
+        // The server enforces one account per industry and signs the partner in.
+        await auth.register({ accountType, organisation: organisation.trim(), fullName: fullName.trim(),
+          email: email.trim(), phone: phone.trim(), password });
+        navigate('/dashboard');
+        return;
+      }
       // One account per industry is enforced inside the store action.
       registerIndustryPartner({
         accountType,

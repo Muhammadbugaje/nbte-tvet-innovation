@@ -3,6 +3,7 @@
 // Redesigned in pieces: hero → KPI strip → real Recharts charts → work grid.
 // ============================================================================
 
+import { CountUp } from '../../components/motion/CountUp';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuthUser } from '../../store/authStore';
@@ -122,7 +123,7 @@ function StatStrip({ stats }: { stats: Stat[] }) {
       {stats.map((stat) => (
         <div key={stat.label} className="stat-item reveal-in">
           <span className="stat-item__label">{stat.label}</span>
-          <strong className="stat-item__value">{stat.value}</strong>
+          <strong className="stat-item__value"><CountUp value={stat.value} /></strong>
           <span className={`stat-item__sub ${stat.up ? 'is-up' : ''}`}>{stat.delta}</span>
         </div>
       ))}

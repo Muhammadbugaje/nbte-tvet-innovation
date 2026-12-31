@@ -73,6 +73,12 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
     setBellOpen(false);
   };
 
+  // A new identity (sign-in, act-as, return) closes any open menu.
+  useEffect(() => {
+    setMenuOpen(false);
+    setBellOpen(false);
+  }, [user?.id]);
+
   // Click outside closes dropdowns.
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {

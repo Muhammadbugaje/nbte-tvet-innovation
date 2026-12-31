@@ -56,15 +56,6 @@ const GUIDES = [
   },
 ];
 
-const ROLE_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'primary'> = {
-  superadmin: 'danger',
-  nbte_desk_officer: 'info',
-  ir_officer: 'warning',
-  review_committee: 'success',
-  ict_publisher: 'primary',
-  institution_desk_officer: 'neutral',
-};
-
 export default function GuidesPage() {
   return (
     <div className="guides-page">
@@ -83,7 +74,7 @@ export default function GuidesPage() {
                     <path d={g.icon} />
                   </svg>
                 </div>
-                <Badge variant={ROLE_BADGE[g.role]}>{g.role.replace(/_/g, ' ')}</Badge>
+                <Badge variant="neutral">{g.role.replace(/_/g, ' ')}</Badge>
               </div>
               <h3>{g.title}</h3>
               <p>{g.desc}</p>

@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Liquid Glass layer — loaded last.
+   Brings the signed-in portal onto the Apple Liquid Glass rules:
+   one accent (NBTE green), grayscale body, unified panels with hairlines,
+   frost only on surfaces that float over content (topbar, sidebar, drawers).
+   ========================================================================== */
+
+:root {
+  --lg-hairline: rgba(0, 0, 0, 0.07);
+  --lg-frost: rgba(245, 245, 247, 0.72);
+  --lg-frost-strong: rgba(250, 250, 252, 0.86);
+  --lg-hover: rgba(0, 0, 0, 0.04);
+  --lg-pressed: rgba(0, 0, 0, 0.07);
+  --lg-icon: #6e6e73;
+  --lg-label: #86868b;
+  --lg-blur: saturate(180%) blur(20px);
+}
+:root[data-theme="dark"] {
+  --lg-hairline: rgba(255, 255, 255, 0.08);
+  --lg-frost: rgba(28, 28, 30, 0.72);
+  --lg-frost-strong: rgba(28, 28, 30, 0.86);
+  --lg-hover: rgba(255, 255, 255, 0.06);
+  --lg-pressed: rgba(255, 255, 255, 0.1);
+  --lg-icon: #98989d;
+  --lg-label: #8e8e93;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lg-hairline: rgba(255, 255, 255, 0.08);
+    --lg-frost: rgba(28, 28, 30, 0.72);
+    --lg-frost-strong: rgba(28, 28, 30, 0.86);
+    --lg-hover: rgba(255, 255, 255, 0.06);
+    --lg-pressed: rgba(255, 255, 255, 0.1);
+    --lg-icon: #98989d;
+    --lg-label: #8e8e93;
+  }
+}
+
+/* ---- Sidebar: a frosted macOS source list, not a green slab ----------- */
+.pp-side {
+  background: var(--lg-frost);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border-right: 1px solid var(--lg-hairline);
+  color: var(--text);
+}
+.pp-side__brand { color: var(--text); }
+.pp-side__brand strong { letter-spacing: -0.02em; }
+.pp-side__brand small { color: var(--text-subtle); }
+.pp-side__crest { background: var(--brand-600); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(31, 107, 62, 0.18); }
+.pp-side__close { color: var(--text); }
+
+.pp-nav { gap: var(--space-4); }
+.pp-nav__group {
+  color: var(--lg-label);
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.pp-nav__link {
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  transition: background 200ms var(--ease-standard), color 200ms var(--ease-standard),
+              transform 160ms var(--ease-standard);
+}
+.pp-nav__link:hover { background: var(--lg-hover); color: var(--text); }
+.pp-nav__link:active { background: var(--lg-pressed); transform: scale(0.985); }
+.pp-nav__link.is-active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Icons: one stroke, grayscale; the accent marks only where you are. */
+.pp-nav__ic,
+.pp-nav__ic[class*="pp-nav__ic--"] {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  color: var(--lg-icon);
+  transform: none;
+}
+.pp-nav__link:hover .pp-nav__ic,
+.pp-nav__link.is-active .pp-nav__ic { transform: none; box-shadow: none; }
+.pp-nav__link.is-active .pp-nav__ic { color: var(--primary); }
+
+.pp-help {
+  background: var(--surface);
+  border: 1px solid var(--lg-hairline);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
+  color: var(--text-muted);
+}
+.pp-help strong { color: var(--text); }
+.pp-help a,
+.pp-help__link { color: var(--link); }
+.pp-help__link:hover { color: var(--link-hover); }
+.pp-help__ic { color: var(--lg-icon); }
+
+@media (max-width: 1024px) {
+  .pp-side { background: var(--lg-frost-strong); box-shadow: var(--shadow-xl); }
+}
+
+/* ---- Topbar: content scrolls under it, so it is glass ----------------- */
+.app-topbar {
+  background: var(--lg-frost-strong);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border-bottom: 1px solid var(--lg-hairline);
+}
+.app-topbar-btn {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 999px;
+  transition: background 200ms var(--ease-standard), transform 160ms var(--ease-standard);
+}
+.app-topbar-btn:hover { background: var(--lg-hover); }
+.app-topbar-btn:active { transform: scale(0.94); }
+
+/* ---- Unified panels: one surface, hairlines between siblings ---------- */
+.stat-strip {
+  gap: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.stat-strip > .stat-strip__item,
+.stat-strip > .stat-item {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: var(--space-5);
+}
+.stat-strip > * + * { border-left: 1px solid var(--lg-hairline); }
+.stat-strip__item strong,
+.stat-item__value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-weight: var(--fw-semibold);
+}
+.stat-strip__item > span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+@media (max-width: 720px) {
+  .stat-strip > * + * { border-left: 0; }
+  .stat-strip > :nth-child(even) { border-left: 1px solid var(--lg-hairline); }
+  .stat-strip > :nth-child(n + 3) { border-top: 1px solid var(--lg-hairline); }
+}
+
+/* Cards: soft two-layer shadow instead of a drawn border. */
+.card {
+  border-color: transparent;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+/* A table inside a card is the card's content: no second box. */
+.card:has(> .card-body > .table-wrap:only-child),
+.card:has(> .table-wrap:only-child) { padding: 0; overflow: hidden; }
+.card .table-wrap { border: 0; border-radius: 0; }
+.card .table th:first-child, .card .table td:first-child { padding-left: var(--space-5); }
+.card .table th:last-child, .card .table td:last-child { padding-right: var(--space-5); }
+.table-wrap { border-color: var(--lg-hairline); }
+.table th,
+.data-table th {
+  background: transparent;
+  color: var(--text-subtle);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+.table th,
+.table td,
+.data-table th,
+.data-table td { border-bottom-color: var(--lg-hairline); }
+.table tr:hover td,
+.table--clickable tbody tr:hover { background: var(--surface-2); }
+.table--clickable tbody tr { transition: background 160ms var(--ease-standard); }
+.cell-arrow { color: var(--faint, #c7c7cc); transition: transform 200ms var(--ease-standard), color 200ms; }
+.table--clickable tbody tr:hover .cell-arrow { color: var(--text-subtle); transform: translateX(3px); }
+
+/* References are data, not accents. */
+.mono-code {
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section heads: the "Live data" badge becomes a quiet live dot. */
+.section__head .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--text-subtle);
+  font-weight: var(--fw-medium);
+  padding: 0;
+}
+.section__head .badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+  animation: lg-live 2s var(--ease-standard) infinite;
+}
+@keyframes lg-live {
+  0%   { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(48, 209, 88, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); }
+}
+.section__label { letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-xs); }
+.section__title,
+.page-header h1,
+.page-title { letter-spacing: -0.025em; }
+
+/* Inputs: quiet until focused. */
+.input {
+  border-color: var(--lg-hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: border-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard);
+}
+
+/* Overlays are where glass belongs. */
+.modal-backdrop,
+.dialog-backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section__head .badge::before { animation: none; }
+  .pp-nav__link:active,
+  .app-topbar-btn:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pp-side,
+  .app-topbar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-2);
+  }
+}
+
+/* Drawer: same path in and out, spring curve. */
+@media (max-width: 1024px) {
+  .pp-side { transition: transform 420ms var(--ease-spring); }
+}
+
+/* Keep the sidebar help card clear of the demo ribbon (local/demo builds). */
+@media (min-width: 1025px) {
+  body:has(.demo-ribbon) .pp-side { padding-bottom: 60px; }
+}

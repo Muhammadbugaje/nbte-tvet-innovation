@@ -27,6 +27,10 @@ import type { CheckAnswer, Decision, Grade, ReviewCheckState } from '../rules/re
 import { canRouteEnquiry, dueDateInDays } from '../rules/enquiry';
 import { SUPABASE_ENABLED } from '../data/config';
 import { initBackend, schedulePush } from '../data/sync';
+import { API_ENABLED } from '../data/config';
+import { bindStore, hydrate, scheduleHydrate, mutate } from '../data/apiSync';
+import { onSessionChange } from '../data/apiClient';
+import { API_ROUTES } from './portalApi';
 
 export { PROJECT_QUESTIONS };
 export type { QuestionDef };
@@ -59,6 +63,9 @@ export interface SupportingDoc {
   name: string;
   size: number;
   type: string;
+  /** API mode: server id, and whether a real file is stored (seeded rows have none). */
+  id?: string;
+  has_file?: boolean;
 }
 
 export interface ProjectRecord {
@@ -1278,7 +1285,17 @@ function loadState(): PortalState {
   return createSeedState();
 }
 
-let state: PortalState = loadState();
+function emptyState(): PortalState {
+  return {
+    version: DATA_VERSION, institutions: [], projects: [], users: [], reviews: [], enquiries: [],
+    notifications: [], activity: [], permissions: seedPermissions(), requestTypes: [], categories: [],
+    rules: [], settings: seedSettings(),
+  };
+}
+
+// In API mode nothing is cached in localStorage: the server decides what this
+// user may see, and a shared computer must not keep another user's data.
+let state: PortalState = API_ENABLED ? emptyState() : loadState();
 const listeners = new Set<() => void>();
 
 // ---------------------------------------------------------------------------
@@ -1293,7 +1310,7 @@ if (SUPABASE_ENABLED) {
 }
 
 function persist() {
-  if (typeof localStorage === 'undefined') return;
+  if (API_ENABLED || typeof localStorage === 'undefined') return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
@@ -1308,6 +1325,16 @@ function commit(next: PortalState) {
   // Write-through to Supabase when that backend is selected (no-op otherwise).
   schedulePush(prev, next);
   listeners.forEach((l) => l());
+}
+
+// ---------------------------------------------------------------------------
+// API backend — hydrate from Django, and again whenever the session changes
+// (sign in, sign out, act-as). Only active when VITE_DATA_BACKEND=api.
+// ---------------------------------------------------------------------------
+if (API_ENABLED) {
+  bindStore((next) => commit(next));
+  void hydrate();
+  onSessionChange(() => void hydrate());
 }
 
 function subscribe(listener: () => void) {
@@ -1438,7 +1465,7 @@ export interface InstitutionInput {
   desk_officer_phone?: string;
 }
 
-export function addInstitution(input: InstitutionInput) {
+function addInstitutionLocal(input: InstitutionInput) {
   const code = input.code.trim().toUpperCase();
   if (state.institutions.some((i) => i.code === code)) {
     throw new Error(`An institution with code ${code} already exists.`);
@@ -1470,7 +1497,7 @@ export function addInstitution(input: InstitutionInput) {
   return record;
 }
 
-export function updateInstitution(id: string, patch: Partial<InstitutionInput>) {
+function updateInstitutionLocal(id: string, patch: Partial<InstitutionInput>) {
   const before = state.institutions.find((i) => i.id === id);
   commit({
     ...state,
@@ -1481,7 +1508,7 @@ export function updateInstitution(id: string, patch: Partial<InstitutionInput>) 
   });
 }
 
-export function deleteInstitution(id: string) {
+function deleteInstitutionLocal(id: string) {
   const inst = state.institutions.find((i) => i.id === id);
   commit({
     ...state,
@@ -1514,7 +1541,7 @@ export interface ProjectInput {
   submit?: boolean;
 }
 
-export function addProject(input: ProjectInput): ProjectRecord {
+function addProjectLocal(input: ProjectInput): ProjectRecord {
   const inst = getInstitution(input.institution_id) ?? state.institutions[0];
   const now = new Date().toISOString();
   const hasPhoto = input.has_photo ?? Boolean(input.photo_url);
@@ -1594,7 +1621,7 @@ export function addProject(input: ProjectInput): ProjectRecord {
   return project;
 }
 
-export function updateProject(id: string, patch: Partial<ProjectRecord>) {
+function updateProjectLocal(id: string, patch: Partial<ProjectRecord>) {
   commit({
     ...state,
     projects: state.projects.map((p) =>
@@ -1607,7 +1634,7 @@ export function updateProject(id: string, patch: Partial<ProjectRecord>) {
  * Edit public content. Approved projects return to Submitted so the new
  * version is reviewed (D8); published projects are locked.
  */
-export function updateProjectContent(
+function updateProjectContentLocal(
   id: string,
   patch: Partial<ProjectRecord>,
   actor = 'Institution',
@@ -1689,7 +1716,7 @@ export function setProjectStatus(id: string, status: ProjectStatus, actor?: stri
   });
 }
 
-export function submitProject(id: string, actor = 'Institution'): ProjectRecord {
+function submitProjectLocal(id: string, actor = 'Institution'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   const permission = institutionCanSubmit(project.institution_id);
@@ -1730,7 +1757,7 @@ export function submitProject(id: string, actor = 'Institution'): ProjectRecord 
   return next;
 }
 
-export function resubmitProject(id: string, actor = 'Institution'): ProjectRecord {
+function resubmitProjectLocal(id: string, actor = 'Institution'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   const transition = canTransition(project.status, 'under_review', { role: 'institution_desk_officer' });
@@ -1762,7 +1789,7 @@ export function resubmitProject(id: string, actor = 'Institution'): ProjectRecor
   return next;
 }
 
-export function withdrawProject(id: string, reason: string, actor = 'Institution'): ProjectRecord {
+function withdrawProjectLocal(id: string, reason: string, actor = 'Institution'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   const transition = canTransition(project.status, 'withdrawn', { role: 'institution_desk_officer' });
@@ -1785,7 +1812,7 @@ export function withdrawProject(id: string, reason: string, actor = 'Institution
   return next;
 }
 
-export function assignReviewer(
+function assignReviewerLocal(
   id: string,
   reviewerUserId: string,
   dueAt: string,
@@ -1844,7 +1871,7 @@ export interface ReviewInput {
   departmental_auth?: string;
 }
 
-export function submitReview(input: ReviewInput): ReviewRecord {
+function submitReviewLocal(input: ReviewInput): ReviewRecord {
   const project = getProject(input.project_id);
   if (!project) throw new Error('Project not found.');
   if (project.status !== 'under_review' && project.status !== 'hold') {
@@ -1940,7 +1967,7 @@ export function submitReview(input: ReviewInput): ReviewRecord {
   return review;
 }
 
-export function publishProject(id: string, actor = 'ICT Publisher'): ProjectRecord {
+function publishProjectLocal(id: string, actor = 'ICT Publisher'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   if (!state.settings.publicationGate) throw new Error('The publication gate is switched off in settings.');
@@ -1971,7 +1998,7 @@ export function publishProject(id: string, actor = 'ICT Publisher'): ProjectReco
   return next;
 }
 
-export function requestClearanceUpdate(id: string, message: string, actor = 'ICT Publisher'): ProjectRecord {
+function requestClearanceUpdateLocal(id: string, message: string, actor = 'ICT Publisher'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   if (!['approved', 'published'].includes(project.status)) {
@@ -1998,7 +2025,7 @@ export function requestClearanceUpdate(id: string, message: string, actor = 'ICT
   return project;
 }
 
-export function unpublishProject(id: string, reason: string, actor = 'ICT Publisher'): ProjectRecord {  const project = getProject(id);
+function unpublishProjectLocal(id: string, reason: string, actor = 'ICT Publisher'): ProjectRecord {  const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   if (project.status !== 'published') throw new Error('Only a published project can be unpublished.');
   if (!reason.trim()) throw new Error('A reason is required to unpublish.');
@@ -2035,7 +2062,7 @@ export interface ClearanceInput {
   photo_caption?: string;
 }
 
-export function updateClearances(id: string, patch: ClearanceInput, actor = 'Institution'): ProjectRecord {
+function updateClearancesLocal(id: string, patch: ClearanceInput, actor = 'Institution'): ProjectRecord {
   const project = getProject(id);
   if (!project) throw new Error('Project not found.');
   if (project.status === 'published') {
@@ -2096,7 +2123,7 @@ export function updateClearances(id: string, patch: ClearanceInput, actor = 'Ins
   return next;
 }
 
-export function deleteProject(id: string) {
+function deleteProjectLocal(id: string) {
   const project = getProject(id);
   if (!project) return;
   commit({
@@ -2128,7 +2155,7 @@ export interface EnquiryInput {
   priority?: 'low' | 'normal' | 'high';
 }
 
-export function addEnquiry(input: EnquiryInput): EnquiryRecord {
+function addEnquiryLocal(input: EnquiryInput): EnquiryRecord {
   const project = input.project_id ? getProject(input.project_id) : undefined;
   const reference = nextEnquiryRef();
   const enquiry: EnquiryRecord = {
@@ -2167,7 +2194,7 @@ export function addEnquiry(input: EnquiryInput): EnquiryRecord {
   return enquiry;
 }
 
-export function routeEnquiry(
+function routeEnquiryLocal(
   id: string,
   institutionId: string,
   responseDueAt: string,
@@ -2211,7 +2238,7 @@ export function routeEnquiry(
   return next;
 }
 
-export function holdEnquiry(id: string, notes: string, actor = 'IR Officer'): EnquiryRecord {
+function holdEnquiryLocal(id: string, notes: string, actor = 'IR Officer'): EnquiryRecord {
   const enquiry = getEnquiry(id);
   if (!enquiry) throw new Error('Enquiry not found.');
   const next: EnquiryRecord = { ...enquiry, status: 'held', ir_notes: notes || enquiry.ir_notes };
@@ -2223,7 +2250,7 @@ export function holdEnquiry(id: string, notes: string, actor = 'IR Officer'): En
   return next;
 }
 
-export function closeEnquiry(id: string, outcome: string, notes = '', actor = 'IR Officer'): EnquiryRecord {
+function closeEnquiryLocal(id: string, outcome: string, notes = '', actor = 'IR Officer'): EnquiryRecord {
   const enquiry = getEnquiry(id);
   if (!enquiry) throw new Error('Enquiry not found.');
   if (!outcome) throw new Error('Choose a close outcome.');
@@ -2236,7 +2263,7 @@ export function closeEnquiry(id: string, outcome: string, notes = '', actor = 'I
   return next;
 }
 
-export function respondToEnquiry(id: string, body: string, author = 'Institution'): EnquiryRecord {
+function respondToEnquiryLocal(id: string, body: string, author = 'Institution'): EnquiryRecord {
   const enquiry = getEnquiry(id);
   if (!enquiry) throw new Error('Enquiry not found.');
   if (!body.trim()) throw new Error('Add the institution response.');
@@ -2254,7 +2281,7 @@ export function respondToEnquiry(id: string, body: string, author = 'Institution
   return next;
 }
 
-export function setEnquiryStatus(id: string, status: EnquiryStatus) {
+function setEnquiryStatusLocal(id: string, status: EnquiryStatus) {
   const enquiry = getEnquiry(id);
   if (!enquiry) return;
   commit({
@@ -2264,7 +2291,7 @@ export function setEnquiryStatus(id: string, status: EnquiryStatus) {
   });
 }
 
-export function updateEnquiryNotes(id: string, notes: string) {
+function updateEnquiryNotesLocal(id: string, notes: string) {
   commit({
     ...state,
     enquiries: state.enquiries.map((e) => (e.id === id ? { ...e, ir_notes: notes } : e)),
@@ -2288,7 +2315,7 @@ export function unreadCount(role: UserRole, userId?: string): number {
   ).length;
 }
 
-export function markNotificationRead(id: string, userId: string) {
+function markNotificationReadLocal(id: string, userId: string) {
   commit({
     ...state,
     notifications: state.notifications.map((n) =>
@@ -2297,7 +2324,7 @@ export function markNotificationRead(id: string, userId: string) {
   });
 }
 
-export function markAllNotificationsRead(role: UserRole, userId: string) {
+function markAllNotificationsReadLocal(role: UserRole, userId: string) {
   commit({
     ...state,
     notifications: state.notifications.map((n) =>
@@ -2321,7 +2348,7 @@ export interface UserInput {
   password?: string;
 }
 
-export function addUser(input: UserInput) {
+function addUserLocal(input: UserInput) {
   const email = input.email.trim().toLowerCase();
   if (state.users.some((u) => u.email.toLowerCase() === email)) {
     throw new Error('A user with that email already exists.');
@@ -2344,7 +2371,7 @@ export function addUser(input: UserInput) {
   return user;
 }
 
-export function updateUser(id: string, patch: Partial<UserInput>) {
+function updateUserLocal(id: string, patch: Partial<UserInput>) {
   commit({ ...state, users: state.users.map((u) => (u.id === id ? { ...u, ...patch } : u)) });
 }
 
@@ -2418,7 +2445,7 @@ export function registerIndustryPartner(input: IndustryRegistrationInput): UserR
   return user;
 }
 
-export function deleteUser(id: string) {
+function deleteUserLocal(id: string) {
   commit({ ...state, users: state.users.filter((u) => u.id !== id) });
 }
 
@@ -2426,7 +2453,7 @@ export function deleteUser(id: string) {
 // Settings, permissions and administration
 // ----------------------------------------------------------------------------
 
-export function updateSettings(patch: Partial<PortalSettings>) {
+function updateSettingsLocal(patch: Partial<PortalSettings>) {
   commit({ ...state, settings: { ...state.settings, ...patch } });
 }
 
@@ -2435,7 +2462,7 @@ export function hasPermission(role: UserRole, module: string, action: Permission
   return state.permissions[role]?.[module]?.includes(action) ?? false;
 }
 
-export function togglePermission(role: UserRole, module: string, action: PermissionAction): PermissionMatrix {
+function togglePermissionLocal(role: UserRole, module: string, action: PermissionAction): PermissionMatrix {
   if (role === 'superadmin') return state.permissions;
   const current = state.permissions[role]?.[module] ?? [];
   const nextActions = current.includes(action) ? current.filter((a) => a !== action) : [...current, action];
@@ -2444,20 +2471,20 @@ export function togglePermission(role: UserRole, module: string, action: Permiss
   return permissions;
 }
 
-export function setRolePermissions(role: UserRole, module: string, actions: PermissionAction[]): PermissionMatrix {
+function setRolePermissionsLocal(role: UserRole, module: string, actions: PermissionAction[]): PermissionMatrix {
   if (role === 'superadmin') return state.permissions;
   const permissions: PermissionMatrix = { ...state.permissions, [role]: { ...state.permissions[role], [module]: actions } };
   commit({ ...state, permissions });
   return permissions;
 }
 
-export function resetPermissions() {
+function resetPermissionsLocal() {
   commit({ ...state, permissions: seedPermissions() });
 }
 
 export type RequestTypeInput = Omit<RequestTypeRecord, 'id' | 'created_at'>;
 
-export function addRequestType(input: RequestTypeInput) {
+function addRequestTypeLocal(input: RequestTypeInput) {
   const code = input.code.trim().toUpperCase();
   if (state.requestTypes.some((r) => r.code === code)) throw new Error(`A request type with code ${code} already exists.`);
   const record: RequestTypeRecord = { ...input, code, id: uid(), created_at: new Date().toISOString() };
@@ -2465,15 +2492,15 @@ export function addRequestType(input: RequestTypeInput) {
   return record;
 }
 
-export function updateRequestType(id: string, patch: Partial<RequestTypeInput>) {
+function updateRequestTypeLocal(id: string, patch: Partial<RequestTypeInput>) {
   commit({ ...state, requestTypes: state.requestTypes.map((r) => (r.id === id ? { ...r, ...patch } : r)) });
 }
 
-export function deleteRequestType(id: string) {
+function deleteRequestTypeLocal(id: string) {
   commit({ ...state, requestTypes: state.requestTypes.filter((r) => r.id !== id) });
 }
 
-export function toggleRequestType(id: string) {
+function toggleRequestTypeLocal(id: string) {
   commit({ ...state, requestTypes: state.requestTypes.map((r) => (r.id === id ? { ...r, active: !r.active } : r)) });
 }
 
@@ -2483,7 +2510,7 @@ export function categoryUsage(name: string): number {
   return state.projects.filter((p) => p.category === name).length;
 }
 
-export function addCategory(input: CategoryInput) {
+function addCategoryLocal(input: CategoryInput) {
   const code = input.code.trim().toUpperCase();
   if (state.categories.some((c) => c.code === code)) throw new Error(`A category with code ${code} already exists.`);
   const record: CategoryRecord = { ...input, code, id: uid(), created_at: new Date().toISOString() };
@@ -2491,21 +2518,21 @@ export function addCategory(input: CategoryInput) {
   return record;
 }
 
-export function updateCategory(id: string, patch: Partial<CategoryInput>) {
+function updateCategoryLocal(id: string, patch: Partial<CategoryInput>) {
   commit({ ...state, categories: state.categories.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
 }
 
-export function deleteCategory(id: string) {
+function deleteCategoryLocal(id: string) {
   commit({ ...state, categories: state.categories.filter((c) => c.id !== id) });
 }
 
-export function toggleCategory(id: string) {
+function toggleCategoryLocal(id: string) {
   commit({ ...state, categories: state.categories.map((c) => (c.id === id ? { ...c, active: !c.active } : c)) });
 }
 
 export type RuleInput = Omit<RuleRecord, 'id' | 'created_at'>;
 
-export function addRule(input: RuleInput) {
+function addRuleLocal(input: RuleInput) {
   const code = input.code.trim().toUpperCase();
   if (state.rules.some((r) => r.code === code)) throw new Error(`A rule with code ${code} already exists.`);
   const record: RuleRecord = { ...input, code, id: uid(), created_at: new Date().toISOString() };
@@ -2513,19 +2540,24 @@ export function addRule(input: RuleInput) {
   return record;
 }
 
-export function updateRule(id: string, patch: Partial<RuleInput>) {
+function updateRuleLocal(id: string, patch: Partial<RuleInput>) {
   commit({ ...state, rules: state.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)) });
 }
 
-export function deleteRule(id: string) {
+function deleteRuleLocal(id: string) {
   commit({ ...state, rules: state.rules.filter((r) => r.id !== id) });
 }
 
-export function toggleRule(id: string) {
+function toggleRuleLocal(id: string) {
   commit({ ...state, rules: state.rules.map((r) => (r.id === id ? { ...r, enabled: !r.enabled } : r)) });
 }
 
 export function resetAllData() {
+  if (API_ENABLED) {
+    // The live database is never reset from the browser; just reload it.
+    scheduleHydrate(0);
+    return;
+  }
   commit(createSeedState());
 }
 
@@ -2736,3 +2768,75 @@ export function importRows(table: string, rows: Array<Record<string, unknown>>) 
 
   return 0;
 }
+
+
+// ============================================================================
+// Public actions. In local/Supabase mode these are the local functions above;
+// in API mode each also queues its server action (see portalApi.ts).
+// ============================================================================
+
+type AnyFn = (...args: any[]) => any;
+
+function bridge<F extends AnyFn>(name: string, fn: F): F {
+  if (!API_ENABLED) return fn;
+  const route = API_ROUTES[name];
+  return ((...args: Parameters<F>) => {
+    const result = fn(...args);
+    route?.(result, ...args);
+    return result;
+  }) as F;
+}
+
+function toggleBridge<F extends (id: string) => void>(fn: F, path: string, pick: () => Array<{ id: string }>, field: string): F {
+  if (!API_ENABLED) return fn;
+  return ((id: string) => {
+    fn(id);
+    const row = pick().find((r) => r.id === id) as Record<string, unknown> | undefined;
+    if (row) void mutate('PATCH', `/api/v1/${path}/${id}/`, { [field]: row[field] }).catch(() => undefined);
+  }) as F;
+}
+
+export const addInstitution = bridge('addInstitution', addInstitutionLocal);
+export const updateInstitution = bridge('updateInstitution', updateInstitutionLocal);
+export const deleteInstitution = bridge('deleteInstitution', deleteInstitutionLocal);
+export const addProject = bridge('addProject', addProjectLocal);
+export const updateProject = bridge('updateProject', updateProjectLocal);
+export const updateProjectContent = bridge('updateProjectContent', updateProjectContentLocal);
+export const submitProject = bridge('submitProject', submitProjectLocal);
+export const resubmitProject = bridge('resubmitProject', resubmitProjectLocal);
+export const withdrawProject = bridge('withdrawProject', withdrawProjectLocal);
+export const assignReviewer = bridge('assignReviewer', assignReviewerLocal);
+export const submitReview = bridge('submitReview', submitReviewLocal);
+export const publishProject = bridge('publishProject', publishProjectLocal);
+export const requestClearanceUpdate = bridge('requestClearanceUpdate', requestClearanceUpdateLocal);
+export const unpublishProject = bridge('unpublishProject', unpublishProjectLocal);
+export const updateClearances = bridge('updateClearances', updateClearancesLocal);
+export const deleteProject = bridge('deleteProject', deleteProjectLocal);
+export const addEnquiry = bridge('addEnquiry', addEnquiryLocal);
+export const routeEnquiry = bridge('routeEnquiry', routeEnquiryLocal);
+export const holdEnquiry = bridge('holdEnquiry', holdEnquiryLocal);
+export const closeEnquiry = bridge('closeEnquiry', closeEnquiryLocal);
+export const respondToEnquiry = bridge('respondToEnquiry', respondToEnquiryLocal);
+export const setEnquiryStatus = bridge('setEnquiryStatus', setEnquiryStatusLocal);
+export const updateEnquiryNotes = bridge('updateEnquiryNotes', updateEnquiryNotesLocal);
+export const markNotificationRead = bridge('markNotificationRead', markNotificationReadLocal);
+export const markAllNotificationsRead = bridge('markAllNotificationsRead', markAllNotificationsReadLocal);
+export const addUser = bridge('addUser', addUserLocal);
+export const updateUser = bridge('updateUser', updateUserLocal);
+export const deleteUser = bridge('deleteUser', deleteUserLocal);
+export const updateSettings = bridge('updateSettings', updateSettingsLocal);
+export const togglePermission = bridge('togglePermission', togglePermissionLocal);
+export const setRolePermissions = bridge('setRolePermissions', setRolePermissionsLocal);
+export const resetPermissions = bridge('resetPermissions', resetPermissionsLocal);
+export const addRequestType = bridge('addRequestType', addRequestTypeLocal);
+export const updateRequestType = bridge('updateRequestType', updateRequestTypeLocal);
+export const deleteRequestType = bridge('deleteRequestType', deleteRequestTypeLocal);
+export const addCategory = bridge('addCategory', addCategoryLocal);
+export const updateCategory = bridge('updateCategory', updateCategoryLocal);
+export const deleteCategory = bridge('deleteCategory', deleteCategoryLocal);
+export const addRule = bridge('addRule', addRuleLocal);
+export const updateRule = bridge('updateRule', updateRuleLocal);
+export const deleteRule = bridge('deleteRule', deleteRuleLocal);
+export const toggleRequestType = toggleBridge(toggleRequestTypeLocal, 'request-types', () => state.requestTypes, 'active');
+export const toggleCategory = toggleBridge(toggleCategoryLocal, 'categories', () => state.categories, 'active');
+export const toggleRule = toggleBridge(toggleRuleLocal, 'rules', () => state.rules, 'enabled');

@@ -4,6 +4,10 @@
 // ============================================================================
 
 import { useMemo, useState } from 'react';
+import { API_ENABLED } from '../../data/config';
+import { DocumentsPanel } from '../../components/portal/DocumentsPanel';
+import { api, apiUrl } from '../../data/apiClient';
+
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
@@ -29,6 +33,16 @@ import { evaluateGate } from '../../rules/publication';
 import { REVIEW_CHECKS } from '../../domain/instrument';
 import type { PhotoClearance, SummaryClearance } from '../../rules/publication';
 import { formatBytes } from '../../utils/files';
+
+/** Files are private: ask the server for a short-lived signed link, then open it. */
+async function openStoredDocument(projectId: string, docId: string) {
+  try {
+    const { url } = await api.get<{ url: string }>(`/api/v1/projects/${projectId}/documents/${docId}/link/`);
+    window.open(apiUrl(url), '_blank', 'noopener');
+  } catch (err) {
+    toast.error('Could not open the document', err instanceof Error ? err.message : '');
+  }
+}
 
 type Tab = 'overview' | 'evidence' | 'review' | 'activity';
 
@@ -406,6 +420,13 @@ export default function ProjectDetailPage() {
               )}
             </Card>
 
+            {API_ENABLED && (
+              <DocumentsPanel
+                subjectId={project.id}
+                canIssueDossier={role !== 'industry_partner'}
+              />
+            )}
+
             {role === 'superadmin' && (
               <Card>
                 <div className="card-header"><h3>Administration</h3></div>
@@ -447,9 +468,12 @@ export default function ProjectDetailPage() {
               {project.documents.length ? (
                 <ul className="doc-list">
                   {project.documents.map((doc) => (
-                    <li key={doc.name}>
+                    <li key={doc.id ?? doc.name}>
                       <span className="doc-list__name">{doc.name}</span>
                       <span className="doc-list__meta">{formatBytes(doc.size)}</span>
+                      {API_ENABLED && doc.has_file && doc.id && (
+                        <Button variant="subtle" size="sm" onClick={() => openStoredDocument(project.id, doc.id!)}>Open</Button>
+                      )}
                     </li>
                   ))}
                 </ul>

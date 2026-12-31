@@ -144,3 +144,30 @@ def test_admin_crud_categories_and_settings(world, auth_as):
     admin = auth_as(world.u["admin"])
     r = admin.put("/api/v1/permissions/ir_officer/enquiries/", {"actions": ["view", "edit"]}, format="json")
     assert r.status_code == 200
+
+
+def test_create_accepts_client_id_but_not_duplicates_or_junk(world, auth_as):
+    c = auth_as(world.u["inst"])
+    body = {"id": "0b9c7a52-5a8e-4a9b-9a4e-0f7e9f3b2c11", "title": "Client id", "answers": {}}
+    r = c.post("/api/v1/projects/", body, format="json")
+    assert r.status_code == 201 and r.json()["id"] == body["id"]
+    assert c.post("/api/v1/projects/", body, format="json").json()["id"] != body["id"]
+    junk = c.post("/api/v1/projects/", {**body, "id": "../etc"}, format="json").json()["id"]
+    assert junk != "../etc"
+
+
+def test_enquiry_accepts_client_id(world, api):
+    p = published(world)
+    payload = {"id": "4f1a2b3c-aaaa-bbbb-cccc-1234567890ab", "project_id": p.id, "partnerName": "Ada",
+               "organisation": "AgroVet", "email": "ada@agrovet.ng", "reason": "Partnership", "consent": True,
+               "message": "We would like to discuss a pilot deployment."}
+    assert api.post("/api/v1/public/enquiries/", payload, format="json").json()["id"] == payload["id"]
+
+
+def test_admin_user_create_with_client_id(world, auth_as):
+    r = auth_as(world.u["admin"]).post("/api/v1/users/", {"id": "7e0d3a7c-1111-2222-3333-444455556666",
+                                                          "email": "new@nbte.gov.ng", "full_name": "New Officer",
+                                                          "role": "ir_officer", "status": "active",
+                                                          "password": "Str0ngPass!"}, format="json")
+    assert r.status_code == 201, r.content
+    assert r.json()["id"] == "7e0d3a7c-1111-2222-3333-444455556666"

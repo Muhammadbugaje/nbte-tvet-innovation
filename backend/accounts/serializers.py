@@ -25,12 +25,13 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class UserWriteSerializer(serializers.ModelSerializer):
+    id = serializers.CharField(required=False)
     institution_id = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     password = serializers.CharField(write_only=True, required=False, allow_blank=True, min_length=8)
 
     class Meta:
         model = User
-        fields = ["email", "full_name", "role", "institution_id", "status", "organisation", "phone",
+        fields = ["id", "email", "full_name", "role", "institution_id", "status", "organisation", "phone",
                   "account_type", "password"]
 
     def validate_email(self, value):
@@ -43,6 +44,10 @@ class UserWriteSerializer(serializers.ModelSerializer):
         return value
 
     def _apply(self, user, data):
+        from portal.services import client_id
+        requested = data.pop("id", None)
+        if not user.pk or user._state.adding:
+            user.id = client_id(User, requested) or user.id
         inst = data.pop("institution_id", serializers.empty)
         password = data.pop("password", "")
         for k, v in data.items():

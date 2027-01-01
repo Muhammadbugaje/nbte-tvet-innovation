@@ -198,6 +198,8 @@ class ProjectDocument(models.Model):
     id = models.CharField(primary_key=True, max_length=40, default=new_document_id)
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="document_files")
     file = models.FileField(upload_to=uuid_upload_to, storage=restricted_storage, blank=True)
+    # A link to a copy the institution hosts itself (Google Drive, Cloudinary …) instead of a file.
+    url = models.URLField(max_length=500, blank=True)
     name = models.CharField(max_length=255)
     size = models.PositiveIntegerField(default=0)
     content_type = models.CharField(max_length=120, blank=True)
@@ -287,7 +289,8 @@ class EnquiryAttachment(models.Model):
     MEDIA_SUBDIR = "enquiries/attachments"
     id = models.CharField(primary_key=True, max_length=40, default=new_attachment_id)
     enquiry = models.ForeignKey(Enquiry, on_delete=models.CASCADE, related_name="attachments")
-    file = models.FileField(upload_to=uuid_upload_to, storage=restricted_storage)
+    file = models.FileField(upload_to=uuid_upload_to, storage=restricted_storage, blank=True)
+    url = models.URLField(max_length=500, blank=True)
     name = models.CharField(max_length=255)
     size = models.PositiveIntegerField(default=0)
     content_type = models.CharField(max_length=120, blank=True)

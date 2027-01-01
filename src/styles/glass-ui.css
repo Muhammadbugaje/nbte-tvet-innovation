@@ -669,3 +669,15 @@ details.disclose > div { padding: 0 14px 14px; animation: g-rise 320ms var(--g-e
 .pw-due { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px clamp(16px, 3vw, 32px) 0; padding: 10px 14px; border-radius: 14px; background: var(--g-amber-bg); border: 1px solid rgba(245, 158, 11, 0.3); font-size: var(--fs-sm); animation: g-rise 420ms var(--g-ease-out) both; }
 /* Person cell as a button: .link-btn would otherwise make it block/inline. */
 .link-btn.who { display: inline-flex; align-items: center; gap: 12px; text-align: left; min-width: 0; }
+
+/* ---- Media by link ----------------------------------------------------- */
+.media-link { display: grid; gap: 8px; }
+.media-link__row { display: flex; gap: 8px; align-items: center; position: relative; }
+.media-link__row > .input:first-of-type { flex: 1; padding-left: 38px; min-width: 0; }
+.media-link__icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: inline-flex; }
+.media-link__name { flex: 0 0 180px; }
+@media (max-width: 640px) {
+  .media-link__row { flex-wrap: wrap; }
+  .media-link__row > .input:first-of-type { flex-basis: 100%; }
+  .media-link__name { flex: 1 1 auto; }
+}

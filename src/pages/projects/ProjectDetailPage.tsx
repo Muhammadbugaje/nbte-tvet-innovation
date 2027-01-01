@@ -471,9 +471,9 @@ export default function ProjectDetailPage() {
                   {project.documents.map((doc) => (
                     <li key={doc.id ?? doc.name}>
                       <span className="doc-list__name">{doc.name}</span>
-                      <span className="doc-list__meta">{formatBytes(doc.size)}</span>
-                      {API_ENABLED && doc.has_file && doc.id && (
-                        <Button variant="subtle" size="sm" onClick={() => openStoredDocument(project.id, doc.id!)}>Open</Button>
+                      <span className="doc-list__meta">{doc.is_link ? 'Shared link · hosted by the institution' : formatBytes(doc.size)}</span>
+                      {API_ENABLED && (doc.has_file || doc.is_link) && doc.id && (
+                        <Button variant="subtle" size="sm" onClick={() => openStoredDocument(project.id, doc.id!)}>{doc.is_link ? 'Open link' : 'Open'}</Button>
                       )}
                     </li>
                   ))}

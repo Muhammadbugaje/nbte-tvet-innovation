@@ -90,7 +90,9 @@ def bootstrap(request):
     }
     if user:
         from core import config
-        data["settings"] = {**data["settings"], "idleMinutes": int(config.get("security.idle_minutes", 30))}
+        from .services import uploads_allowed
+        data["settings"] = {**data["settings"], "idleMinutes": int(config.get("security.idle_minutes", 30)),
+                            "mediaLinksOnly": not uploads_allowed(request.user)}
     return Response(data)
 
 
@@ -375,7 +377,7 @@ def portal_settings(request):
         if request.user.role != SUPERADMIN:
             return Response({"ok": False, "error": "Only the administrator can change settings."}, status=403)
         obj = PortalSettings.load()
-        incoming = {k: v for k, v in dict(request.data).items() if k != "idleMinutes"}  # lives in smart settings
+        incoming = {k: v for k, v in dict(request.data).items() if k not in ("idleMinutes", "mediaLinksOnly")}  # lives in smart settings
         obj.data = {**PortalSettings.current(), **incoming}
         obj.save()
     full = PortalSettings.current()

@@ -11,6 +11,7 @@ G_IMPORTS = "Imports"
 G_NOTIFY = "Notifications"
 G_DOCS = "Documents"
 G_PRIVACY = "Privacy"
+G_MEDIA = "Media & files"
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,10 @@ class Setting:
 
 
 SETTINGS = (
+    Setting("media.external_uploads", False, "bool", G_MEDIA, "Institutions upload files to NBTE",
+            "Off (recommended): institutions and industry partners host their own photos and documents "
+            "(Google Drive, Cloudinary, OneDrive …) and share a link — nothing they send is stored on NBTE "
+            "servers. On: they may also upload files into NBTE storage. NBTE staff can always upload."),
     Setting("security.impersonation_minutes", 30, "int", G_SECURITY, "Act-as session length",
             "Minutes a superadmin can act as another user before the session ends on its own.", 5, 120),
     Setting("security.impersonation_allow_write", True, "bool", G_SECURITY, "Act-as may make changes",
@@ -57,4 +62,4 @@ SETTINGS = (
 )
 
 BY_KEY = {s.key: s for s in SETTINGS}
-GROUP_ORDER = (G_SECURITY, G_IMPORTS, G_NOTIFY, G_DOCS, G_PRIVACY)
+GROUP_ORDER = (G_SECURITY, G_MEDIA, G_IMPORTS, G_NOTIFY, G_DOCS, G_PRIVACY)

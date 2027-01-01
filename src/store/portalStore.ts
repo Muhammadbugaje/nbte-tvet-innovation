@@ -66,6 +66,9 @@ export interface SupportingDoc {
   /** API mode: server id, and whether a real file is stored (seeded rows have none). */
   id?: string;
   has_file?: boolean;
+  /** A link to a copy the institution hosts itself (links-only media mode). */
+  url?: string;
+  is_link?: boolean;
 }
 
 export interface ProjectRecord {

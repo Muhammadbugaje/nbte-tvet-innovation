@@ -61,7 +61,7 @@ OPTIONAL_PROJECT = ["score", "grade", "assigned_reviewer_id", "assigned_reviewer
 
 def project_record(p, *, viewer=None, public_only=False, show_scores=True):
     """ProjectRecord for the store. ``public_only`` blanks everything beyond the public items."""
-    docs = [{"id": d.id, "name": d.name, "size": d.size, "type": d.content_type, "has_file": bool(d.file)}
+    docs = [{"id": d.id, "name": d.name, "size": d.size, "type": d.content_type, "has_file": bool(d.file), "is_link": bool(d.url)}
             for d in p.document_files.all()]
     data = {
         "id": p.id, "project_ref": p.project_ref, "institution_id": p.institution_id,
@@ -113,7 +113,7 @@ def enquiry_record(e):
         "routed_by": e.routed_by, "routed_at": _iso(e.routed_at), "response_due_at": _iso(e.response_due_at),
         "institution_response": e.institution_response, "close_outcome": e.close_outcome, "ir_notes": e.ir_notes,
         "messages": e.messages or [],
-        "attachments": [{"id": a.id, "name": a.name, "size": a.size, "type": a.content_type}
+        "attachments": [{"id": a.id, "name": a.name, "size": a.size, "type": a.content_type, "is_link": bool(a.url)}
                         for a in e.attachments.all()],
     }
     return _strip_empty(data, ["project_id", "project_ref", "project_title", "reason", "reason_other", "routed_to",

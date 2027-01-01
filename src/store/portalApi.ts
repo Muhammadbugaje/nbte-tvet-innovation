@@ -12,7 +12,7 @@
 // (stageProjectDocuments) go to /projects/<id>/documents/.
 // ============================================================================
 
-import { upload } from '../data/apiClient';
+import { api, upload } from '../data/apiClient';
 import { enqueue, mutate } from '../data/apiSync';
 import { getSession } from '../data/apiClient';
 
@@ -20,6 +20,12 @@ type Route = (result: any, ...args: any[]) => void;
 
 const V1 = '/api/v1';
 let stagedDocuments: File[] = [];
+let stagedLinks: Array<{ url: string; name: string }> = [];
+
+/** Links-only mode: documents the institution hosts itself, sent after the record exists. */
+export function stageProjectDocumentLinks(links: Array<{ url: string; name: string }>) {
+  stagedLinks = links;
+}
 
 /** The submit wizard hands over the real File objects before addProject runs. */
 export function stageProjectDocuments(files: File[]) {
@@ -78,15 +84,18 @@ export const API_ROUTES: Record<string, Route> = {
   // --- Projects -------------------------------------------------------------
   addProject: (r, input) => {
     const docs = stagedDocuments;
+    const links = stagedLinks;
     stagedDocuments = [];
+    stagedLinks = [];
     const photo = isData(input.photo_url) ? (input.photo_url as string) : '';
-    const withFiles = Boolean(photo || docs.length);
+    const withFiles = Boolean(photo || docs.length || links.length);
     const body = { ...projectPatch(input), id: r.id, submit: Boolean(input.submit) && !withFiles };
     fire(
       (async () => {
         await mutate('POST', `${V1}/projects/`, body);
         if (photo) await uploadPhoto(r.id, photo, input.answers?.q29 || 'photo.jpg', input.photo_caption);
         if (docs.length) await uploadDocuments(r.id, docs);
+        for (const l of links) await enqueue(() => api.post(`${V1}/projects/${r.id}/documents/`, l));
         if (input.submit && withFiles) await mutate('POST', `${V1}/projects/${r.id}/submit/`);
       })(),
     );

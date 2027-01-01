@@ -6,7 +6,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { API_ENABLED } from '../../data/config';
-import { stageProjectDocuments } from '../../store/portalApi';
+import { stageProjectDocumentLinks, stageProjectDocuments } from '../../store/portalApi';
+import { MediaLinkField, providerOf } from '../../components/media/MediaLinkField';
+import { Icon } from '../../components/ui/icons';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
@@ -71,6 +73,8 @@ export default function ProjectSubmitPage() {
   const navigate = useNavigate();
   const user = useAuthUser();
   const data = usePortalData();
+  // Links-only media (Settings → Media & files): institutions host their own files and share links.
+  const linksOnly = API_ENABLED && Boolean((data.settings as { mediaLinksOnly?: boolean }).mediaLinksOnly);
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState<Draft>(loadDraft);
   const [issues, setIssues] = useState<ValidationIssue[]>([]);
@@ -287,6 +291,7 @@ export default function ProjectSubmitPage() {
     try {
       if (API_ENABLED) {
         stageProjectDocuments(draft.documents.map((d) => docFiles.current.get(d.name)).filter((f): f is File => Boolean(f)));
+        stageProjectDocumentLinks(draft.documents.filter((d) => d.url).map((d) => ({ url: d.url as string, name: d.name })));
       }
       const project = addProject({
         institution_id: institution.id,
@@ -416,7 +421,7 @@ export default function ProjectSubmitPage() {
           <img src={draft.photo_url} alt="Project photograph preview" />
           <div>
             <strong>{draft.photo_name || 'Project photograph'}</strong>
-            <p>Compressed for local storage. Photo clearance will be checked at the gate.</p>
+            <p>{draft.photo_url.startsWith('https://') ? <>Hosted on {providerOf(draft.photo_url)} — NBTE keeps only the link. If the preview is blank, make the file public.</> : 'Compressed for local storage. Photo clearance will be checked at the gate.'}</p>
             <Button
               variant="ghost"
               size="sm"
@@ -431,6 +436,16 @@ export default function ProjectSubmitPage() {
             </Button>
           </div>
         </div>
+      ) : linksOnly ? (
+        <MediaLinkField
+          kind="image"
+          onAdd={(url, name) => setDraft((prev) => ({
+            ...prev,
+            photo_url: url,
+            photo_name: name,
+            answers: { ...prev.answers, q29: url, q33: prev.answers.q33 === 'No photo' ? 'Pending' : prev.answers.q33 },
+          }))}
+        />
       ) : (
         <label className="upload-drop">
           <input
@@ -447,6 +462,17 @@ export default function ProjectSubmitPage() {
     } else if (question.type === 'file' && question.key === 'q31') {
       control = (
         <div>
+          {linksOnly ? (
+            <MediaLinkField
+              kind="document"
+              withName
+              disabled={draft.documents.length >= MAX_DOCUMENTS}
+              onAdd={(url, name) => setDraft((prev) => ({
+                ...prev,
+                documents: [...prev.documents, { name, size: 0, type: 'link', url, is_link: true }].slice(0, MAX_DOCUMENTS),
+              }))}
+            />
+          ) : (
           <label className="upload-drop upload-drop--compact">
             <input
               type="file"
@@ -458,12 +484,13 @@ export default function ProjectSubmitPage() {
             <strong>Add supporting documents</strong>
             <small>Up to 3 PDF or Word files, 5 MB each. {draft.documents.length}/3 added.</small>
           </label>
+          )}
           {draft.documents.length > 0 && (
             <ul className="doc-list">
               {draft.documents.map((doc, index) => (
                 <li key={`${doc.name}-${index}`}>
-                  <span className="doc-list__name">{doc.name}</span>
-                  <span className="doc-list__meta">{formatBytes(doc.size)}</span>
+                  <span className="doc-list__name">{doc.url && <Icon name="link" size={13} />} {doc.name}</span>
+                  <span className="doc-list__meta">{doc.url ? providerOf(doc.url) : formatBytes(doc.size)}</span>
                   <button
                     type="button"
                     className="doc-list__remove"

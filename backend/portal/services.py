@@ -23,6 +23,7 @@ from accounts.models import (ICT_PUBLISHER, INDUSTRY, INSTITUTION, IR_OFFICER, N
                              User)
 from core import emails
 from core.errors import RuleError
+from core.links import clean_media_link, is_external
 
 from .models import Activity, Enquiry, Institution, Notification, PortalSettings, Project, Review, random_slug
 from .rules.enquiry import can_route_enquiry
@@ -203,7 +204,7 @@ def create_project(actor, data):
                       authorising_designation=data.get("authorising_designation") or answers.get("q37") or "",
                       declarations=list(data.get("declarations") or [False, False, False]),
                       answers=answers, summary_clearance=summary_c, photo_clearance=photo_c, has_photo=has_photo,
-                      photo_url_external=data.get("photo_url") if has_photo and str(data.get("photo_url", "")).startswith("/img/") else "",
+                      photo_url_external=_photo_link_from(data) if has_photo else "",
                       photo_version=1 if has_photo else 0, caption_version=1 if has_photo else 0)
     if not project.id:
         from .models import new_project_id
@@ -266,6 +267,10 @@ def update_project_content(actor, project, patch):
     for key in EDITABLE_FIELDS:
         if key in patch:
             setattr(project, key, patch[key])
+    link = str(patch.get("photo_url") or "")
+    if is_external(link) and link != project.photo_url_external:
+        _apply_photo_link(project, clean_media_link(link, "image"))
+        changes.append("photo")
     _after_public_change(actor, project, changes)
     return project
 
@@ -290,6 +295,79 @@ def _after_public_change(actor, project, changes, old_status=None):
                     "warning" if public_change else "info", old, project.status, project)
 
 
+def uploads_allowed(user):
+    """NBTE staff always upload into our storage; institutions and industry
+    partners only when the Media setting allows it — otherwise they share links."""
+    from core import config
+    if user.role not in (INSTITUTION, "industry_partner"):
+        return True
+    return bool(config.get("media.external_uploads", False))
+
+
+def require_uploads_allowed(user):
+    if not uploads_allowed(user):
+        raise RuleError("NBTE does not store files from institutions. Host the file yourself "
+                        "(Google Drive, Cloudinary, OneDrive …) and paste a public link instead.",
+                        status_code=403, code="links_only")
+
+
+def _photo_link_from(data):
+    url = str(data.get("photo_url") or "")
+    if url.startswith("/img/"):
+        return url
+    if is_external(url):
+        return clean_media_link(url, "image")
+    return ""
+
+
+def _apply_photo_link(project, url):
+    if project.photo:
+        project.photo.delete(save=False)
+    project.photo_url_external = url
+    project.photo_original_name = ""
+    if not project.has_photo:
+        project.photo_clearance = "pending"
+    project.has_photo = True
+    project.photo_version = max(1, project.photo_version + 1)
+    _sync_answer_photo(project)
+    project.answers = {**project.answers, "q33": {"yes": "Yes", "no": "No"}.get(project.photo_clearance, "Pending")}
+
+
+@transaction.atomic
+def set_project_photo_link(actor, project, url, caption=None):
+    """Point the photograph (q29) at an image the institution hosts itself."""
+    project = _lock(project)
+    _require_own_institution(actor, project.institution_id)
+    if project.status == "published":
+        raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
+    link = clean_media_link(url, "image")
+    old_status = project.status
+    _apply_photo_link(project, link)
+    changes = ["photo"]
+    if caption is not None and caption != project.photo_caption:
+        project.photo_caption = caption
+        project.caption_version = max(1, project.caption_version + 1)
+        changes.append("caption")
+    _after_public_change(actor, project, changes, old_status)
+    return project
+
+
+@transaction.atomic
+def add_project_document_link(actor, project, url, name):
+    from .models import ProjectDocument
+    project = _lock(project)
+    _require_own_institution(actor, project.institution_id)
+    if project.status == "published":
+        raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
+    if project.document_files.count() >= MAX_DOCUMENTS:
+        raise RuleError(f"Up to {MAX_DOCUMENTS} supporting documents can be attached.")
+    link = clean_media_link(url, "document")
+    label = (str(name or "").strip() or link.rsplit("/", 1)[-1] or "Linked document")[:255]
+    doc = ProjectDocument.objects.create(project=project, url=link, name=label, uploaded_by=actor)
+    record_activity(_actor_name(actor), "Institution", f"linked “{doc.name}”", "info", project=project)
+    return doc
+
+
 @transaction.atomic
 def set_project_photo(actor, project, upload, caption=None):
     """Upload or replace the photograph (q29). Re-encoded, stored under media/projects/photos/."""
@@ -298,6 +376,7 @@ def set_project_photo(actor, project, upload, caption=None):
     _require_own_institution(actor, project.institution_id)
     if project.status == "published":
         raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
+    require_uploads_allowed(actor)
     validate_upload(upload, "image")
     old_status = project.status
     old_file = project.photo.name if project.photo else ""
@@ -785,7 +864,8 @@ def add_project_document(actor, project, upload):
     _require_own_institution(actor, project.institution_id)
     if project.status == "published":
         raise RuleError("Published projects are locked. Ask NBTE to unpublish before editing.")
-    if project.document_files.exclude(file="").count() >= MAX_DOCUMENTS:
+    require_uploads_allowed(actor)
+    if project.document_files.count() >= MAX_DOCUMENTS:
         raise RuleError(f"Up to {MAX_DOCUMENTS} supporting documents can be attached.")
     validate_upload(upload, "document")
     doc = ProjectDocument(project=project, name=upload.name[:255], size=upload.size,

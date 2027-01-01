@@ -9,6 +9,13 @@ from PIL import Image
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True)
+def _uploads_mode():
+    """These tests cover upload mode; links-only (the default) is in test_media_links.py."""
+    from core import config
+    config.set_value("media.external_uploads", True)
+
+
 def png(name="photo.png"):
     buf = io.BytesIO()
     Image.new("RGB", (64, 48), "orange").save(buf, "PNG")

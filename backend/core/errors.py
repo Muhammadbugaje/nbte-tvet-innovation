@@ -8,11 +8,12 @@ from rest_framework.views import exception_handler as drf_handler
 class RuleError(Exception):
     """A business rule refused the action. Carries a human sentence for the UI."""
 
-    def __init__(self, message, field_errors=None, status_code=400):
+    def __init__(self, message, field_errors=None, status_code=400, code=None):
         super().__init__(message)
         self.message = message
         self.field_errors = field_errors or {}
         self.status_code = status_code
+        self.code = code
 
 
 def _flatten(detail):
@@ -23,8 +24,10 @@ def _flatten(detail):
 
 def exception_handler(exc, context):
     if isinstance(exc, RuleError):
-        return Response({"ok": False, "error": exc.message, "field_errors": exc.field_errors},
-                        status=exc.status_code)
+        body = {"ok": False, "error": exc.message, "field_errors": exc.field_errors}
+        if getattr(exc, "code", None):
+            body["code"] = exc.code
+        return Response(body, status=exc.status_code)
     if isinstance(exc, DjangoValidationError):
         msg = " ".join(exc.messages)
         return Response({"ok": False, "error": msg}, status=status.HTTP_400_BAD_REQUEST)

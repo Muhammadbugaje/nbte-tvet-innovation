@@ -35,6 +35,7 @@ import {
   validateDocument,
   validatePhoto,
 } from '../../utils/files';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const DRAFT_KEY = 'nbte-project-draft';
 
@@ -313,8 +314,8 @@ export default function ProjectSubmitPage() {
     }
   };
 
-  const clearDraft = () => {
-    if (!window.confirm('Clear this draft? All answers entered here will be lost.')) return;
+  const clearDraft = async () => {
+    if (!(await confirmDialog({ title: 'Clear this draft?', body: 'All answers entered here will be lost.', tone: 'warning', confirmLabel: 'Clear draft' }))) return;
     localStorage.removeItem(DRAFT_KEY);
     setDraft({ ...EMPTY_DRAFT, institution_id: user?.institution_id || data.institutions[0]?.id || '' });
     setStep(1);

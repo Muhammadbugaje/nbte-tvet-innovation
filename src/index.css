@@ -39,6 +39,9 @@
 /* 12. Liquid Glass layer — Apple-grade surfaces, loaded last */
 @import "./styles/liquid-glass.css";
 
+/* Glass UI v2 — interactive layers, management screens, Data Hub (loaded last) */
+@import "./styles/glass-ui.css";
+
 /* ==========================================================================
    Base reset — minimal, lets NBTE tokens/components do the work
    ========================================================================== */

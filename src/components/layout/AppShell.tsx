@@ -10,9 +10,13 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { ImpersonationBanner } from './ImpersonationBanner';
 import { PageTransition } from '../motion/PageTransition';
+import { Link } from 'react-router-dom';
+import { useAuthUser, useImpersonator } from '../../store/authStore';
 
 export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const user = useAuthUser();
+  const imp = useImpersonator();
 
   return (
     <div className="app-shell">
@@ -27,6 +31,12 @@ export function AppShell() {
       <div className="app-main">
         <ImpersonationBanner />
         <Topbar onMenuToggle={() => setSidebarOpen((open) => !open)} />
+        {user?.must_change_password && !imp && (
+          <div className="pw-due" role="status">
+            <span>An administrator set a temporary password for you. Choose your own to keep your account safe.</span>
+            <Link to="/account?tab=security" className="btn btn-sm btn-primary">Choose a password</Link>
+          </div>
+        )}
 
         <main className="app-content m-page" id="app-content" tabIndex={-1}>
           <PageTransition>

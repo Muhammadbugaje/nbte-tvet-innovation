@@ -128,6 +128,10 @@ export interface UserRecord {
   phone?: string;
   /** Industry registration — 'organisation' (company) or 'personal' (sole trader). */
   account_type?: 'organisation' | 'personal';
+  /** API mode: last successful sign-in (ISO). */
+  last_login?: string | null;
+  /** API mode: an administrator reset the password; a new one is due. */
+  must_change_password?: boolean;
 }
 
 export interface ReviewRecord {
@@ -2346,6 +2350,8 @@ export interface UserInput {
   institution_id?: string;
   status?: 'active' | 'inactive';
   password?: string;
+  organisation?: string;
+  phone?: string;
 }
 
 function addUserLocal(input: UserInput) {
@@ -2362,6 +2368,8 @@ function addUserLocal(input: UserInput) {
     status: input.status ?? 'active',
     password: input.password || 'password123',
     created_at: new Date().toISOString(),
+    ...(input.organisation ? { organisation: input.organisation } : {}),
+    ...(input.phone ? { phone: input.phone } : {}),
   };
   commit({
     ...state,

@@ -37,7 +37,10 @@ const errorText = (err: unknown) => (err instanceof Error ? err.message : 'Somet
 
 export default function AccountPage() {
   const user = useAuthUser();
-  const [tab, setTab] = useState<TabKey>('profile');
+  const [tab, setTab] = useState<TabKey>(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    return (['profile', 'security', 'preferences', 'privacy'] as TabKey[]).includes(t as TabKey) ? (t as TabKey) : 'profile';
+  });
   if (!user) return null;
   const tabs = TABS.filter((t) => !t.api || API_ENABLED);
 

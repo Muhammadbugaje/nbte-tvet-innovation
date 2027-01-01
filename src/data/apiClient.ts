@@ -23,7 +23,18 @@ export interface ApiUser {
   phone?: string;
   account_type?: 'organisation' | 'personal';
   avatar_url?: string;
+  last_login?: string | null;
+  must_change_password?: boolean;
   impersonator?: { id: string; full_name: string; email: string };
+}
+
+export interface ActAsSessionInfo {
+  id: number;
+  mode: 'read' | 'write';
+  reason: string;
+  minutes: number;
+  started_at: string;
+  expires_at: string;
 }
 
 export interface ApiSession {
@@ -32,6 +43,7 @@ export interface ApiSession {
   user: ApiUser;
   impersonator?: ApiUser | null;
   expires_at?: string;
+  session?: ActAsSessionInfo;
 }
 
 export class ApiError extends Error {

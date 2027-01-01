@@ -10,6 +10,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Input } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 type Severity = 'low' | 'medium' | 'high' | 'critical';
 
@@ -138,8 +139,8 @@ export default function RulesPage() {
     setOpen(false);
   };
 
-  const remove = (rule: RuleRecord) => {
-    if (!window.confirm(`Delete rule ${rule.code}?`)) return;
+  const remove = async (rule: RuleRecord) => {
+    if (!(await confirmDialog({ title: `Delete rule ${rule.code}?`, body: 'The workflow stops checking this rule.', tone: 'danger', confirmLabel: 'Delete rule' }))) return;
     const updated = rules.filter((r) => r.id !== rule.id);
     setRules(updated);
     localStorage.setItem('nbte-rules', JSON.stringify(updated));

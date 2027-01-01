@@ -15,6 +15,8 @@ import {
   markNotificationRead,
   usePortalData,
 } from '../../store/portalStore';
+import { AnimatePresence, motion } from 'framer-motion';
+import { popover } from '../ui/motion';
 
 function pageTitle(pathname: string): string {
   if (pathname === '/' || pathname.startsWith('/dashboard')) return 'Home';
@@ -159,8 +161,9 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
               </svg>
               {unread > 0 && <span className="notification-dot">{unread > 9 ? '9+' : unread}</span>}
             </button>
+            <AnimatePresence>
             {bellOpen && (
-              <div className="dropdown notification-menu">
+              <motion.div className="dropdown notification-menu glass-anim" variants={popover} initial="hidden" animate="shown" exit="gone" style={{ transformOrigin: 'top right' }}>
                 <div className="dropdown-header notification-menu__head">
                   <strong>Notifications</strong>
                 </div>
@@ -202,8 +205,9 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
                 >
                   View all notifications
                 </NavLink>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         )}
 
@@ -234,8 +238,9 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
               </svg>
             </button>
 
+            <AnimatePresence>
             {menuOpen && (
-              <div className="dropdown" id="user-menu" style={{ position: 'absolute', right: 0 }}>
+              <motion.div className="dropdown glass-anim" id="user-menu" style={{ position: 'absolute', right: 0, transformOrigin: 'top right' }} variants={popover} initial="hidden" animate="shown" exit="gone">
                 <div className="dropdown-header">
                   <strong>{user.full_name}</strong>
                   <span className="muted">{user.email}</span>
@@ -284,8 +289,9 @@ export function Topbar({ onMenuToggle }: TopbarProps) {
                 <button type="button" onClick={handleLogout} className="dropdown-item danger">
                   Sign out
                 </button>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         )}
       </div>

@@ -14,6 +14,7 @@ import { usePortalData, addUser, updateUser, deleteUser } from '../../store/port
 import { ROLE_LABELS } from '../../store/authStore';
 import type { UserRecord } from '../../store/portalStore';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const EMPTY_FORM = {
   full_name: '',
@@ -94,8 +95,8 @@ export default function IndustryPartnersPage() {
     toast.info('Status changed', `${u.full_name} is now ${u.status === 'active' ? 'inactive' : 'active'}.`);
   };
 
-  const remove = (u: UserRecord) => {
-    if (!window.confirm(`Remove industry partner ${u.full_name}?`)) return;
+  const remove = async (u: UserRecord) => {
+    if (!(await confirmDialog({ title: `Remove ${u.full_name}?`, body: 'Their partner account and sign-in are removed.', tone: 'danger', confirmLabel: 'Remove partner' }))) return;
     deleteUser(u.id);
     toast.warning('Partner removed', `${u.full_name} can no longer sign in.`);
   };

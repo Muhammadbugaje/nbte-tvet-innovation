@@ -6,71 +6,26 @@ import { useEffect, useRef, useState } from 'react';
 import { auth, AVAILABLE_ROLES, ROLE_LABELS, useAuthUser, useImpersonator } from '../../store/authStore';
 import { toast } from '../../store/toastStore';
 import { API_ENABLED } from '../../data/config';
-import { usePortalData } from '../../store/portalStore';
+import { openActAs } from '../portal/ActAsDialog';
 
-/** API mode: superadmin acts as a real account — time-boxed and audited on the server. */
+/** API mode: superadmin acts as a real account — reason, password, read-only by default. */
 function ActAsSwitcher() {
   const user = useAuthUser();
   const imp = useImpersonator();
-  const data = usePortalData();
-  const [open, setOpen] = useState(false);
-  const [q, setQ] = useState('');
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
-  }, [open]);
-
   if (!user || (user.role !== 'superadmin' && !imp)) return null;
-
-  const people = data.users
-    .filter((u) => u.status === 'active' && u.id !== user.id && u.id !== imp?.id && u.role !== 'superadmin')
-    .filter((u) => !q.trim() || `${u.full_name} ${u.email} ${u.organisation ?? ''}`.toLowerCase().includes(q.trim().toLowerCase()))
-    .slice(0, 40);
-
-  const actAs = async (id: string, name: string) => {
-    setOpen(false);
-    try {
-      await auth.impersonate(id);
-      toast.info('Acting as ' + name, 'Every action is recorded under your name too. The session ends automatically.');
-    } catch (err) {
-      toast.error('Could not act as this user', err instanceof Error ? err.message : '');
-    }
-  };
-
-  return (
-    <div className="role-switcher" ref={ref}>
-      <button className="dropdown-item role-switcher__trigger" type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{imp ? 'Acting as…' : 'Act as a user'}</span>
-        <span className="role-switcher__current">{ROLE_LABELS[user.role]}</span>
+  if (imp) {
+    return (
+      <button type="button" className="dropdown-item role-switcher__trigger" onClick={() => void auth.stopImpersonating()}>
+        <span>Return to {imp.full_name}</span>
+        <span className="role-switcher__current">Acting as</span>
       </button>
-      {open && (
-        <div className="role-switcher__menu" role="listbox" aria-label="Act as a user">
-          {imp && (
-            <button type="button" className="role-switcher__item is-active" onClick={() => { setOpen(false); void auth.stopImpersonating(); }}>
-              <span>Return to {imp.full_name}</span>
-            </button>
-          )}
-          {!imp && (
-            <>
-              <input className="input role-switcher__search" placeholder="Search people…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
-              {people.map((u) => (
-                <button key={u.id} type="button" role="option" aria-selected={false} className="role-switcher__item" onClick={() => actAs(u.id, u.full_name)}>
-                  <span>{u.full_name}</span>
-                  <small className="muted">{ROLE_LABELS[u.role]}</small>
-                </button>
-              ))}
-              {people.length === 0 && <p className="role-switcher__label">No one matches.</p>}
-            </>
-          )}
-        </div>
-      )}
-    </div>
+    );
+  }
+  return (
+    <button type="button" className="dropdown-item role-switcher__trigger" onClick={() => openActAs()}>
+      <span>Act as someone…</span>
+      <span className="role-switcher__current">Audited</span>
+    </button>
   );
 }
 

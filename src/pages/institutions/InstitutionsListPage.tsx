@@ -18,6 +18,7 @@ import {
 import type { InstitutionRecord } from '../../store/portalStore';
 import { toast } from '../../store/toastStore';
 import type { InstitutionStatus } from '../../types';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const STATUS_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'primary'> = {
   approved_for_submission: 'success',
@@ -140,8 +141,8 @@ export default function InstitutionsListPage() {
     }
   };
 
-  const remove = (inst: InstitutionRecord) => {
-    if (!window.confirm(`Remove ${inst.name} from the registry? This cannot be undone.`)) return;
+  const remove = async (inst: InstitutionRecord) => {
+    if (!(await confirmDialog({ title: `Remove ${inst.name}?`, body: 'The institution leaves the registry. This cannot be undone.', tone: 'danger', confirmLabel: 'Remove institution', typeToConfirm: inst.code || inst.name }))) return;
     deleteInstitution(inst.id);
     toast.warning('Institution removed', `${inst.name} was removed from the registry.`);
   };

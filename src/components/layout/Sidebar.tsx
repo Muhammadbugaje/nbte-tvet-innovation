@@ -8,6 +8,8 @@ import { API_ENABLED } from '../../data/config';
 import { NavLink } from 'react-router-dom';
 import { useAuthUser } from '../../store/authStore';
 import { openGuide } from '../../guide/events';
+import { motion } from 'framer-motion';
+import { spring } from '../ui/motion';
 
 interface NavItem {
   key: string;
@@ -171,12 +173,17 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   }
                   onClick={onClose}
                 >
+                  {({ isActive }) => (
+                  <>
+                  {isActive && <motion.span layoutId="pp-nav-pill" className="pp-nav__pill" transition={spring.snappy} aria-hidden="true" />}
                   <span className={`pp-nav__ic pp-nav__ic--${ICON_TONES[item.key] ?? 'green'}`}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={item.icon} />
                     </svg>
                   </span>
                   <span className="pp-nav__label">{item.label}</span>
+                  </>
+                  )}
                 </NavLink>
               ))}
             </div>

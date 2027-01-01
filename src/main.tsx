@@ -5,6 +5,7 @@ import { MotionConfig } from 'framer-motion';
 import App from './App';
 import { initPreferences, usePreferences } from './store/preferencesStore';
 import './index.css';
+import { startMicroInteractions } from './utils/micro';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,6 +17,7 @@ const queryClient = new QueryClient({
 });
 
 initPreferences();
+startMicroInteractions();
 
 /** framer-motion follows the OS "reduce motion" setting, or the person's own preference. */
 function Motion({ children }: { children: React.ReactNode }) {

@@ -10,6 +10,7 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { api } from '../../data/apiClient';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../ui/ConfirmDialog';
 
 interface Entry {
   key: string;
@@ -239,7 +240,7 @@ export function AccountRequestsPanel() {
   }, [load]);
 
   const decide = async (row: DeletionRequest, decision: 'approve' | 'decline') => {
-    if (decision === 'approve' && !window.confirm(`Close ${row.user.full_name}'s account? They will be signed out everywhere.`)) {
+    if (decision === 'approve' && !(await confirmDialog({ title: `Close ${row.user.full_name}'s account?`, body: 'They will be signed out everywhere and their account closed. This cannot be undone.', tone: 'danger', confirmLabel: 'Close account', typeToConfirm: row.user.full_name }))) {
       return;
     }
     const note = decision === 'decline' ? window.prompt('Reason for declining (shown to the person):') ?? '' : '';

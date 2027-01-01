@@ -18,6 +18,7 @@ import {
 } from '../../store/portalStore';
 import type { RuleRecord, RuleSeverity } from '../../store/portalStore';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const SEVERITIES: RuleSeverity[] = ['critical', 'warning', 'info'];
 
@@ -127,8 +128,8 @@ export default function RulesPage() {
     }
   };
 
-  const remove = (record: RuleRecord) => {
-    if (!window.confirm(`Delete the rule “${record.name}”?`)) return;
+  const remove = async (record: RuleRecord) => {
+    if (!(await confirmDialog({ title: `Delete the rule “${record.name}”?`, tone: 'danger', confirmLabel: 'Delete rule' }))) return;
     deleteRule(record.id);
     toast.warning('Rule deleted', record.name);
   };

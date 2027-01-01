@@ -33,6 +33,7 @@ import { evaluateGate } from '../../rules/publication';
 import { REVIEW_CHECKS } from '../../domain/instrument';
 import type { PhotoClearance, SummaryClearance } from '../../rules/publication';
 import { formatBytes } from '../../utils/files';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 /** Files are private: ask the server for a short-lived signed link, then open it. */
 async function openStoredDocument(projectId: string, docId: string) {
@@ -434,8 +435,8 @@ export default function ProjectDetailPage() {
                   variant="ghost"
                   className="text-danger"
                   block
-                  onClick={() => {
-                    if (!window.confirm(`Delete ${project.project_ref || project.title}? This also removes its reviews.`)) return;
+                  onClick={async () => {
+                    if (!(await confirmDialog({ title: `Delete ${project.project_ref || project.title}?`, body: 'This also removes its reviews and documents. It cannot be undone.', tone: 'danger', confirmLabel: 'Delete project', typeToConfirm: project.project_ref || 'DELETE' }))) return;
                     deleteProject(project.id);
                     toast.warning('Project deleted', project.title);
                     navigate('/projects');

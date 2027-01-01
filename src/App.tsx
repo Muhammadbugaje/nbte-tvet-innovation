@@ -8,6 +8,10 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthUser } from './store/authStore';
 import { AppShell } from './components/layout/AppShell';
 import { Toaster } from './components/ui/Toaster';
+import { ConfirmHost } from './components/ui/ConfirmDialog';
+import { ActAsDialog } from './components/portal/ActAsDialog';
+import { TopLoader } from './components/layout/TopLoader';
+import { IdleGuard } from './components/security/IdleGuard';
 import { GuideMeLauncher } from './components/portal/GuideMeLauncher';
 import { GuideMe } from './components/guide/GuideMe';
 import { API_ENABLED } from './data/config';
@@ -292,6 +296,10 @@ export default function App() {
         </Routes>
       </Suspense>
       <Toaster />
+      <ConfirmHost />
+      <TopLoader />
+      {API_ENABLED && <ActAsDialog />}
+      {API_ENABLED && <IdleGuard />}
       <GuideMeLauncher />
       <GuideMe />
       {!API_ENABLED && (

@@ -18,6 +18,7 @@ import {
 } from '../../store/portalStore';
 import type { RequestTypeRecord } from '../../store/portalStore';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const GROUPS: Array<RequestTypeRecord['group']> = ['Submission', 'Registry', 'Industry', 'Support', 'Access'];
 
@@ -122,8 +123,8 @@ export default function RequestTypesPage() {
     }
   };
 
-  const remove = (record: RequestTypeRecord) => {
-    if (!window.confirm(`Delete the request type “${record.name}”?`)) return;
+  const remove = async (record: RequestTypeRecord) => {
+    if (!(await confirmDialog({ title: `Delete the request type “${record.name}”?`, body: 'Partners can no longer choose it for new enquiries.', tone: 'danger', confirmLabel: 'Delete' }))) return;
     deleteRequestType(record.id);
     toast.warning('Request type deleted', record.name);
   };

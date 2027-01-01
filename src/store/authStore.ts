@@ -22,6 +22,8 @@ export interface AuthUser {
   phone?: string;
   account_type?: 'organisation' | 'personal';
   avatar_url?: string;
+  /** Set after an administrator reset the password: ask for a new one. */
+  must_change_password?: boolean;
 }
 
 /** The staff member behind an act-as session (API mode only). */
@@ -30,6 +32,17 @@ export interface Impersonator {
   full_name: string;
   email: string;
   expires_at?: string;
+  started_at?: string;
+  mode?: 'read' | 'write';
+  reason?: string;
+  session_id?: number;
+}
+
+export interface ActAsOptions {
+  reason: string;
+  password: string;
+  minutes?: number;
+  mode?: 'read' | 'write';
 }
 
 export interface RegistrationInput {
@@ -98,12 +111,17 @@ function fromApi(u: ApiUser): AuthUser {
     phone: u.phone || undefined,
     account_type: u.account_type,
     avatar_url: u.avatar_url || undefined,
+    must_change_password: u.must_change_password || undefined,
   };
 }
 
 function impersonatorOf(s: ApiSession | null): Impersonator | null {
   if (!s?.impersonator) return null;
-  return { id: s.impersonator.id, full_name: s.impersonator.full_name, email: s.impersonator.email, expires_at: s.expires_at };
+  return {
+    id: s.impersonator.id, full_name: s.impersonator.full_name, email: s.impersonator.email,
+    expires_at: s.session?.expires_at ?? s.expires_at, started_at: s.session?.started_at,
+    mode: s.session?.mode ?? 'write', reason: s.session?.reason, session_id: s.session?.id,
+  };
 }
 
 let currentUser: AuthUser | null = API_ENABLED
@@ -220,10 +238,11 @@ export const auth = {
     return fromApi(s.user);
   },
 
-  /** API mode (superadmin): act as another user — time-boxed and audited on the server. */
-  async impersonate(userId: string, reason = 'Support / testing'): Promise<AuthUser> {
+  /** API mode (superadmin): act as another user — reason + password re-check,
+   *  read-only unless mode 'write'; time-boxed and audited on the server. */
+  async impersonate(userId: string, opts: ActAsOptions): Promise<AuthUser> {
     if (currentImpersonator) await auth.stopImpersonating();
-    const s = await api.post<ApiSession>(`/api/v1/impersonate/${encodeURIComponent(userId)}/`, { reason });
+    const s = await api.post<ApiSession>(`/api/v1/impersonate/${encodeURIComponent(userId)}/`, opts);
     setSession(s);
     return fromApi(s.user);
   },
@@ -246,6 +265,7 @@ export const auth = {
 
   async changePassword(current: string, password: string): Promise<void> {
     await api.post('/api/v1/auth/password/change/', { current, new: password });
+    auth.refresh();
   },
 
   switchRole(role: UserRole): void {
@@ -256,8 +276,11 @@ export const auth = {
         void auth.stopImpersonating();
         return;
       }
+      // Act-as needs a reason and the superadmin's password: open the dialog.
       const target = getPortalState().users.find((u) => u.role === role && u.status === 'active');
-      if (target) void auth.impersonate(target.id, `Preview as ${ROLE_LABELS[role]}`);
+      if (target && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('nbte:act-as', { detail: { userId: target.id, reason: `Preview as ${ROLE_LABELS[role]}` } }));
+      }
       return;
     }
     // Pick the first active directory account for that role so the demo

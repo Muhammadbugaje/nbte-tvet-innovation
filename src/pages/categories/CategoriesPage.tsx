@@ -19,6 +19,7 @@ import {
 } from '../../store/portalStore';
 import type { CategoryRecord } from '../../store/portalStore';
 import { toast } from '../../store/toastStore';
+import { confirmDialog } from '../../components/ui/ConfirmDialog';
 
 const TONES = ['green', 'mint', 'teal', 'sky', 'blue', 'violet', 'indigo', 'amber', 'orange', 'rose', 'slate'];
 
@@ -98,13 +99,13 @@ export default function CategoriesPage() {
     }
   };
 
-  const remove = (record: CategoryRecord) => {
+  const remove = async (record: CategoryRecord) => {
     const used = categoryUsage(record.name);
     if (used > 0) {
       toast.error('Category is in use', `${used} project${used === 1 ? '' : 's'} still use ${record.name}. Reassign them first.`);
       return;
     }
-    if (!window.confirm(`Delete the category “${record.name}”?`)) return;
+    if (!(await confirmDialog({ title: `Delete the category “${record.name}”?`, tone: 'danger', confirmLabel: 'Delete category' }))) return;
     deleteCategory(record.id);
     toast.warning('Category deleted', record.name);
   };

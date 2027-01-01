@@ -41,6 +41,8 @@
 
 /* Glass UI v2 — interactive layers, management screens, Data Hub (loaded last) */
 @import "./styles/glass-ui.css";
+@import "./styles/polish.css";
+@import "./styles/landing-motion.css";
 
 /* ==========================================================================
    Base reset — minimal, lets NBTE tokens/components do the work

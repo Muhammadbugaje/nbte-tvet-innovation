@@ -4,7 +4,10 @@
 // projects, proper footer with contact details.
 // ============================================================================
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { motion, useTransform } from 'framer-motion';
+import { CountUp, ScrollProgress, SplitHeadline, Tilt, useParallax, useScrollReveal } from '../../components/public/landing/ScrollFX';
+import { PathwayStory } from '../../components/public/landing/PathwayStory';
 import { Link } from 'react-router-dom';
 import { usePortalData } from '../../store/portalStore';
 import { useAuthUser } from '../../store/authStore';
@@ -57,6 +60,16 @@ export default function LandingPage() {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<PublicProject | null>(null);
   const [enquire, setEnquire] = useState<PublicProject | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  useScrollReveal(rootRef);
+  const heroP = useParallax(heroRef);
+  const copyY = useTransform(heroP, [0, 1], [0, -90]);
+  const copyOpacity = useTransform(heroP, [0, 0.8], [1, 0]);
+  const visualY = useTransform(heroP, [0, 1], [0, 140]);
+  const visualScale = useTransform(heroP, [0, 1], [1, 0.9]);
+  const visualRotate = useTransform(heroP, [0, 1], [0, -4]);
+  const bgScale = useTransform(heroP, [0, 1], [1, 1.25]);
 
   const published = useMemo(
     () =>
@@ -130,7 +143,8 @@ export default function LandingPage() {
   ).length;
 
   return (
-    <div className="landing">
+    <div className="landing" ref={rootRef}>
+      <ScrollProgress />
       {/* Persistent NBTE watermark behind screen */}
       <div className="landing-watermark" aria-hidden="true" />
       {/* Persistent NBTE crest — fixed behind every layer of the page */}
@@ -167,18 +181,16 @@ export default function LandingPage() {
 
       <main>
         {/* ===== HERO — NBTE ICT style ===== */}
-        <section className="landing-hero reveal-in">
-          <div className="landing-hero__bg" aria-hidden="true" />
+        <section className="landing-hero" ref={heroRef}>
+          <motion.div className="landing-hero__bg" aria-hidden="true" style={{ scale: bgScale }} />
+          <div className="landing-hero__aurora" aria-hidden="true"><i /><i /><i /></div>
           <div className="landing-hero__inner">
-            <div className="landing-hero__copy reveal-in" style={{ animationDelay: '60ms' }}>
+            <motion.div className="landing-hero__copy" style={{ y: copyY, opacity: copyOpacity }}>
               <span className="landing-eyebrow">
                 <span className="landing-eyebrow__dot" />
                 National Board for Technical Education
               </span>
-              <h1>
-                Nigeria&apos;s TVET innovations,<br />
-                <span>ready for the world.</span>
-              </h1>
+              <SplitHeadline lines={[{ text: 'Nigeria’s TVET innovations,' }, { text: 'ready for the world.', accent: true }]} />
               <p>
                 Discover breakthrough research and prototypes from polytechnics, colleges and
                 universities across Nigeria — reviewed, cleared and published by NBTE.
@@ -200,17 +212,19 @@ export default function LandingPage() {
                   already building with NBTE
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="landing-hero__visual reveal-in" style={{ animationDelay: '100ms' }} aria-hidden="true">
+            <motion.div className="landing-hero__visual" aria-hidden="true" style={{ y: visualY, scale: visualScale, rotate: visualRotate }}>
               <div className="hero-glow" />
               {featured.slice(0, 2).map((item, i) => (
                 <article className={`hero-float hero-float--${i + 1}`} key={item.id}>
-                  <PublicThumb item={item} className="hero-float__thumb" />
-                  <div className="hero-float__body">
-                    <span className="hero-float__cat">{item.institution}</span>
-                    <strong>{item.title}</strong>
-                  </div>
+                  <Tilt className="hero-float__tilt" max={8}>
+                    <PublicThumb item={item} className="hero-float__thumb" />
+                    <div className="hero-float__body">
+                      <span className="hero-float__cat">{item.institution}</span>
+                      <strong>{item.title}</strong>
+                    </div>
+                  </Tilt>
                 </article>
               ))}
               <div className="hero-badge">
@@ -227,13 +241,13 @@ export default function LandingPage() {
               </div>
               <div className="hero-chip hero-chip--one">39-question submission</div>
               <div className="hero-chip hero-chip--two">10-check peer review</div>
-            </div>
+            </motion.div>
           </div>
 
           <div className="landing-stats reveal-in" style={{ animationDelay: '180ms' }}>
             {stats.map((s) => (
               <div className="landing-stat" key={s.label}>
-                <strong>{typeof s.value === 'number' ? String(s.value).padStart(2, '0') : s.value}</strong>
+                <strong>{typeof s.value === 'number' ? <CountUp to={s.value} /> : s.value}</strong>
                 <span>{s.label}</span>
               </div>
             ))}
@@ -364,30 +378,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ===== HOW IT WORKS ===== */}
-        <section className="landing-section landing-how" id="how-it-works">
-          <div className="landing-section__head landing-section__head--center reveal-in">
-            <div>
-              <span className="landing-kicker">The pathway</span>
-              <h2>From campus prototype to national showcase</h2>
-              <p>A transparent, four-stage quality journey backed by NBTE.</p>
-            </div>
-          </div>
-          <div className="how-grid reveal-stagger">
-            {WORKFLOW.map((stage) => (
-              <article className="how-card reveal-in" key={stage.step}>
-                <span className="how-card__step">{stage.step}</span>
-                <span className="how-card__icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={stage.icon} />
-                  </svg>
-                </span>
-                <h3>{stage.title}</h3>
-                <p>{stage.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {/* ===== HOW IT WORKS — pinned, scroll-scrubbed story ===== */}
+        <div id="how-it-works">
+          <PathwayStory chapters={WORKFLOW} />
+        </div>
 
         {/* ===== INSTITUTION NETWORK — approved institutions from the registry ===== */}
         <section className="landing-section landing-network" id="network">

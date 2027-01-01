@@ -31,7 +31,7 @@ const ALL_TABS: Array<{ key: TabKey; label: string; hint: string; api?: boolean 
   { key: 'workflow', label: 'Workflow', hint: 'Gates & defaults' },
   { key: 'access', label: 'Access', hint: 'Roles & permissions' },
   { key: 'appearance', label: 'Appearance', hint: 'Theme & display' },
-  { key: 'limits', label: 'Security & limits', hint: 'Smart settings', api: true },
+  { key: 'limits', label: 'Smart settings', hint: 'Security · media · limits', api: true },
   { key: 'requests', label: 'Account requests', hint: 'Deletion requests', api: true },
   { key: 'data', label: 'Data & backup', hint: 'Export & reset' },
 ];

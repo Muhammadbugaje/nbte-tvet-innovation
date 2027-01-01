@@ -35,7 +35,10 @@ from core.errors import RuleError
 from core.storage import restricted_storage
 from core.uploads import extension_of, validate_upload
 
+from django.contrib.auth.hashers import make_password
+
 from . import center
+from .hashers import TEMP_HASHER
 from .models import ROLES, SUPERADMIN, User, UserSession
 from .permissions import HasRole
 
@@ -370,7 +373,7 @@ def import_commit(request):
             else:
                 password = temp_password()
                 user = User(email=p["email"], **fields)
-                user.set_password(password)
+                user.password = make_password(password, hasher=TEMP_HASHER)
                 user.must_change_password = True
                 user.save()
                 credentials.append({"email": p["email"], "full_name": fields["full_name"], "temporary_password": password})

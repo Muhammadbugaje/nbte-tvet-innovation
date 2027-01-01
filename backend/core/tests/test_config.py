@@ -78,3 +78,12 @@ def test_datahub_refuses_files_over_configured_row_limit(make_user, auth_as):
     from datahub import engine
     config.set_value("imports.max_rows", 1)
     assert engine.max_rows() == 1
+
+
+def test_bootstrap_carries_idle_timeout_for_signed_in_people(make_user, auth_as, api):
+    from core import config
+    admin = make_user("superadmin")
+    config.set_value("security.idle_minutes", 12, actor=admin)
+    assert auth_as(make_user("ir_officer")).get("/api/v1/bootstrap/").json()["settings"]["idleMinutes"] == 12
+    api.credentials()
+    assert "idleMinutes" not in api.get("/api/v1/bootstrap/").json()["settings"]

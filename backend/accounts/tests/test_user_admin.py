@@ -182,3 +182,29 @@ def test_import_rejects_unknown_columns_and_wrong_type(world, auth_as):
 def test_import_template_download(world, auth_as):
     r = auth_as(world.u["admin"]).get("/api/v1/users/import/template/")
     assert r.status_code == 200 and r.content[:2] == b"PK"
+
+
+def test_admin_can_create_with_forced_password_change(world, auth_as):
+    r = auth_as(world.u["admin"]).post("/api/v1/users/", {
+        "email": "fresh@nbte.gov.ng", "full_name": "Fresh", "role": "ir_officer",
+        "password": "Temp-Pass-2026", "must_change_password": True}, format="json")
+    assert r.status_code == 201, r.content
+    assert r.json()["must_change_password"] is True
+
+
+def test_imported_temp_passwords_use_fast_hash_then_upgrade_at_sign_in(world, auth_as, api):
+    # A 2,000-row import must not spend ~1s of PBKDF2 per person; temporary
+    # passwords are random (~70 bits) and must be changed, so a lighter hash
+    # is used and Django re-hashes at full strength on first sign-in.
+    c = auth_as(world.u["admin"])
+    f = _csv([["email", "full_name", "role"], ["fast.hash@nbte.gov.ng", "Fast Hash", "ir_officer"]])
+    token = c.post("/api/v1/users/import/preview/", {"file": f}, format="multipart").json()["token"]
+    done = c.post("/api/v1/users/import/commit/", {"token": token}, format="json").json()
+    user = User.objects.get(email="fast.hash@nbte.gov.ng")
+    assert user.password.startswith("pbkdf2_sha256_temp$")
+    temp = done["credentials"][0]["temporary_password"]
+    r = api.post("/api/v1/auth/login/", {"email": "fast.hash@nbte.gov.ng", "password": temp}, format="json")
+    assert r.status_code == 200, r.content
+    user.refresh_from_db()
+    from django.contrib.auth.hashers import get_hasher
+    assert user.password.startswith(get_hasher("default").algorithm + "$")  # upgraded to the preferred hasher

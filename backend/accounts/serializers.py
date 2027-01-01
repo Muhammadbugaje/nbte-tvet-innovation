@@ -32,7 +32,7 @@ class UserWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "email", "full_name", "role", "institution_id", "status", "organisation", "phone",
-                  "account_type", "password"]
+                  "account_type", "password", "must_change_password"]
 
     def validate_email(self, value):
         value = value.strip().lower()

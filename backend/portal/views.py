@@ -88,6 +88,9 @@ def bootstrap(request):
         "permissions": permissions_matrix(),
         "settings": full_settings if (user and user.role == SUPERADMIN) else public_settings(full_settings),
     }
+    if user:
+        from core import config
+        data["settings"] = {**data["settings"], "idleMinutes": int(config.get("security.idle_minutes", 30))}
     return Response(data)
 
 
@@ -372,7 +375,8 @@ def portal_settings(request):
         if request.user.role != SUPERADMIN:
             return Response({"ok": False, "error": "Only the administrator can change settings."}, status=403)
         obj = PortalSettings.load()
-        obj.data = {**PortalSettings.current(), **dict(request.data)}
+        incoming = {k: v for k, v in dict(request.data).items() if k != "idleMinutes"}  # lives in smart settings
+        obj.data = {**PortalSettings.current(), **incoming}
         obj.save()
     full = PortalSettings.current()
     return Response(full if request.user.role == SUPERADMIN else public_settings(full))

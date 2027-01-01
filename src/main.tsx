@@ -6,6 +6,8 @@ import App from './App';
 import { initPreferences, usePreferences } from './store/preferencesStore';
 import './index.css';
 import { startMicroInteractions } from './utils/micro';
+import { API_ENABLED } from './data/config';
+import { loadRuntimeConfig } from './data/runtimeConfig';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,8 +18,21 @@ const queryClient = new QueryClient({
   },
 });
 
-initPreferences();
-startMicroInteractions();
+async function start() {
+  // API mode: learn which backend to use (public/app-config.json) before anything calls it.
+  if (API_ENABLED) await loadRuntimeConfig();
+  initPreferences();
+  startMicroInteractions();
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <Motion>
+          <App />
+        </Motion>
+      </QueryClientProvider>
+    </React.StrictMode>,
+  );
+}
 
 /** framer-motion follows the OS "reduce motion" setting, or the person's own preference. */
 function Motion({ children }: { children: React.ReactNode }) {
@@ -25,12 +40,4 @@ function Motion({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion={prefs.reduce_motion ? 'always' : 'user'}>{children}</MotionConfig>;
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <Motion>
-        <App />
-      </Motion>
-    </QueryClientProvider>
-  </React.StrictMode>,
-);
+void start();

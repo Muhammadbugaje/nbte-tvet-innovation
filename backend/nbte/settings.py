@@ -162,7 +162,13 @@ CORS_EXPOSE_HEADERS = ["Content-Disposition"]
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "")
 
 # --- Caching / rate limits ----------------------------------------------------
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+# Production: a database cache shared by every worker, so rate limits and
+# lockouts hold across processes (needs `manage.py createcachetable`, run at start).
+CACHE_BACKEND = os.environ.get("CACHE_BACKEND", "locmem" if DEBUG else "db").lower()
+if CACHE_BACKEND == "db":
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "nbte_cache"}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "HTTP_X_FORWARDED_FOR" if os.environ.get("RENDER") else "")
 
 # --- E-mail ------------------------------------------------------------------

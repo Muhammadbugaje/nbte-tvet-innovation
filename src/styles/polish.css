@@ -297,3 +297,65 @@ textarea.input, textarea { font-family: inherit; line-height: 1.55; }
 textarea.input { min-height: 96px; height: auto; padding-top: 11px; padding-bottom: 11px; resize: vertical; }
 .settings-nav__item.is-active small { color: var(--text-muted); opacity: 1; }
 :root[data-theme="dark"] .settings-nav__item.is-active small { color: rgba(255, 255, 255, 0.62); }
+
+/* System connection panel */
+.sys-panel { display: grid; gap: 18px; }
+.sys-panel__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.sys-panel__head h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -0.015em; }
+.sys-api { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; border-radius: 14px; background: var(--surface-sunken, rgba(0, 0, 0, 0.04)); }
+.sys-api small { width: 100%; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-subtle); }
+.sys-api code { font-size: 0.92rem; word-break: break-all; color: var(--text); }
+.sys-api__rt { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sys-rows { display: grid; }
+.sys-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 2px; border-top: 1px solid var(--divider, rgba(0, 0, 0, 0.07)); }
+.sys-row > div { display: grid; gap: 2px; min-width: 0; }
+.sys-row strong { font-size: 0.92rem; }
+.sys-row small { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere; }
+.sys-row .badge { flex-shrink: 0; }
+:root[data-theme="dark"] .sys-api { background: rgba(255, 255, 255, 0.05); }
+
+/* Shrinkable children (cards, verify form) — long words no longer push past the edge */
+.innovation-card, .innovation-card__body { min-width: 0; }
+.innovation-card__body h3, .innovation-card__body p, .innovation-card__body strong { overflow-wrap: anywhere; }
+.verify-form__input { min-width: 0; }
+@media (max-width: 480px) {
+  .verify-page { padding: var(--space-4); }
+  .verify-card { padding: 22px; }
+}
+
+/* Wizard steps on phones: numbers for every step, a label only for the current one */
+@media (max-width: 640px) {
+  .progress-steps { gap: 6px; }
+  .progress-step { flex: 1 1 0; min-width: 0; }
+  .progress-step .step-label { display: none; }
+  .progress-step.active { flex: 2 1 0; }
+  .progress-step.active .step-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+}
+.innovation-card__open { min-width: 0; max-width: 100%; }
+.innovation-card__body { max-width: 100%; box-sizing: border-box; }
+.innovation-card__body > * { min-width: 0; max-width: 100%; }
+.innovation-card__meta { flex-wrap: wrap; }
+
+/* Wizard steps are buttons: no browser chrome, a soft pill on hover/focus */
+.progress-step { appearance: none; background: none; border: 0; padding: 6px 8px; border-radius: 12px; font: inherit; color: inherit; cursor: pointer; transition: background 180ms ease, transform 180ms ease; }
+.progress-step:hover { background: var(--lg-hover, rgba(0, 0, 0, 0.04)); }
+.progress-step:active { transform: scale(0.97); }
+.progress-step:focus-visible { outline: none; box-shadow: var(--shadow-focus, 0 0 0 3px rgba(31, 107, 62, 0.35)); }
+:root[data-theme="dark"] .progress-step:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* Assignment queue: the table gets the room it needs; the workload panel stacks below on narrower screens */
+.assignment-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
+@media (max-width: 1520px) { .assignment-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone: metric strips as a 2×2 grid with hairlines, not four tall rows */
+@media (max-width: 640px) {
+  .stat-strip { display: grid; grid-template-columns: 1fr 1fr; }
+  .stat-strip > * + * { border-left: 0; }
+  .stat-strip > * { padding: 14px 16px; min-height: 0; }
+  .stat-strip > *:nth-child(even) { border-left: 1px solid var(--lg-hairline, rgba(0, 0, 0, 0.07)); }
+  .stat-strip > *:nth-child(n + 3) { border-top: 1px solid var(--lg-hairline, rgba(0, 0, 0, 0.07)); }
+  /* Wide lists scroll sideways; give the title column room instead of one word per line */
+  .table { min-width: 760px; }
+  .table--clickable td:nth-child(2), .table--clickable th:nth-child(2) { min-width: 200px; }
+  .filter-panel, .showcase-filters { gap: 12px; }
+}

@@ -52,8 +52,9 @@ async function login(theme = 'light', email = 'admin@nbte.gov.ng', password = 'a
   await page.getByRole('tab', { name: /Everyone/ }).click();
 
   await page.getByLabel('Search people').fill('review');
-  await page.waitForTimeout(500);
-  ok('search narrows', (await page.locator('.dtable tbody tr').count()) <= 4);
+  // Search is debounced: wait for the list to settle rather than a fixed pause.
+  const narrowed = await page.waitForFunction(() => document.querySelectorAll('.dtable tbody tr').length <= 4, null, { timeout: 8000 }).then(() => true, () => false);
+  ok('search narrows', narrowed);
   await page.getByLabel('Search people').fill('');
 
   // row menu

@@ -8,7 +8,7 @@
 // sentence, so pages can show it directly in a toast.
 // ============================================================================
 
-import { API_URL } from './config';
+import { getApiUrl } from './runtimeConfig';
 
 const SESSION_KEY = 'nbte-api-session';
 
@@ -96,7 +96,7 @@ export function onSessionChange(listener: (s: ApiSession | null) => void) {
 export function apiUrl(path: string) {
   if (!path) return path;
   if (/^https?:\/\//.test(path) || path.startsWith('data:') || path.startsWith('blob:')) return path;
-  if (path.startsWith('/media/') || path.startsWith('/api/')) return `${API_URL}${path}`;
+  if (path.startsWith('/media/') || path.startsWith('/api/')) return `${getApiUrl()}${path}`;
   return path;
 }
 
@@ -106,7 +106,7 @@ async function refreshTokens(): Promise<boolean> {
   if (!session?.refresh) return false;
   refreshing ??= (async () => {
     try {
-      const res = await fetch(`${API_URL}/api/v1/auth/refresh/`, {
+      const res = await fetch(`${getApiUrl()}/api/v1/auth/refresh/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refresh: session?.refresh }),
@@ -152,7 +152,7 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
     const headers: Record<string, string> = {};
     if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
     if (opts.auth !== false && session?.access) headers.Authorization = `Bearer ${session.access}`;
-    return fetch(`${API_URL}${path}`, {
+    return fetch(`${getApiUrl()}${path}`, {
       method: opts.method ?? (opts.body !== undefined || opts.form ? 'POST' : 'GET'),
       headers,
       body: opts.form ?? (opts.body !== undefined ? JSON.stringify(opts.body) : undefined),
@@ -183,7 +183,7 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
 export function upload<T = unknown>(path: string, form: FormData, onProgress?: (f: number) => void, method = 'POST'): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open(method, `${API_URL}${path}`);
+    xhr.open(method, `${getApiUrl()}${path}`);
     if (session?.access) xhr.setRequestHeader('Authorization', `Bearer ${session.access}`);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);

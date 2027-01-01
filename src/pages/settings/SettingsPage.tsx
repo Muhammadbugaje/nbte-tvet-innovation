@@ -22,9 +22,10 @@ import type { PortalSettings } from '../../store/portalStore';
 import { ROLE_LABELS } from '../../store/authStore';
 import type { UserRole } from '../../types';
 import { toast } from '../../store/toastStore';
+import { SystemStatusPanel } from '../../components/portal/SystemStatusPanel';
 import { downloadAllWorkbook, EXCEL_TABLES } from '../../utils/excel';
 
-type TabKey = 'general' | 'workflow' | 'access' | 'appearance' | 'data' | 'limits' | 'requests';
+type TabKey = 'general' | 'workflow' | 'access' | 'appearance' | 'data' | 'limits' | 'requests' | 'system';
 
 const ALL_TABS: Array<{ key: TabKey; label: string; hint: string; api?: boolean }> = [
   { key: 'general', label: 'General', hint: 'Brand & contact' },
@@ -34,6 +35,7 @@ const ALL_TABS: Array<{ key: TabKey; label: string; hint: string; api?: boolean 
   { key: 'limits', label: 'Smart settings', hint: 'Security · media · limits', api: true },
   { key: 'requests', label: 'Account requests', hint: 'Deletion requests', api: true },
   { key: 'data', label: 'Data & backup', hint: 'Export & reset' },
+  { key: 'system', label: 'System connection', hint: 'API · database · email', api: true },
 ];
 const TABS = ALL_TABS.filter((t) => !t.api || API_ENABLED);
 
@@ -507,6 +509,7 @@ export default function SettingsPage() {
           )}
 
           {tab === 'limits' && <SmartSettingsPanel />}
+          {tab === 'system' && <SystemStatusPanel />}
           {tab === 'requests' && <AccountRequestsPanel />}
 
           {tab === 'data' && (

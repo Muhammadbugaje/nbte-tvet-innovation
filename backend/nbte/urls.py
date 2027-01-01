@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-from core import impersonation
+from core import impersonation, system
 from core.views import audit_list, config_list, config_reset, config_update
 from core.files import download
 from core.health import healthz
@@ -14,6 +14,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/auth/", include("accounts.urls")),
     path("api/v1/audit/", audit_list),
+    path("api/v1/system/status/", system.status),
     path("api/v1/config/", config_list),
     path("api/v1/config/<str:key>/reset/", config_reset),
     path("api/v1/config/<str:key>/", config_update),
